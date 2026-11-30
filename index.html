@@ -34,7 +34,7 @@
   }
   *{margin:0;padding:0;box-sizing:border-box; transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;}
   html, body{scroll-behavior:smooth;width:100%;overflow-x:clip;background:var(--iron);color:var(--chalk);font-family:'Inter',sans-serif;}
-  ::-webkit-scrollbar{width:6px;}
+  ::-webkit-scrollbar{width:6px;height:5px;}
   ::-webkit-scrollbar-track{background:var(--iron);}
   ::-webkit-scrollbar-thumb{background:var(--ember-dim);border-radius:4px;}
   h1,h2,h3,.display{font-family:'Bebas Neue',sans-serif;letter-spacing:1px;text-transform:uppercase;line-height:0.95;}
@@ -48,7 +48,7 @@
   [data-theme="dark"] .nav-logo-img{filter: drop-shadow(0 0 10px rgba(0, 160, 227, 0.35));}
   header{position: fixed;top: 0;left: 0;width: 100%;z-index: 999;background: var(--iron);backdrop-filter: blur(10px);-webkit-backdrop-filter: blur(10px);border-bottom: 1px solid var(--border-color);box-shadow: 0 4px 20px rgba(0,0,0,0.06);transition: transform 0.35s ease, opacity 0.35s ease;}
   header.header-hidden {transform: translateY(-100%);opacity: 0;pointer-events: none;}
-  body {padding-top: 145px;}
+  body {padding-top: 178px;}
   nav{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;max-width:1140px;margin:0 auto;gap:12px;flex-wrap:wrap;}
   .nav-left{display:flex;align-items:center;gap:14px;}
   .nav-right{display:flex;align-items:center;gap:8px;}
@@ -65,13 +65,21 @@
   .suggestion-text{flex:1;min-width:0;}
   .suggestion-title{font-size:12px;font-weight:700;color:var(--chalk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .suggestion-sub{font-size:10px;color:var(--steel);display:flex;justify-content:space-between;margin-top:2px;}
+
+  /* Premium Visual Category Strip (MyLife Nutrition Style) */
   .top-pills-bar {width: 100%;background: var(--iron);border-top: 1px solid var(--border-color);padding: 8px 0;}
-  .top-pills-container {max-width: 1140px;margin: 0 auto;padding: 0 20px;display: flex;gap: 8px;overflow-x: auto;scrollbar-width: none;-webkit-overflow-scrolling: touch;}
+  .top-pills-container {max-width: 1140px;margin: 0 auto;padding: 0 20px;display: flex;gap: 10px;overflow-x: auto;scrollbar-width: none;-webkit-overflow-scrolling: touch;}
   .top-pills-container::-webkit-scrollbar { display: none; }
-  .cat-pill {background: var(--iron-light);border: 1px solid var(--border-color);color: var(--chalk);padding: 6px 14px;font-size: 11px;font-weight: 700;border-radius: 20px;cursor: pointer;white-space: nowrap;transition: all 0.2s ease;display: flex;align-items: center;gap: 5px;flex-shrink: 0;}
-  .cat-pill:hover, .cat-pill.active {background: var(--ember);border-color: var(--ember);color: #ffffff;box-shadow: 0 3px 10px rgba(0, 114, 255, 0.3);}
-  .cat-pill.sale-pill {border-color: rgba(239, 68, 68, 0.45);color: #ef4444;}
-  .cat-pill.sale-pill.active, .cat-pill.sale-pill:hover {background: linear-gradient(135deg, #ef4444, #f59e0b);border-color: #ef4444;color: #fff;}
+  .cat-visual-card {background: var(--iron-light);border: 1.5px solid var(--border-color);color: var(--chalk);padding: 6px 8px;border-radius: 10px;cursor: pointer;display: flex;flex-direction: column;align-items: center;justify-content: center;min-width: 78px;max-width: 84px;flex-shrink: 0;transition: all 0.2s ease;text-align: center;gap: 4px;}
+  .cat-visual-card:hover, .cat-visual-card.active {border-color: var(--ember);background: rgba(0, 114, 255, 0.08);transform: translateY(-2px);box-shadow: 0 4px 12px rgba(0, 114, 255, 0.16);}
+  .cat-visual-thumb {width: 40px;height: 40px;border-radius: 8px;background: var(--iron);display: flex;align-items: center;justify-content: center;overflow: hidden;padding: 2px;border: 1px solid var(--border-color);}
+  .cat-visual-thumb img {width: 100%;height: 100%;object-fit: contain;display: block;}
+  .cat-visual-label {font-size: 10px;font-weight: 700;line-height: 1.15;color: var(--chalk);display: -webkit-box;-webkit-line-clamp: 2;-webkit-box-orient: vertical;overflow: hidden;}
+  .cat-visual-card.active .cat-visual-label {color: var(--ember);}
+  .cat-visual-card.sale-pill {border-color: rgba(239, 68, 68, 0.45);}
+  .cat-visual-card.sale-pill .cat-visual-label {color: #ef4444;}
+  .cat-visual-card.sale-pill.active {border-color: #ef4444;background: rgba(239, 68, 68, 0.09);}
+
   .nav-links{display:flex;gap:18px;font-size:13px;font-weight:600;letter-spacing:0.5px;}
   .nav-links a{opacity:0.8;transition:opacity .2s;cursor:pointer;}
   .nav-links a:hover{opacity:1;color:var(--ember);}
@@ -95,6 +103,7 @@
   .badge-outstock {background: #64748b;color: #fff;font-size: 8.5px;font-weight: 800;padding: 3px 7px;border-radius: 20px;text-transform: uppercase;}
   .badge-bestseller {background: linear-gradient(135deg, #f59e0b, #ef4444);color: #fff;font-size: 8px;font-weight: 800;padding: 3px 7px;border-radius: 20px;text-transform: uppercase;box-shadow: 0 2px 8px rgba(239, 68, 68, 0.35);letter-spacing: 0.3px;display: inline-flex;align-items: center;gap: 3px;}
   .badge-saletag {background: linear-gradient(135deg, #dc2626, #ea580c);color: #fff;font-size: 8.5px;font-weight: 800;padding: 3px 8px;border-radius: 20px;text-transform: uppercase;box-shadow: 0 3px 10px rgba(220, 38, 38, 0.35);letter-spacing: 0.4px;display: inline-flex;align-items: center;gap: 3px;}
+  .badge-buyer {background: rgba(16, 185, 129, 0.92);color: #fff;font-size: 8px;font-weight: 800;padding: 3px 7px;border-radius: 20px;letter-spacing: 0.2px;display: inline-flex;align-items: center;gap: 3px;box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);}
   .deals-banner-shell {background: linear-gradient(135deg, rgba(239, 68, 68, 0.08), rgba(0, 114, 255, 0.08));border: 1px solid rgba(239, 68, 68, 0.25);border-radius: 10px;padding: 20px 16px;}
   .reset-filter-btn {display: inline-flex;align-items: center;gap: 6px;background: var(--iron-light);border: 1px solid var(--border-color);color: var(--chalk);padding: 4px 10px;font-size: 11px;font-weight: 700;border-radius: 20px;cursor: pointer;margin-left: 4px;transition: all 0.2s ease;}
   .reset-filter-btn:hover, .reset-filter-btn.active {border-color: var(--ember);color: #fff;background: var(--ember);}
@@ -186,7 +195,7 @@
   .cat-card h3{font-size:18px;margin-bottom:2px;}
   .cat-card p{color:var(--steel);font-size:11.5px;line-height:1.3;}
 
-  /* Horizontal Strip Between 01 and 02 */
+  /* Recent Customer Purchases Strip Between 01 and 02 */
   .featured-strip-shell{background:var(--iron-light);border:1px solid var(--border-color);border-radius:10px;padding:16px;}
   .featured-strip-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;}
   .featured-strip-head h3{font-size:22px;color:var(--chalk);}
@@ -280,7 +289,7 @@
   .upi-copy-pill {display: flex;align-items: center;justify-content: space-between;background: var(--iron);border: 1px dashed var(--ember);padding: 8px 12px;border-radius: 6px;margin: 12px 0 14px;font-size: 12px;font-weight: 700;color: var(--chalk);}
 
   @media(max-width:768px){
-    body { padding-top: 140px; }
+    body { padding-top: 175px; }
     nav{padding:8px 14px; gap:8px;}
     .nav-logo-img{height:34px; max-width:125px;}
     .nav-links{display:none;}
@@ -288,16 +297,17 @@
     .search-box input{padding:8px 12px 8px 34px; font-size:12px;}
     .search-suggestions-dropdown{width:100%; min-width:auto;}
     .top-pills-bar{padding:6px 0;}
-    .top-pills-container{padding:0 12px; gap:6px;}
-    .cat-pill{padding:5px 12px; font-size:10.5px;}
-    .hero-video-section{height:270px;}
+    .top-pills-container{padding:0 12px; gap:8px;}
+    .cat-visual-card{min-width:72px;max-width:76px;padding:5px 6px;}
+    .cat-visual-thumb{width:36px;height:36px;}
+    .cat-visual-label{font-size:9.5px;}
+    .hero-video-section{height:260px;}
     .hero-video-content h1{font-size:38px;}
     .hero-video-content p{font-size:12.5px;margin-bottom:14px;}
     .section{padding:20px 14px;}
     .section-head{margin-bottom:12px;}
     .section-head h2{font-size:26px;}
 
-    /* Compact horizontal row on mobile for 01 */
     .cat-grid{display:flex;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:8px;padding-bottom:4px;}
     .cat-card{min-width:148px;max-width:155px;padding:10px 10px;gap:8px;flex-shrink:0;scroll-snap-align:start;}
     .cat-plate{width:30px;height:30px;font-size:9.5px;}
@@ -343,7 +353,7 @@
     <div class="nav-links">
       <a onclick="handleNavExplore()">Explore</a>
       <a href="#deals" style="color:#ef4444; font-weight:800;">Combos &amp; Sale</a>
-      <a onclick="handleNavBestSellers()">Best Sellers</a>
+      <a onclick="handleNavRecentOrders()">Recent Orders</a>
       <a href="#certificates">Certificates</a>
       <a href="#gallery">Clients</a>
       <a href="#location">Store</a>
@@ -365,19 +375,9 @@
     </div>
   </nav>
 
+  <!-- Visual Category Strip (Populated with product images from Sheet) -->
   <div class="top-pills-bar">
-    <div class="top-pills-container">
-      <button class="cat-pill active" id="pillAll" onclick="filterByCategory('all', this)">⚡ All Supplements</button>
-      <button class="cat-pill sale-pill" onclick="filterBySaleOnly(this)">🔥 Combos &amp; Sale</button>
-      <button class="cat-pill" onclick="filterByCategory('protein', this)">💪 Proteins</button>
-      <button class="cat-pill" onclick="filterByCategory('fat loss protein', this)">🔥 Fat Loss Protein</button>
-      <button class="cat-pill" onclick="filterByCategory('pre-workout', this)">💥 Pre Workout</button>
-      <button class="cat-pill" onclick="filterByCategory('fat burner', this)">⚡ Fat Burner</button>
-      <button class="cat-pill" onclick="filterByCategory('Mass Gainer', this)">💪 Gainer</button>
-      <button class="cat-pill" onclick="filterByCategory('vitamins and minerals', this)">💊 Vitamins &amp; Minerals</button>
-      <button class="cat-pill" onclick="filterByCategory('essentials', this)">🛡️ Essentials</button>
-      <button class="cat-pill" onclick="filterByCategory('breakfast and snacks', this)">🥣 Breakfast &amp; Snacks</button>
-    </div>
+    <div class="top-pills-container" id="visualCategoryStrip"></div>
   </div>
 </header>
 
@@ -391,7 +391,7 @@
     <h1>FUEL THE GRIND</h1>
     <p>Lab-tested protein, pre-workouts and recovery fuel for elite performance.</p>
     <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-      <a onclick="handleNavBestSellers()" class="btn-primary" style="cursor:pointer;">Shop Best Sellers</a>
+      <a onclick="handleNavRecentOrders()" class="btn-primary" style="cursor:pointer;">Live Customer Orders</a>
       <a href="#deals" class="btn-ghost" style="border-color:#ef4444; color:#ef4444; background:rgba(255,255,255,0.85);">🔥 Combos &amp; Sale</a>
     </div>
   </div>
@@ -443,17 +443,19 @@
   </div>
 </section>
 
-<!-- Horizontal Strip Between 01 and 02 -->
-<section class="section reveal" id="best-sellers-strip" style="padding-top:8px; padding-bottom:12px;">
+<!-- Recent Customer Purchases Strip Between 01 and 02 -->
+<section class="section reveal" id="recent-purchases-strip" style="padding-top:8px; padding-bottom:12px;">
   <div class="featured-strip-shell">
     <div class="featured-strip-head">
       <div>
-        <span class="tag" style="margin-bottom:2px;">⚡ FAST PICK</span>
-        <h3>Best Sellers</h3>
+        <span class="tag" style="margin-bottom:2px; color:#10b981;">🟢 LIVE STORE ACTIVITY</span>
+        <h3>Recent Customer Purchases</h3>
       </div>
       <span>Swipe →</span>
     </div>
-    <div class="prod-grid horizontal-scroll" id="bestSellersStripGrid"></div>
+    <div class="prod-grid horizontal-scroll" id="recentPurchasesGrid">
+      <p class="prod-empty" style="padding:18px 0;">Loading recent customer orders…</p>
+    </div>
   </div>
 </section>
 
@@ -730,7 +732,7 @@
       </a>
       <p style="color:var(--steel);font-size:13px;margin-top:12px;max-width:280px;">100% genuine and authentic supplements for people who train hard and expect results.</p>
     </div>
-    <div><h5>SHOP</h5><a href="#categories">Explore</a><a href="#deals">Combos &amp; Sale</a><a onclick="handleNavBestSellers()" style="cursor:pointer;">Best Sellers</a><a href="#certificates">Certificates</a></div>
+    <div><h5>SHOP</h5><a href="#categories">Explore</a><a href="#deals">Combos &amp; Sale</a><a onclick="handleNavRecentOrders()" style="cursor:pointer;">Recent Orders</a><a href="#certificates">Certificates</a></div>
     <div><h5>CONTACT</h5><a href="tel:9571214461">📞 95712 14461</a><a href="https://wa.me/919571214461" target="_blank">WhatsApp Us</a><a href="#location">Store Location</a></div>
   </div>
   <div class="footer-bottom">
@@ -742,9 +744,22 @@
 <a href="https://wa.me/919571214461?text=Hi,%20I%20have%20an%20inquiry" target="_blank" class="wa-float">💬</a>
 
 <script>
-  const API_URL = "https://script.google.com/macros/s/AKfycbxt0AdZN7ZoDFK9WF2Z2hfpbZ-mb_oH1IrfWM9mYP9OTQlEh7HD9TqlfpRysXOX329C/exec";
+  const API_URL = "https://script.google.com/macros/s/AKfycbzkfenVMprvsaoDWVK6PX0Lc7JpmM3ND4HbjIlbNcEYiT7B3bVi6l8med6cOWGE_3I/exec";
   const MERCHANT_UPI = "Q327996912@ybl";
   const MERCHANT_NAME = "Grow Up Fitness";
+
+  const CATEGORY_CONFIG = [
+    { key: "all", label: "All Supplements", isSale: false },
+    { key: "sale", label: "Combos & Sale", isSale: true },
+    { key: "protein", label: "Proteins", isSale: false },
+    { key: "fat loss protein", label: "Fat Loss Protein", isSale: false },
+    { key: "pre-workout", label: "Pre Workout", isSale: false },
+    { key: "fat burner", label: "Fat Burner", isSale: false },
+    { key: "Mass Gainer", label: "Mass Gainer", isSale: false },
+    { key: "vitamins and minerals", label: "Vitamins & Minerals", isSale: false },
+    { key: "essentials", label: "Essentials", isSale: false },
+    { key: "breakfast and snacks", label: "Breakfast & Snacks", isSale: false }
+  ];
 
   let allProducts = [];
   let displayProducts = [];
@@ -779,6 +794,50 @@
     return `${brand} ${name}${wt}${flv}. Authentic batch sourced for daily training, strength, and recovery support.`;
   }
 
+  function getCategoryThumbnail(catKey) {
+    const fallbackLogo = "https://growupfitness.vercel.app/growup-logo-square.png";
+    if (!Array.isArray(allProducts) || allProducts.length === 0) return fallbackLogo;
+    if (catKey === "all") {
+      const p = allProducts.find(item => item["Image 1"]);
+      return p ? p["Image 1"] : fallbackLogo;
+    }
+    if (catKey === "sale") {
+      const p = allProducts.find(item => getSaleTagValue(item) !== "" && item["Image 1"]);
+      return p ? p["Image 1"] : (allProducts[0]["Image 1"] || fallbackLogo);
+    }
+    const q = catKey.toLowerCase().trim();
+    const matched = allProducts.find(item =>
+      ((item["Category"] || "").toLowerCase().includes(q) || (item["Product Name"] || "").toLowerCase().includes(q)) && item["Image 1"]
+    );
+    return matched ? matched["Image 1"] : (allProducts[0]["Image 1"] || fallbackLogo);
+  }
+
+  function renderVisualCategoryStrip(activeKey = "all") {
+    const strip = document.getElementById("visualCategoryStrip");
+    if (!strip) return;
+    strip.innerHTML = CATEGORY_CONFIG.map(cat => {
+      const imgUrl = getCategoryThumbnail(cat.key);
+      const isActive = activeKey === cat.key;
+      return `
+        <button type="button" class="cat-visual-card ${cat.isSale ? 'sale-pill' : ''} ${isActive ? 'active' : ''}" onclick="handleVisualCategoryClick('${escapeQuotes(cat.key)}', '${escapeQuotes(cat.label)}')">
+          <div class="cat-visual-thumb">
+            <img src="${imgUrl}" alt="${cat.label}" onerror="this.src='https://growupfitness.vercel.app/growup-logo-square.png'">
+          </div>
+          <span class="cat-visual-label">${cat.label}</span>
+        </button>
+      `;
+    }).join("");
+  }
+
+  function handleVisualCategoryClick(key, label) {
+    renderVisualCategoryStrip(key);
+    if (key === "sale") {
+      filterBySaleOnly();
+    } else {
+      filterByCategory(key, label);
+    }
+  }
+
   function toggleHorizontalScroll() {
     isHorizontalRow = !isHorizontalRow;
     const grid = document.getElementById("prodGrid");
@@ -799,30 +858,50 @@
     if (icon) icon.innerText = isHidden ? "−" : "+";
   }
 
-  function renderBestSellersStrip() {
-    const stripSec = document.getElementById("best-sellers-strip");
-    const stripGrid = document.getElementById("bestSellersStripGrid");
-    if (!stripSec || !stripGrid || !Array.isArray(allProducts) || allProducts.length === 0) return;
+  async function loadRecentCustomerPurchases() {
+    const stripSec = document.getElementById("recent-purchases-strip");
+    const stripGrid = document.getElementById("recentPurchasesGrid");
+    if (!stripSec || !stripGrid) return;
 
-    const bestSellers = allProducts.filter(p => isProductBestSeller(p));
-    const sourceList = bestSellers.length > 0 ? bestSellers : allProducts.slice(0, 8);
-    const uniqueMap = new Map();
-    sourceList.forEach(p => {
-      const key = (p["Product Name"] || "").trim() + "_" + (p["Weight / Size"] || "").trim();
-      if (!uniqueMap.has(key)) uniqueMap.set(key, p);
-    });
+    try {
+      const res = await fetch(`${API_URL}?action=getRecentOrders&_t=${new Date().getTime()}`);
+      const recentOrders = await res.json();
 
-    const items = Array.from(uniqueMap.values()).slice(0, 8);
-    if (items.length === 0) {
+      if (Array.isArray(recentOrders) && recentOrders.length > 0 && Array.isArray(allProducts) && allProducts.length > 0) {
+        const cards = [];
+        recentOrders.forEach(ord => {
+          const parsed = parseOrderString(ord.itemText);
+          const matchedProd = allProducts.find(p => (p["Product Name"] || "").trim().toLowerCase() === parsed.title.toLowerCase())
+                           || allProducts.find(p => (p["Product Name"] || "").trim().toLowerCase().includes(parsed.title.toLowerCase()));
+          if (matchedProd) {
+            const buyerTag = `✓ ${ord.customerName} · ${ord.city}`;
+            cards.push(buildProductCardElement(matchedProd, buyerTag));
+          }
+        });
+
+        if (cards.length > 0) {
+          stripSec.style.display = "block";
+          stripGrid.innerHTML = "";
+          cards.slice(0, 7).forEach(card => stripGrid.appendChild(card));
+          return;
+        }
+      }
+    } catch (e) {
+      console.error("Recent orders fetch:", e);
+    }
+
+    // Fallback: Show top 7 store items if Orders sheet has no matching rows yet
+    const fallbackList = allProducts.slice(0, 7);
+    if (fallbackList.length === 0) {
       stripSec.style.display = "none";
       return;
     }
     stripSec.style.display = "block";
     stripGrid.innerHTML = "";
-    items.forEach(p => stripGrid.appendChild(buildProductCardElement(p)));
+    fallbackList.forEach(p => stripGrid.appendChild(buildProductCardElement(p, "✓ Popular in Udaipur")));
   }
 
-  function buildProductCardElement(p) {
+  function buildProductCardElement(p, buyerBadgeText = "") {
     const index = allProducts.findIndex(item => item["Product Name"] === p["Product Name"] && item["Weight / Size"] === p["Weight / Size"]);
     const images = getImages(p);
     const rawMrp = String(p["MRP"] || "").replace(/[^0-9.]/g, "");
@@ -850,9 +929,10 @@
     card.className = `prod-card ${isOut ? 'out-of-stock' : ''}`;
     card.innerHTML = `
       <div class="card-badges-container">
+        ${buyerBadgeText ? `<div class="badge-buyer">${buyerBadgeText}</div>` : ""}
         ${saleTagText ? `<div class="badge-saletag">🔥 ${saleTagText}</div>` : ""}
         ${isOut ? `<div class="badge-outstock">Out of Stock</div>` : (hasDiscount ? `<div class="badge-discount">-${offPct}% OFF</div>` : "")}
-        ${isBest ? `<div class="badge-bestseller">🔥 Best Seller</div>` : ""}
+        ${!buyerBadgeText && isBest ? `<div class="badge-bestseller">🔥 Best Seller</div>` : ""}
       </div>
       <button class="card-heart ${isWishlisted ? 'wishlisted' : ''}" onclick="event.stopPropagation(); toggleWishlist('${escapeQuotes(pKey)}')">${isWishlisted ? '♥' : '♡'}</button>
       <div class="prod-img" data-slide="0" data-total="${images.length}">
@@ -903,10 +983,7 @@
     uniqueDeals.forEach(item => dealsGrid.appendChild(buildProductCardElement(item)));
   }
 
-  function filterBySaleOnly(btnEl) {
-    document.querySelectorAll('.cat-pill').forEach(el => el.classList.remove('active'));
-    if (btnEl) btnEl.classList.add('active');
-
+  function filterBySaleOnly() {
     const saleItems = allProducts.filter(p => getSaleTagValue(p) !== "");
     const uniqueMap = new Map();
     saleItems.forEach(p => {
@@ -955,14 +1032,14 @@
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   }
 
-  function handleNavBestSellers() {
-    const el = document.getElementById("best-sellers-strip");
+  function handleNavRecentOrders() {
+    const el = document.getElementById("recent-purchases-strip");
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   }
 
   function resetToAllProducts() {
-    const pill = document.getElementById("pillAll");
-    filterByCategory('all', pill);
+    renderVisualCategoryStrip("all");
+    filterByCategory('all', 'All Supplements');
     const resetBtn = document.getElementById("btnResetFilter");
     if (resetBtn) resetBtn.style.display = "none";
   }
@@ -1025,6 +1102,7 @@
   }
 
   async function loadProducts() {
+    renderVisualCategoryStrip("all");
     const grid = document.getElementById("prodGrid");
     grid.innerHTML = `<p class="prod-empty">Loading products…</p>`;
     const fetchUrl = `${API_URL}?action=getProducts&_t=${new Date().getTime()}`;
@@ -1041,8 +1119,9 @@
         }
 
         allProducts = data;
+        renderVisualCategoryStrip("all");
         renderDealsSection();
-        renderBestSellersStrip();
+        loadRecentCustomerPurchases();
 
         const uniqueMap = new Map();
         allProducts.forEach(p => {
@@ -1133,9 +1212,7 @@
     document.getElementById("imageLightbox").classList.add("open");
   }
 
-  function filterByCategory(keyword, btnEl) {
-    document.querySelectorAll('.cat-pill').forEach(el => el.classList.remove('active'));
-    if (btnEl) btnEl.classList.add('active');
+  function filterByCategory(keyword, displayLabel) {
     const desc = document.getElementById("activeFilterDesc");
     const resetBtn = document.getElementById("btnResetFilter");
 
@@ -1158,10 +1235,12 @@
         if (!uniqueMap.has(key)) uniqueMap.set(key, p);
       });
       displayProducts = Array.from(uniqueMap.values());
-      if (desc) desc.innerText = `Category: "${btnEl ? btnEl.innerText.replace(/^[^\w\s]+/, '').trim() : keyword}"`;
+      if (desc) desc.innerText = `Category: "${displayLabel || keyword}"`;
       if (resetBtn) resetBtn.style.display = "inline-flex";
-      if (displayProducts.length === 0) renderProductsGrid(true, keyword);
+      if (displayProducts.length === 0) renderProductsGrid(true, displayLabel || keyword);
       else renderProductsGrid(false, "");
+      const sec = document.getElementById("products");
+      if (sec) sec.scrollIntoView({ behavior: 'smooth' });
     }
   }
 
