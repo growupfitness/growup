@@ -48,7 +48,7 @@
   [data-theme="dark"] .nav-logo-img{filter: drop-shadow(0 0 10px rgba(0, 160, 227, 0.35));}
   header{position: fixed;top: 0;left: 0;width: 100%;z-index: 999;background: var(--iron);backdrop-filter: blur(10px);-webkit-backdrop-filter: blur(10px);border-bottom: 1px solid var(--border-color);box-shadow: 0 4px 20px rgba(0,0,0,0.06);transition: transform 0.35s ease, opacity 0.35s ease;}
   header.header-hidden {transform: translateY(-100%);opacity: 0;pointer-events: none;}
-  body {padding-top: 178px;}
+  body {padding-top: 132px;}
   nav{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;max-width:1140px;margin:0 auto;gap:12px;flex-wrap:wrap;}
   .nav-left{display:flex;align-items:center;gap:14px;}
   .nav-right{display:flex;align-items:center;gap:8px;}
@@ -66,19 +66,16 @@
   .suggestion-title{font-size:12px;font-weight:700;color:var(--chalk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .suggestion-sub{font-size:10px;color:var(--steel);display:flex;justify-content:space-between;margin-top:2px;}
 
-  /* Premium Visual Category Strip (MyLife Nutrition Style) */
-  .top-pills-bar {width: 100%;background: var(--iron);border-top: 1px solid var(--border-color);padding: 8px 0;}
-  .top-pills-container {max-width: 1140px;margin: 0 auto;padding: 0 20px;display: flex;gap: 10px;overflow-x: auto;scrollbar-width: none;-webkit-overflow-scrolling: touch;}
-  .top-pills-container::-webkit-scrollbar { display: none; }
-  .cat-visual-card {background: var(--iron-light);border: 1.5px solid var(--border-color);color: var(--chalk);padding: 6px 8px;border-radius: 10px;cursor: pointer;display: flex;flex-direction: column;align-items: center;justify-content: center;min-width: 78px;max-width: 84px;flex-shrink: 0;transition: all 0.2s ease;text-align: center;gap: 4px;}
-  .cat-visual-card:hover, .cat-visual-card.active {border-color: var(--ember);background: rgba(0, 114, 255, 0.08);transform: translateY(-2px);box-shadow: 0 4px 12px rgba(0, 114, 255, 0.16);}
-  .cat-visual-thumb {width: 40px;height: 40px;border-radius: 8px;background: var(--iron);display: flex;align-items: center;justify-content: center;overflow: hidden;padding: 2px;border: 1px solid var(--border-color);}
-  .cat-visual-thumb img {width: 100%;height: 100%;object-fit: contain;display: block;}
-  .cat-visual-label {font-size: 10px;font-weight: 700;line-height: 1.15;color: var(--chalk);display: -webkit-box;-webkit-line-clamp: 2;-webkit-box-orient: vertical;overflow: hidden;}
-  .cat-visual-card.active .cat-visual-label {color: var(--ember);}
-  .cat-visual-card.sale-pill {border-color: rgba(239, 68, 68, 0.45);}
-  .cat-visual-card.sale-pill .cat-visual-label {color: #ef4444;}
-  .cat-visual-card.sale-pill.active {border-color: #ef4444;background: rgba(239, 68, 68, 0.09);}
+  /* Borderless Image-Only Horizontal Strip (Below Hero, Above 01) */
+  .below-hero-cat-wrap {max-width:1140px;margin:0 auto;padding:16px 20px 4px;}
+  .visual-cat-scroll {display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;}
+  .visual-cat-scroll::-webkit-scrollbar {display:none;}
+  .img-only-cat-item {background:transparent;border:none;outline:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:86px;max-width:92px;flex-shrink:0;transition:transform 0.2s ease;}
+  .img-only-cat-item:hover {transform:translateY(-2px);}
+  .img-only-cat-item img {width:76px;height:76px;object-fit:contain;display:block;border-radius:0;background:transparent;}
+  .img-only-cat-item span {font-size:11px;font-weight:700;color:var(--chalk);line-height:1.2;text-align:center;}
+  .img-only-cat-item.active span {color:var(--ember);text-decoration:underline;text-underline-offset:3px;}
+  .img-only-cat-item.sale-item span {color:#ef4444;}
 
   .nav-links{display:flex;gap:18px;font-size:13px;font-weight:600;letter-spacing:0.5px;}
   .nav-links a{opacity:0.8;transition:opacity .2s;cursor:pointer;}
@@ -181,8 +178,8 @@
   .hero-video-content{position:relative;z-index:3;padding:0 20px;max-width:700px;}
   .hero-video-content h1{font-size:54px;margin-bottom:8px;color:var(--chalk);}
   .hero-video-content p{color:var(--steel);font-size:14px;margin-bottom:18px;}
-  .section{padding:28px 20px;max-width:1140px;margin:0 auto;}
-  .section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px;flex-wrap:wrap;gap:10px;}
+  .section{padding:24px 20px;max-width:1140px;margin:0 auto;}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px;flex-wrap:wrap;gap:10px;}
   .section-head .tag{color:var(--ember);font-weight:700;font-size:11px;letter-spacing:1.5px;margin-bottom:4px;display:block;}
   .section-head h2{font-size:32px;}
   .section-head p{color:var(--steel);max-width:440px;font-size:12.5px;line-height:1.35;}
@@ -289,22 +286,22 @@
   .upi-copy-pill {display: flex;align-items: center;justify-content: space-between;background: var(--iron);border: 1px dashed var(--ember);padding: 8px 12px;border-radius: 6px;margin: 12px 0 14px;font-size: 12px;font-weight: 700;color: var(--chalk);}
 
   @media(max-width:768px){
-    body { padding-top: 175px; }
+    body { padding-top: 126px; }
     nav{padding:8px 14px; gap:8px;}
     .nav-logo-img{height:34px; max-width:125px;}
     .nav-links{display:none;}
     .search-box{order:3; max-width:100%; width:100%; margin-top:2px;}
     .search-box input{padding:8px 12px 8px 34px; font-size:12px;}
     .search-suggestions-dropdown{width:100%; min-width:auto;}
-    .top-pills-bar{padding:6px 0;}
-    .top-pills-container{padding:0 12px; gap:8px;}
-    .cat-visual-card{min-width:72px;max-width:76px;padding:5px 6px;}
-    .cat-visual-thumb{width:36px;height:36px;}
-    .cat-visual-label{font-size:9.5px;}
-    .hero-video-section{height:260px;}
+    .below-hero-cat-wrap{padding:12px 14px 2px;}
+    .visual-cat-scroll{gap:10px;}
+    .img-only-cat-item{min-width:74px;max-width:78px;}
+    .img-only-cat-item img{width:64px;height:64px;}
+    .img-only-cat-item span{font-size:10px;}
+    .hero-video-section{height:250px;}
     .hero-video-content h1{font-size:38px;}
     .hero-video-content p{font-size:12.5px;margin-bottom:14px;}
-    .section{padding:20px 14px;}
+    .section{padding:18px 14px;}
     .section-head{margin-bottom:12px;}
     .section-head h2{font-size:26px;}
 
@@ -374,11 +371,6 @@
       <div class="search-suggestions-dropdown" id="searchSuggestions"></div>
     </div>
   </nav>
-
-  <!-- Visual Category Strip (Populated with product images from Sheet) -->
-  <div class="top-pills-bar">
-    <div class="top-pills-container" id="visualCategoryStrip"></div>
-  </div>
 </header>
 
 <section class="hero-video-section">
@@ -396,6 +388,11 @@
     </div>
   </div>
 </section>
+
+<!-- Borderless Image-Only Category Strip Below Hero Banner & Above 01 -->
+<div class="below-hero-cat-wrap">
+  <div class="visual-cat-scroll" id="visualCategoryStrip"></div>
+</div>
 
 <section class="section reveal" id="deals" style="display:none;">
   <div class="deals-banner-shell">
@@ -748,6 +745,21 @@
   const MERCHANT_UPI = "Q327996912@ybl";
   const MERCHANT_NAME = "Grow Up Fitness";
 
+  // Yahan apni custom category images ke URLs daal sakte hain (agar blank chhodenge toh Sheet se image aayegi)
+  const CATEGORY_CUSTOM_IMAGES = {
+    "all": "",
+    "sale": "",
+    "protein": "",
+    "fat loss protein": "",
+    "pre-workout": "",
+    "fat burner": "",
+    "Mass Gainer": "",
+    "vitamins and minerals": "",
+    "essentials": "",
+    "breakfast and snacks": "",
+    "skin & wellness": ""
+  };
+
   const CATEGORY_CONFIG = [
     { key: "all", label: "All Supplements", isSale: false },
     { key: "sale", label: "Combos & Sale", isSale: true },
@@ -758,7 +770,8 @@
     { key: "Mass Gainer", label: "Mass Gainer", isSale: false },
     { key: "vitamins and minerals", label: "Vitamins & Minerals", isSale: false },
     { key: "essentials", label: "Essentials", isSale: false },
-    { key: "breakfast and snacks", label: "Breakfast & Snacks", isSale: false }
+    { key: "breakfast and snacks", label: "Breakfast & Snacks", isSale: false },
+    { key: "skin & wellness", label: "Skin & Wellness", isSale: false }
   ];
 
   let allProducts = [];
@@ -795,6 +808,9 @@
   }
 
   function getCategoryThumbnail(catKey) {
+    const customUrl = CATEGORY_CUSTOM_IMAGES[catKey];
+    if (customUrl && String(customUrl).trim() !== "") return String(customUrl).trim();
+
     const fallbackLogo = "https://growupfitness.vercel.app/growup-logo-square.png";
     if (!Array.isArray(allProducts) || allProducts.length === 0) return fallbackLogo;
     if (catKey === "all") {
@@ -804,6 +820,13 @@
     if (catKey === "sale") {
       const p = allProducts.find(item => getSaleTagValue(item) !== "" && item["Image 1"]);
       return p ? p["Image 1"] : (allProducts[0]["Image 1"] || fallbackLogo);
+    }
+    if (catKey === "skin & wellness") {
+      const wellnessMatch = allProducts.find(item => {
+        const c = (item["Category"] || "").toLowerCase();
+        return (c.includes("skin") || c.includes("wellness") || c.includes("vitamin") || c.includes("health")) && item["Image 1"];
+      });
+      return wellnessMatch ? wellnessMatch["Image 1"] : (allProducts[0]["Image 1"] || fallbackLogo);
     }
     const q = catKey.toLowerCase().trim();
     const matched = allProducts.find(item =>
@@ -819,11 +842,9 @@
       const imgUrl = getCategoryThumbnail(cat.key);
       const isActive = activeKey === cat.key;
       return `
-        <button type="button" class="cat-visual-card ${cat.isSale ? 'sale-pill' : ''} ${isActive ? 'active' : ''}" onclick="handleVisualCategoryClick('${escapeQuotes(cat.key)}', '${escapeQuotes(cat.label)}')">
-          <div class="cat-visual-thumb">
-            <img src="${imgUrl}" alt="${cat.label}" onerror="this.src='https://growupfitness.vercel.app/growup-logo-square.png'">
-          </div>
-          <span class="cat-visual-label">${cat.label}</span>
+        <button type="button" class="img-only-cat-item ${cat.isSale ? 'sale-item' : ''} ${isActive ? 'active' : ''}" onclick="handleVisualCategoryClick('${escapeQuotes(cat.key)}', '${escapeQuotes(cat.label)}')">
+          <img src="${imgUrl}" alt="${cat.label}" onerror="this.src='https://growupfitness.vercel.app/growup-logo-square.png'">
+          <span>${cat.label}</span>
         </button>
       `;
     }).join("");
@@ -833,9 +854,33 @@
     renderVisualCategoryStrip(key);
     if (key === "sale") {
       filterBySaleOnly();
+    } else if (key === "skin & wellness") {
+      filterBySkinWellness(label);
     } else {
       filterByCategory(key, label);
     }
+  }
+
+  function filterBySkinWellness(displayLabel = "Skin & Wellness") {
+    const matched = allProducts.filter(p => {
+      const c = (p["Category"] || "").toLowerCase();
+      const n = (p["Product Name"] || "").toLowerCase();
+      return c.includes("skin") || c.includes("wellness") || c.includes("vitamin") || n.includes("skin") || n.includes("wellness") || n.includes("collagen") || n.includes("biotin");
+    });
+    const uniqueMap = new Map();
+    matched.forEach(p => {
+      const key = (p["Product Name"] || "").trim() + "_" + (p["Weight / Size"] || "").trim();
+      if (!uniqueMap.has(key)) uniqueMap.set(key, p);
+    });
+    displayProducts = Array.from(uniqueMap.values());
+    const desc = document.getElementById("activeFilterDesc");
+    if (desc) desc.innerText = `Category: "${displayLabel}"`;
+    const resetBtn = document.getElementById("btnResetFilter");
+    if (resetBtn) resetBtn.style.display = "inline-flex";
+    if (displayProducts.length === 0) renderProductsGrid(true, displayLabel);
+    else renderProductsGrid(false, "");
+    const sec = document.getElementById("products");
+    if (sec) sec.scrollIntoView({ behavior: 'smooth' });
   }
 
   function toggleHorizontalScroll() {
@@ -890,7 +935,6 @@
       console.error("Recent orders fetch:", e);
     }
 
-    // Fallback: Show top 7 store items if Orders sheet has no matching rows yet
     const fallbackList = allProducts.slice(0, 7);
     if (fallbackList.length === 0) {
       stripSec.style.display = "none";
