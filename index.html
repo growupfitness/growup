@@ -96,8 +96,8 @@
   .badge-bestseller {background: linear-gradient(135deg, #f59e0b, #ef4444);color: #fff;font-size: 8px;font-weight: 800;padding: 3px 7px;border-radius: 20px;text-transform: uppercase;box-shadow: 0 2px 8px rgba(239, 68, 68, 0.35);letter-spacing: 0.3px;display: inline-flex;align-items: center;gap: 3px;}
   .badge-saletag {background: linear-gradient(135deg, #dc2626, #ea580c);color: #fff;font-size: 8.5px;font-weight: 800;padding: 3px 8px;border-radius: 20px;text-transform: uppercase;box-shadow: 0 3px 10px rgba(220, 38, 38, 0.35);letter-spacing: 0.4px;display: inline-flex;align-items: center;gap: 3px;}
   .deals-banner-shell {background: linear-gradient(135deg, rgba(239, 68, 68, 0.08), rgba(0, 114, 255, 0.08));border: 1px solid rgba(239, 68, 68, 0.25);border-radius: 10px;padding: 24px 20px;}
-  .reset-filter-btn {display: inline-flex;align-items: center;gap: 6px;background: var(--iron-light);border: 1px solid var(--border-color);color: var(--chalk);padding: 4px 10px;font-size: 11px;font-weight: 700;border-radius: 20px;cursor: pointer;margin-left: 8px;transition: all 0.2s ease;}
-  .reset-filter-btn:hover {border-color: var(--ember);color: var(--ember);background: rgba(0, 114, 255, 0.08);}
+  .reset-filter-btn {display: inline-flex;align-items: center;gap: 6px;background: var(--iron-light);border: 1px solid var(--border-color);color: var(--chalk);padding: 4px 10px;font-size: 11px;font-weight: 700;border-radius: 20px;cursor: pointer;margin-left: 4px;transition: all 0.2s ease;}
+  .reset-filter-btn:hover, .reset-filter-btn.active {border-color: var(--ember);color: #fff;background: var(--ember);}
   .cert-grid {display: grid;grid-template-columns: repeat(4, 1fr);gap: 16px;}
   .cert-card {background: var(--iron-light);border: 1px solid var(--border-color);border-radius: 8px;padding: 18px 14px;text-align: center;cursor: pointer;transition: all 0.25s ease;display: flex;flex-direction: column;align-items: center;justify-content: space-between;}
   .cert-card:hover {border-color: #10b981;transform: translateY(-3px);box-shadow: 0 10px 24px rgba(16, 185, 129, 0.12);}
@@ -131,7 +131,7 @@
   .request-form-card input:focus, .request-form-card select:focus, .request-form-card textarea:focus { border-color: var(--ember); }
   .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:10000;align-items:center;justify-content:center;padding:16px;}
   .modal-overlay.open{display:flex;}
-  .modal-box{background:var(--iron-light);max-width:880px;width:100%;max-height:90vh;overflow-y:auto;border-radius:8px;position:relative;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border-color);}
+  .modal-box{background:var(--iron-light);max-width:900px;width:100%;max-height:90vh;overflow-y:auto;border-radius:8px;position:relative;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border-color);}
   .modal-close{position:absolute;top:12px;right:12px;background:rgba(0,0,0,0.5);color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;z-index:10;}
   .login-box {max-width: 420px;width: 92vw;background: var(--iron-light);border: 1px solid var(--border-color);border-radius: 8px;padding: 28px 22px;box-shadow: 0 16px 40px rgba(0,0,0,0.25);box-sizing: border-box;display: block !important;max-height: 92vh; overflow-y: auto;}
   .login-box h2 {font-size: 24px;color: var(--chalk);margin-bottom: 8px;font-family: 'Inter', sans-serif;font-weight: 700;text-transform: none;}
@@ -183,7 +183,11 @@
   .cat-plate{width:48px;height:48px;border-radius:50%;border:2px solid var(--ember);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue';font-size:13px;margin-bottom:18px;}
   .cat-card h3{font-size:22px;margin-bottom:6px;}
   .cat-card p{color:var(--steel);font-size:13px;line-height:1.4;}
+
   .prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;width:100%;}
+  .prod-grid.horizontal-scroll{display:flex;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:10px;gap:12px;}
+  .prod-grid.horizontal-scroll .prod-card{min-width:220px;max-width:220px;flex-shrink:0;scroll-snap-align:start;}
+
   .prod-card{background:var(--iron-light);border:1px solid var(--border-color);border-radius:var(--radius);overflow:hidden;cursor:pointer;position:relative;transition:border-color .25s ease, transform .25s ease, box-shadow .25s ease;display:flex;flex-direction:column;opacity: 1 !important;}
   .prod-card:hover{border-color:var(--ember);transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,0.08);}
   .prod-card.out-of-stock{opacity:0.75 !important;}
@@ -201,6 +205,7 @@
   .prod-body{padding:14px;flex:1;display:flex;flex-direction:column;justify-content:space-between;}
   .prod-body .cat-label{font-size:10px;color:var(--ember);letter-spacing:0.8px;font-weight:700;}
   .prod-body h4{font-size:15px;margin:4px 0 4px;font-family:'Inter';font-weight:700;text-transform:none;color:var(--chalk);line-height:1.25;}
+  .prod-desc-snippet{font-size:11px;color:var(--steel);line-height:1.35;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
   .prod-price{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:6px;}
   .prod-price .price-wrap{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;}
   .prod-price .price{font-weight:800;font-size:16px;color:var(--chalk);}
@@ -209,23 +214,28 @@
   .prod-price button:hover{background:var(--ember);color:#fff;}
   .prod-price button.disabled{border-color:var(--steel);color:var(--steel);cursor:not-allowed;background:none;}
   .prod-empty{color:var(--steel);font-size:13px;grid-column:1/-1;text-align:center;padding:36px 0;}
-  .modal-gallery{position:relative;background:var(--iron);overflow:hidden;display:flex;align-items:center;justify-content:center;}
-  .modal-gallery .slide-track{display:flex;transition:transform .3s ease;width:100%;height:100%;}
-  .modal-gallery .slide-track img{width:100%;flex-shrink:0;object-fit:contain;background:var(--iron-light);height:380px;padding:14px;cursor:zoom-in;}
-  .modal-gallery .arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.5);color:#fff;border:none;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3;}
+
+  .modal-gallery{position:relative;background:var(--iron);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:12px;}
+  .modal-gallery .slide-track{display:flex;transition:transform .3s ease;width:100%;}
+  .modal-gallery .slide-track img{width:100%;flex-shrink:0;object-fit:contain;background:var(--iron-light);height:320px;padding:14px;cursor:zoom-in;}
+  .modal-thumb-strip{display:flex;gap:8px;padding:8px 12px 0;justify-content:center;flex-wrap:wrap;}
+  .modal-thumb{width:52px;height:52px;object-fit:contain;background:var(--iron-light);border:1.5px solid var(--border-color);border-radius:6px;padding:3px;cursor:pointer;opacity:0.75;}
+  .modal-thumb.active{border-color:var(--ember);opacity:1;}
+  .modal-gallery .arrow{position:absolute;top:145px;transform:translateY(-50%);background:rgba(0,0,0,0.5);color:#fff;border:none;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3;}
   .modal-gallery .arrow.left{left:8px;}
   .modal-gallery .arrow.right{right:8px;}
-  .modal-gallery .dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:6px;}
-  .modal-gallery .dots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.35);cursor:pointer;}
-  .modal-gallery .dots span.active{background:var(--ember);}
-  .modal-info{padding:28px 24px;}
+  .modal-info{padding:24px 22px;}
   .modal-info .cat-label{color:var(--ember);font-weight:700;font-size:12px;letter-spacing:1px;}
   .modal-info h2{font-size:26px;margin:8px 0 4px;text-transform:none;font-family:'Inter';color:var(--chalk);}
-  .modal-info .sub{color:var(--steel);font-size:13px;margin-bottom:16px;}
+  .modal-info .sub{color:var(--steel);font-size:13px;margin-bottom:14px;}
   .modal-info .modal-price{font-size:26px;font-weight:800;margin-bottom:3px;color:var(--chalk);}
   .modal-info .modal-mrp{text-decoration:line-through;color:var(--steel);font-size:15px;margin-right:8px;}
-  .modal-info .save-tag{color:#10b981;font-size:12px;font-weight:700;margin-bottom:14px;}
-  .modal-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;}
+  .modal-info .save-tag{color:#10b981;font-size:12px;font-weight:700;margin-bottom:12px;}
+  .desc-accordion{margin-top:14px;border:1px solid var(--border-color);border-radius:6px;background:var(--iron);overflow:hidden;}
+  .desc-accordion-btn{width:100%;background:none;border:none;color:var(--chalk);padding:10px 12px;font-size:12px;font-weight:700;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:'Inter';}
+  .desc-accordion-body{padding:0 12px 12px;font-size:12px;color:var(--steel);line-height:1.5;display:block;}
+  .desc-accordion-body.collapsed{display:none;}
+  .modal-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;}
   .variant-selector{margin:12px 0;}
   .variant-selector label{display:block;font-size:11px;font-weight:600;color:var(--steel);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.5px;}
   .variant-chips{display:flex;gap:6px;flex-wrap:wrap;}
@@ -281,6 +291,7 @@
     .cat-grid{grid-template-columns:1fr; gap:12px;}
     .cat-card{padding:18px 14px;}
     .prod-grid{grid-template-columns:repeat(2, 1fr); gap:10px;}
+    .prod-grid.horizontal-scroll .prod-card{min-width:170px;max-width:170px;}
     .prod-card{border-radius:6px;}
     .prod-img{height:140px;}
     .prod-img .slide-track img{height:140px;padding:6px;}
@@ -289,7 +300,8 @@
     .prod-price{flex-direction:column;align-items:flex-start;gap:6px;}
     .prod-price button{width:100%; text-align:center; padding:6px 0; font-size:11px;}
     .modal-box{grid-template-columns:1fr;}
-    .modal-gallery .slide-track img{height:260px;}
+    .modal-gallery .slide-track img{height:240px;}
+    .modal-gallery .arrow{top:115px;}
     .modal-info{padding:20px 16px;}
     .modal-info h2{font-size:22px;}
     .why, .cert-grid, .gallery-grid {grid-template-columns:repeat(2, 1fr); gap:12px;}
@@ -380,7 +392,7 @@
       </div>
       <p>Daily &amp; weekly combo deals directly from our sheet — grab before offer ends.</p>
     </div>
-    <div class="prod-grid" id="dealsGrid"></div>
+    <div class="prod-grid horizontal-scroll" id="dealsGrid"></div>
   </div>
 </section>
 
@@ -419,7 +431,8 @@
     </div>
     <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
       <p id="activeFilterDesc" style="margin:0;">Live from our store sheet — updates automatically.</p>
-      <button class="reset-filter-btn" id="btnResetFilter" style="display:none;" onclick="resetToAllProducts()">✕ View All Products</button>
+      <button type="button" class="reset-filter-btn" id="btnScrollMode" onclick="toggleHorizontalScroll()">↔ Horizontal Row</button>
+      <button type="button" class="reset-filter-btn" id="btnResetFilter" style="display:none;" onclick="resetToAllProducts()">✕ View All Products</button>
     </div>
   </div>
   <div class="prod-grid" id="prodGrid">
@@ -515,9 +528,9 @@
     <button class="modal-close" onclick="closeModal()">✕</button>
     <div class="modal-gallery">
       <div class="slide-track" id="modalSlideTrack"></div>
-      <button class="arrow left" onclick="modalPrev()">‹</button>
-      <button class="arrow right" onclick="modalNext()">›</button>
-      <div class="dots" id="modalDots"></div>
+      <button type="button" class="arrow left" onclick="modalPrev()">‹</button>
+      <button type="button" class="arrow right" onclick="modalNext()">›</button>
+      <div class="modal-thumb-strip" id="modalThumbs"></div>
     </div>
     <div class="modal-info" id="modalInfo"></div>
   </div>
@@ -714,10 +727,42 @@
   let currentCartMrpTotal = 0;
   let appliedRewardDiscount = 0;
   let activeCoupon = null;
+  let isHorizontalRow = false;
 
   function getSaleTagValue(p) {
     if (!p) return "";
     return String(p["Sale Tag"] || p["SaleTag"] || p["Offer Tag"] || p["Combo"] || "").trim();
+  }
+
+  function getProductDescription(p) {
+    if (!p) return "";
+    const sheetDesc = String(p["Description"] || p["Details"] || p["Product Description"] || "").trim();
+    if (sheetDesc) return sheetDesc;
+    const name = p["Product Name"] || "Supplement";
+    const brand = p["Brand"] || "Grow Up Fitness";
+    const wt = p["Weight / Size"] ? ` (${p["Weight / Size"]})` : "";
+    const flv = p["Flavour"] ? ` in ${p["Flavour"]} flavour` : "";
+    return `${brand} ${name}${wt}${flv}. Authentic batch sourced for daily training, strength, and recovery support.`;
+  }
+
+  function toggleHorizontalScroll() {
+    isHorizontalRow = !isHorizontalRow;
+    const grid = document.getElementById("prodGrid");
+    const btn = document.getElementById("btnScrollMode");
+    if (grid) grid.classList.toggle("horizontal-scroll", isHorizontalRow);
+    if (btn) {
+      btn.classList.toggle("active", isHorizontalRow);
+      btn.innerText = isHorizontalRow ? "⊞ Grid View" : "↔ Horizontal Row";
+    }
+  }
+
+  function toggleModalDescription() {
+    const body = document.getElementById("modalDescBody");
+    const icon = document.getElementById("modalDescIcon");
+    if (!body) return;
+    const isHidden = body.classList.contains("collapsed");
+    body.classList.toggle("collapsed", !isHidden);
+    if (icon) icon.innerText = isHidden ? "−" : "+";
   }
 
   function buildProductCardElement(p) {
@@ -735,6 +780,7 @@
     const isOut = stockStatus === "out of stock";
     const isBest = isProductBestSeller(p);
     const saleTagText = getSaleTagValue(p);
+    const descText = getProductDescription(p);
 
     const priceHTML = `<div class="price-wrap">${hasDiscount ? `<span class="mrp-crossed">₹${mrp}</span>` : ""}<span class="price">₹${sellingPrice}</span></div>`;
     const slidesHTML = images.map(img => `<img src="${img}" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'180\' height=\'180\' fill=\'%2364748b\' viewBox=\'0 0 24 24\'><path d=\'M21 16.5l-4.5-4.5-3 3-4.5-4.5L3 16.5V21h18v-4.5zM3 3h18v10.5l-6-6-4.5 4.5-3-3L3 13.5V3z\'/></svg>'">`).join("");
@@ -764,7 +810,8 @@
         <div>
           <span class="cat-label">${p["Brand"] || ""} · ${p["Category"] || ""}</span>
           <h4>${p["Product Name"] || ""}</h4>
-          <p style="color:var(--chalk);font-size:12px;font-weight:600;margin-bottom:6px;">${p["Weight / Size"] || ""}</p>
+          <p style="color:var(--chalk);font-size:12px;font-weight:600;margin-bottom:4px;">${p["Weight / Size"] || ""}</p>
+          <p class="prod-desc-snippet">${descText}</p>
         </div>
         <div class="prod-price">
           ${priceHTML}
@@ -1338,6 +1385,7 @@
   function renderProductsGrid(isEmpty = false, queryName = "") {
     const grid = document.getElementById("prodGrid");
     const heading = document.getElementById("sectionTitleHeading");
+    if (grid) grid.classList.toggle("horizontal-scroll", isHorizontalRow);
     if (isEmpty) {
       if (heading) heading.innerText = "No Products Found";
       const bestSellers = allProducts.filter(p => isProductBestSeller(p));
@@ -1468,11 +1516,12 @@
   function updateModalContent(allVariants, selectedVar) {
     currentSelectedVariant = selectedVar;
     modalImages = getImages(selectedVar);
+    if (modalImages.length === 0) modalImages = [""];
     modalIndex = 0;
     const track = document.getElementById("modalSlideTrack");
     track.innerHTML = modalImages.map(img => `<img src="${img}" onclick="openLightbox()">`).join("");
     track.style.transform = "translateX(0%)";
-    document.getElementById("modalDots").innerHTML = modalImages.map((img, i) => `<span class="${i === 0 ? 'active' : ''}" onclick="modalGoTo(${i})"></span>`).join("");
+    document.getElementById("modalThumbs").innerHTML = modalImages.map((img, i) => `<img src="${img}" class="modal-thumb ${i === 0 ? 'active' : ''}" onclick="modalGoTo(${i})">`).join("");
 
     const mrp = Number(String(selectedVar["MRP"] || "").replace(/[^0-9.]/g, "")) || 0;
     const sellingPrice = Number(String(selectedVar["Selling Price"] || "").replace(/[^0-9.]/g, "")) || 0;
@@ -1482,6 +1531,7 @@
     const isOut = String(selectedVar["Stock Status"] || "").trim().toLowerCase() === "out of stock";
     const isWishlisted = Array.isArray(wishlist) && wishlist.some(id => String(id).trim() === pKey);
     const saleTagText = getSaleTagValue(selectedVar);
+    const descText = getProductDescription(selectedVar);
 
     const uniqueWeights = [...new Set(allVariants.map(v => v["Weight / Size"]).filter(Boolean))];
     const weightsHTML = uniqueWeights.map(w => `<button type="button" class="variant-chip ${(selectedVar["Weight / Size"] || "").trim() === w.trim() ? 'active' : ''}" onclick="window.handleWeightClick('${escapeQuotes(selectedVar["Product Name"])}', '${escapeQuotes(w)}')">${w}</button>`).join("");
@@ -1497,6 +1547,13 @@
       ${flavoursHTML ? `<div class="variant-selector"><label>Select Flavour:</label><div class="variant-chips">${flavoursHTML}</div></div>` : ""}
       <div class="modal-price" style="margin-top:14px;">${hasDiscount ? `<span class="modal-mrp">₹${mrp}</span>` : ""}₹${sellingPrice}</div>
       ${hasDiscount ? `<div class="save-tag">${savePct}% OFF — you save ₹${mrp - sellingPrice}</div>` : "<div style='margin-bottom:12px;'></div>"}
+      <div class="desc-accordion">
+        <button type="button" class="desc-accordion-btn" onclick="toggleModalDescription()">
+          <span>Description &amp; Usage</span>
+          <span id="modalDescIcon">−</span>
+        </button>
+        <div class="desc-accordion-body" id="modalDescBody">${descText}</div>
+      </div>
       <div class="authenticity-badge-box"><span style="font-size:16px;">🛡️</span><span>100% Genuine &amp; Importer Verified with Scratch Authenticity Code</span></div>
       ${isOut ? `<div style="background:rgba(100,116,139,0.15); color:var(--steel); padding:10px; text-align:center; font-weight:700; border-radius:var(--radius); margin:12px 0; font-size:12px;">🚫 Currently Out of Stock</div>` : ""}
       <div class="modal-actions">
@@ -1524,7 +1581,7 @@
   function modalPrev() { modalIndex = (modalIndex - 1 + modalImages.length) % modalImages.length; updateModalSlide(); }
   function updateModalSlide() {
     document.getElementById("modalSlideTrack").style.transform = `translateX(-${modalIndex * 100}%)`;
-    document.querySelectorAll("#modalDots span").forEach((d, i) => d.classList.toggle("active", i === modalIndex));
+    document.querySelectorAll("#modalThumbs .modal-thumb").forEach((d, i) => d.classList.toggle("active", i === modalIndex));
   }
   function openLightbox() { document.getElementById("lightboxImg").src = modalImages[modalIndex]; document.getElementById("imageLightbox").classList.add("open"); }
   function closeLightbox() { document.getElementById("imageLightbox").classList.remove("open"); }
