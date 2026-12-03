@@ -66,14 +66,14 @@
   .suggestion-title{font-size:12px;font-weight:700;color:var(--chalk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .suggestion-sub{font-size:10px;color:var(--steel);display:flex;justify-content:space-between;margin-top:2px;}
 
-  /* Borderless Image-Only Horizontal Strip (Below Hero, Above 01) */
-  .below-hero-cat-wrap {max-width:1140px;margin:0 auto;padding:16px 20px 4px;}
-  .visual-cat-scroll {display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;}
+  /* Borderless Image-Only Horizontal Strip (Below Hero, Above 01) — 2x Size */
+  .below-hero-cat-wrap {max-width:1140px;margin:0 auto;padding:18px 20px 6px;}
+  .visual-cat-scroll {display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:6px;align-items:flex-start;}
   .visual-cat-scroll::-webkit-scrollbar {display:none;}
-  .img-only-cat-item {background:transparent;border:none;outline:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:86px;max-width:92px;flex-shrink:0;transition:transform 0.2s ease;}
+  .img-only-cat-item {background:transparent;border:none;outline:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:162px;max-width:168px;flex-shrink:0;transition:transform 0.2s ease;}
   .img-only-cat-item:hover {transform:translateY(-2px);}
-  .img-only-cat-item img {width:76px;height:76px;object-fit:contain;display:block;border-radius:0;background:transparent;}
-  .img-only-cat-item span {font-size:11px;font-weight:700;color:var(--chalk);line-height:1.2;text-align:center;}
+  .img-only-cat-item img {width:152px;height:152px;object-fit:contain;display:block;border-radius:0;background:transparent;}
+  .img-only-cat-item span {font-size:12px;font-weight:700;color:var(--chalk);line-height:1.25;text-align:center;}
   .img-only-cat-item.active span {color:var(--ember);text-decoration:underline;text-underline-offset:3px;}
   .img-only-cat-item.sale-item span {color:#ef4444;}
 
@@ -293,11 +293,11 @@
     .search-box{order:3; max-width:100%; width:100%; margin-top:2px;}
     .search-box input{padding:8px 12px 8px 34px; font-size:12px;}
     .search-suggestions-dropdown{width:100%; min-width:auto;}
-    .below-hero-cat-wrap{padding:12px 14px 2px;}
-    .visual-cat-scroll{gap:10px;}
-    .img-only-cat-item{min-width:74px;max-width:78px;}
-    .img-only-cat-item img{width:64px;height:64px;}
-    .img-only-cat-item span{font-size:10px;}
+    .below-hero-cat-wrap{padding:12px 14px 4px;}
+    .visual-cat-scroll{gap:12px;}
+    .img-only-cat-item{min-width:136px;max-width:142px;}
+    .img-only-cat-item img{width:128px;height:128px;}
+    .img-only-cat-item span{font-size:11px;}
     .hero-video-section{height:250px;}
     .hero-video-content h1{font-size:38px;}
     .hero-video-content p{font-size:12.5px;margin-bottom:14px;}
@@ -755,14 +755,14 @@
   const CATEGORY_CUSTOM_IMAGES = {
     "all": "",
     "sale": "",
-    "protein": "https://github.com/growupfitness/growup/blob/main/Category%20Icon/Protein%20Supplement%20Category%20Icon.png?raw=true",
+    "protein": "https://github.com/growupfitness/growup/blob/main/Category%20Icon/Protein%20Category%20Icon%20Chat%20.webp?raw=true",
     "fat loss protein": "https://github.com/growupfitness/growup/blob/main/Category%20Icon/Fat%20Loss%20Supplement%20Category%20Icon.png?raw=true",
-    "pre-workout": "",
-    "fat burner": "https://github.com/growupfitness/growup/blob/main/Category%20Icon/Fat%20Loss%20Supplement%20Category%20Icon.png?raw=true",
-    "Mass Gainer": "",
-    "vitamins and minerals": "",
-    "essentials": "",
-    "breakfast and snacks": "",
+    "pre-workout": "https://github.com/growupfitness/growup/blob/main/Category%20Icon/Pre%20Workout%20Category%20Icon.webp?raw=true",
+    "fat burner": "https://github.com/growupfitness/growup/blob/main/Category%20Icon/Fat%20Loss%20Category%20Icon.webp?raw=true",
+    "Mass Gainer": "https://github.com/growupfitness/growup/blob/main/Category%20Icon/Mass%20Gainer%20Category%20Icon.webp?raw=true",
+    "vitamins and minerals": "https://github.com/growupfitness/growup/blob/main/Category%20Icon/Vitamins%20&%20Minerals%20Category%20Icon.webp?raw=true",
+    "essentials": "https://github.com/growupfitness/growup/blob/main/Category%20Icon/Essentials%20Category%20Icon.webp?raw=true",
+    "breakfast and snacks": "https://github.com/growupfitness/growup/blob/main/Category%20Icon/Breakfast%20&%20Snacks%20Category%20Icon.webp?raw=true",
     "skin & wellness": ""
   };
 
