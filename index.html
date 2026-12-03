@@ -66,13 +66,19 @@
   .suggestion-title{font-size:12px;font-weight:700;color:var(--chalk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .suggestion-sub{font-size:10px;color:var(--steel);display:flex;justify-content:space-between;margin-top:2px;}
 
-  /* Borderless Image-Only Visual Sections */
+  /* Borderless Image-Only Horizontal Visual Sections + Desktop Scroll Arrows */
   .visual-section-heading{text-align:center;margin-bottom:16px;}
   .visual-section-heading h2{font-size:34px;color:var(--chalk);margin-bottom:4px;}
   .visual-section-heading p{font-size:12.5px;color:var(--steel);}
 
-  /* Desktop: Single Horizontal Scroll Row Without Boxes */
-  .shop-cat-visual-grid{display:flex;flex-direction:row;gap:18px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 2px 8px;align-items:flex-start;}
+  .h-scroll-wrapper{position:relative;display:flex;align-items:center;}
+  .h-scroll-arrow{position:absolute;top:42%;transform:translateY(-50%);z-index:10;width:36px;height:36px;border-radius:50%;background:var(--iron-light);border:1px solid var(--border-color);color:var(--chalk);font-size:20px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,0.14);transition:all 0.2s ease;}
+  .h-scroll-arrow:hover{background:var(--ember);border-color:var(--ember);color:#fff;}
+  .h-scroll-arrow.prev{left:4px;}
+  .h-scroll-arrow.next{right:4px;}
+  @media(max-width:768px){ .h-scroll-arrow{display:none;} }
+
+  .shop-cat-visual-grid{display:flex;flex-direction:row;gap:18px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 42px 8px;align-items:flex-start;width:100%;}
   .shop-cat-visual-grid::-webkit-scrollbar{display:none;}
   .shop-cat-visual-card{background:transparent;border:none;box-shadow:none;border-radius:0;padding:0;min-width:128px;max-width:136px;flex-shrink:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;transition:transform 0.2s ease;}
   .shop-cat-visual-card:hover{transform:translateY(-3px);background:transparent;border:none;box-shadow:none;}
@@ -80,7 +86,7 @@
   .shop-cat-visual-card span{font-size:12px;font-weight:700;color:var(--chalk);line-height:1.25;}
   .shop-cat-visual-card.active span{color:var(--ember);text-decoration:underline;text-underline-offset:3px;}
 
-  .shop-flv-visual-grid{display:flex;flex-direction:row;gap:18px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 2px 8px;align-items:flex-start;}
+  .shop-flv-visual-grid{display:flex;flex-direction:row;gap:18px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 42px 8px;align-items:flex-start;width:100%;}
   .shop-flv-visual-grid::-webkit-scrollbar{display:none;}
   .shop-flv-visual-card{background:transparent;border:none;box-shadow:none;border-radius:0;padding:0;min-width:112px;max-width:122px;flex-shrink:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;transition:transform 0.2s ease;}
   .shop-flv-visual-card:hover{transform:translateY(-3px);background:transparent;border:none;}
@@ -299,14 +305,14 @@
     .search-box input{padding:8px 12px 8px 34px; font-size:12px;}
     .search-suggestions-dropdown{width:100%; min-width:auto;}
 
-    /* Mobile: 3 Items Per Row, Bigger Borderless Images */
-    .shop-cat-visual-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:10px;overflow-x:visible;padding:0;}
-    .shop-cat-visual-card{min-width:0;max-width:none;gap:5px;}
+    /* Mobile: Single Horizontal Scroll Row Without Boxes */
+    .shop-cat-visual-grid{gap:12px;padding:4px 4px 8px;}
+    .shop-cat-visual-card{min-width:102px;max-width:108px;gap:5px;}
     .shop-cat-visual-card img{width:96px;height:96px;}
     .shop-cat-visual-card span{font-size:11px;}
 
-    .shop-flv-visual-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:10px;overflow-x:visible;padding:0;}
-    .shop-flv-visual-card{min-width:0;max-width:none;gap:5px;}
+    .shop-flv-visual-grid{gap:12px;padding:4px 4px 8px;}
+    .shop-flv-visual-card{min-width:88px;max-width:96px;gap:5px;}
     .shop-flv-visual-card .flv-badge-icon{width:64px;height:64px;font-size:38px;}
     .shop-flv-visual-card span{font-size:11px;}
 
@@ -407,7 +413,11 @@
     <h2>Shop By Category</h2>
     <p>Tap any category to filter supplements instantly.</p>
   </div>
-  <div class="shop-cat-visual-grid" id="shopByCategoryGrid"></div>
+  <div class="h-scroll-wrapper">
+    <button type="button" class="h-scroll-arrow prev" onclick="scrollHorizontalRow('shopByCategoryGrid', -320)" aria-label="Scroll left">‹</button>
+    <div class="shop-cat-visual-grid" id="shopByCategoryGrid"></div>
+    <button type="button" class="h-scroll-arrow next" onclick="scrollHorizontalRow('shopByCategoryGrid', 320)" aria-label="Scroll right">›</button>
+  </div>
 </section>
 
 <!-- Shop By Flavours -->
@@ -416,7 +426,11 @@
     <h2>Shop by Flavours</h2>
     <p>Pick your favorite taste and find matching supplements.</p>
   </div>
-  <div class="shop-flv-visual-grid" id="shopByFlavoursGrid"></div>
+  <div class="h-scroll-wrapper">
+    <button type="button" class="h-scroll-arrow prev" onclick="scrollHorizontalRow('shopByFlavoursGrid', -320)" aria-label="Scroll left">‹</button>
+    <div class="shop-flv-visual-grid" id="shopByFlavoursGrid"></div>
+    <button type="button" class="h-scroll-arrow next" onclick="scrollHorizontalRow('shopByFlavoursGrid', 320)" aria-label="Scroll right">›</button>
+  </div>
 </section>
 
 <section class="section reveal" id="deals" style="display:none;">
@@ -821,6 +835,11 @@
   let activeCoupon = null;
   let isHorizontalRow = false;
   let activeCategoryKey = "";
+
+  function scrollHorizontalRow(containerId, offset) {
+    const el = document.getElementById(containerId);
+    if (el) el.scrollBy({ left: offset, behavior: 'smooth' });
+  }
 
   function getSaleTagValue(p) {
     if (!p) return "";
