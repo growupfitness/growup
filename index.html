@@ -66,7 +66,6 @@
   .suggestion-title{font-size:12px;font-weight:700;color:var(--chalk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .suggestion-sub{font-size:10px;color:var(--steel);display:flex;justify-content:space-between;margin-top:2px;}
 
-  /* Borderless Image-Only Horizontal Visual Sections + Desktop Scroll Arrows */
   .visual-section-heading{text-align:center;margin-bottom:16px;}
   .visual-section-heading h2{font-size:34px;color:var(--chalk);margin-bottom:4px;}
   .visual-section-heading p{font-size:12.5px;color:var(--steel);}
@@ -88,9 +87,10 @@
 
   .shop-flv-visual-grid{display:flex;flex-direction:row;gap:18px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 42px 8px;align-items:flex-start;width:100%;}
   .shop-flv-visual-grid::-webkit-scrollbar{display:none;}
-  .shop-flv-visual-card{background:transparent;border:none;box-shadow:none;border-radius:0;padding:0;min-width:112px;max-width:122px;flex-shrink:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;transition:transform 0.2s ease;}
+  .shop-flv-visual-card{background:transparent;border:none;box-shadow:none;border-radius:0;padding:0;min-width:124px;max-width:132px;flex-shrink:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;transition:transform 0.2s ease;}
   .shop-flv-visual-card:hover{transform:translateY(-3px);background:transparent;border:none;}
-  .shop-flv-visual-card .flv-badge-icon{width:76px;height:76px;border-radius:0;background:transparent;border:none;display:flex;align-items:center;justify-content:center;font-size:48px;line-height:1;}
+  .shop-flv-visual-card img.flv-custom-img{width:112px;height:112px;object-fit:contain;display:block;background:transparent;border:none;}
+  .shop-flv-visual-card .flv-badge-icon{width:84px;height:84px;border-radius:0;background:transparent;border:none;display:flex;align-items:center;justify-content:center;font-size:48px;line-height:1;}
   .shop-flv-visual-card span{font-size:12px;font-weight:700;color:var(--chalk);line-height:1.25;}
 
   .nav-links{display:flex;gap:18px;font-size:13px;font-weight:600;letter-spacing:0.5px;}
@@ -195,7 +195,6 @@
   .section-head h2{font-size:32px;}
   .section-head p{color:var(--steel);max-width:440px;font-size:12.5px;line-height:1.35;}
 
-  /* Compact 01 — Shop Your Way */
   .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
   .cat-card{background:var(--iron-light);border:1px solid var(--border-color);border-radius:8px;padding:14px 14px;position:relative;overflow:hidden;transition:border-color .2s,transform .2s; cursor:pointer;display:flex;align-items:center;gap:12px;}
   .cat-card:hover{border-color:var(--ember);transform:translateY(-2px);}
@@ -203,7 +202,6 @@
   .cat-card h3{font-size:18px;margin-bottom:2px;}
   .cat-card p{color:var(--steel);font-size:11.5px;line-height:1.3;}
 
-  /* Recent Customer Purchases Strip Between 01 and 02 */
   .featured-strip-shell{background:var(--iron-light);border:1px solid var(--border-color);border-radius:10px;padding:16px;}
   .featured-strip-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;}
   .featured-strip-head h3{font-size:22px;color:var(--chalk);}
@@ -305,14 +303,14 @@
     .search-box input{padding:8px 12px 8px 34px; font-size:12px;}
     .search-suggestions-dropdown{width:100%; min-width:auto;}
 
-    /* Mobile: Single Horizontal Scroll Row Without Boxes */
     .shop-cat-visual-grid{gap:12px;padding:4px 4px 8px;}
     .shop-cat-visual-card{min-width:102px;max-width:108px;gap:5px;}
     .shop-cat-visual-card img{width:96px;height:96px;}
     .shop-cat-visual-card span{font-size:11px;}
 
     .shop-flv-visual-grid{gap:12px;padding:4px 4px 8px;}
-    .shop-flv-visual-card{min-width:88px;max-width:96px;gap:5px;}
+    .shop-flv-visual-card{min-width:98px;max-width:106px;gap:5px;}
+    .shop-flv-visual-card img.flv-custom-img{width:90px;height:90px;}
     .shop-flv-visual-card .flv-badge-icon{width:64px;height:64px;font-size:38px;}
     .shop-flv-visual-card span{font-size:11px;}
 
@@ -805,6 +803,16 @@
     "skin & wellness": ""
   };
 
+  const FLAVOUR_CUSTOM_IMAGES = {
+    "blueberry": "https://github.com/growupfitness/growup/blob/main/Flavours%20Icon/BlueBerry%20Flavour%20Icon.webp?raw=true",
+    "chocolate": "https://github.com/growupfitness/growup/blob/main/Flavours%20Icon/Chocolate%20Flavour%20Icon.webp?raw=true",
+    "fruit punch": "https://github.com/growupfitness/growup/blob/main/Flavours%20Icon/Fruit%20Punch%20Flavour%20Icon.webp?raw=true",
+    "malai kulfi": "https://github.com/growupfitness/growup/blob/main/Flavours%20Icon/Malai%20Kulfi%20Flavour%20Icon.webp?raw=true",
+    "orange": "https://github.com/growupfitness/growup/blob/main/Flavours%20Icon/Orange%20Flavour%20Icon.webp?raw=true",
+    "unflavored": "https://github.com/growupfitness/growup/blob/main/Flavours%20Icon/Unflavored%20Icon.webp?raw=true",
+    "unflavoured": "https://github.com/growupfitness/growup/blob/main/Flavours%20Icon/Unflavored%20Icon.webp?raw=true"
+  };
+
   const CATEGORY_CONFIG = [
     { key: "protein", label: "Proteins", isSale: false },
     { key: "fat loss protein", label: "Fat Loss Protein", isSale: false },
@@ -908,6 +916,19 @@
     }
   }
 
+  function getFlavourCustomImage(name) {
+    const n = String(name || "").trim().toLowerCase();
+    if (!n) return "";
+    if (FLAVOUR_CUSTOM_IMAGES[n]) return FLAVOUR_CUSTOM_IMAGES[n];
+    if (n.includes("blueberry")) return FLAVOUR_CUSTOM_IMAGES["blueberry"];
+    if (n.includes("chocolate") || n.includes("choco")) return FLAVOUR_CUSTOM_IMAGES["chocolate"];
+    if (n.includes("fruit punch") || n.includes("punch")) return FLAVOUR_CUSTOM_IMAGES["fruit punch"];
+    if (n.includes("malai kulfi") || n.includes("kulfi")) return FLAVOUR_CUSTOM_IMAGES["malai kulfi"];
+    if (n.includes("orange")) return FLAVOUR_CUSTOM_IMAGES["orange"];
+    if (n.includes("unflavor") || n.includes("unflavoured") || n.includes("raw")) return FLAVOUR_CUSTOM_IMAGES["unflavored"];
+    return "";
+  }
+
   function getFlavourEmoji(name) {
     const n = String(name || "").toLowerCase();
     if (n.includes("chocolate") || n.includes("choco")) return "🍫";
@@ -943,12 +964,18 @@
       return;
     }
 
-    grid.innerHTML = uniqueFlavours.map(flv => `
-      <div class="shop-flv-visual-card" onclick="filterByFlavour('${escapeQuotes(flv)}')">
-        <div class="flv-badge-icon">${getFlavourEmoji(flv)}</div>
-        <span>${flv}</span>
-      </div>
-    `).join("");
+    grid.innerHTML = uniqueFlavours.map(flv => {
+      const customImg = getFlavourCustomImage(flv);
+      const visualHTML = customImg
+        ? `<img src="${customImg}" alt="${flv}" class="flv-custom-img" onerror="this.outerHTML='<div class=\\'flv-badge-icon\\'>${getFlavourEmoji(flv)}</div>'">`
+        : `<div class="flv-badge-icon">${getFlavourEmoji(flv)}</div>`;
+      return `
+        <div class="shop-flv-visual-card" onclick="filterByFlavour('${escapeQuotes(flv)}')">
+          ${visualHTML}
+          <span>${flv}</span>
+        </div>
+      `;
+    }).join("");
   }
 
   function filterBySkinWellness(displayLabel = "Skin & Wellness") {
