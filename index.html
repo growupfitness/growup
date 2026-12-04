@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://growupfitness.vercel.app/">
 <meta property="og:title" content="Grow Up Fitness — Fuel The Grind">
-<meta property="og:description" content="100% Genuine &amp; Importer Certified Supplements. Lab-tested protein, pre-workouts and recovery fuel. Order directly via UPI &amp; WhatsApp.">
+<meta property="og:description" content="100% Genuine &amp; Importer Certified Supplements. Lab-tested protein, pre-workouts and recovery fuel. Order directly via PhonePe Gateway &amp; WhatsApp.">
 <meta property="og:image" content="https://growupfitness.vercel.app/growup-logo-square.png">
 <meta property="og:image:secure_url" content="https://growupfitness.vercel.app/growup-logo-square.png">
 <meta property="og:image:type" content="image/png">
@@ -292,7 +292,6 @@
   .order-item-footer {display: flex;justify-content: space-between;align-items: center;border-top: 1px dashed var(--border-color);padding-top: 8px;margin-top: 2px;}
   .order-status-badge {padding: 3px 8px;border-radius: 4px;font-size: 10px;font-weight: 800;text-transform: uppercase;background: rgba(245, 158, 11, 0.15);color: #f59e0b;}
   .order-status-badge.confirmed {background: rgba(16, 185, 129, 0.15);color: #10b981;}
-  .upi-copy-pill {display: flex;align-items: center;justify-content: space-between;background: var(--iron);border: 1px dashed var(--ember);padding: 8px 12px;border-radius: 6px;margin: 12px 0 14px;font-size: 12px;font-weight: 700;color: var(--chalk);}
 
   @media(max-width:768px){
     body { padding-top: 126px; }
@@ -725,26 +724,21 @@
   </div>
 </div>
 
-<!-- STEP 2: PHONEPE PAYMENT GATEWAY + BACKUP UPI/WHATSAPP OPTIONS -->
+<!-- STEP 2: PHONEPE PAYMENT GATEWAY MODAL -->
 <div class="modal-overlay" id="proofModal">
   <div style="display:flex; align-items:center; justify-content:center; width:100%; height:100%; padding:14px;">
     <div class="login-box" style="text-align:center; max-width:440px;">
       <button class="modal-close" onclick="closeProofModal()">✕</button>
-      <div style="font-size:34px; margin-bottom:8px;">📲</div>
-      <h2 style="margin-bottom:6px;">Pay <span id="payModalAmount" style="color:var(--ember);">₹0</span> via UPI</h2>
-      <p class="sub-text" style="margin-bottom:12px;">Payment app open ho gaya hoga. Agar open nahi hua toh neeche tap karein:</p>
+      <div style="font-size:34px; margin-bottom:8px;">💳</div>
+      <h2 style="margin-bottom:6px;">Pay <span id="payModalAmount" style="color:var(--ember);">₹0</span> via PhonePe</h2>
+      <p class="sub-text" id="gatewayStatusNote" style="margin-bottom:14px;">PhonePe Payment Gateway checkout page open ho raha hai. Agar page open nahi hua toh neeche button tap karein:</p>
 
-      <a href="#" id="directUpiAppBtn" class="btn-primary" style="display:block; text-align:center; margin-bottom:10px;">
-        ⚡ Open Payment / UPI App (Amount Auto-Filled)
+      <a href="#" id="directPhonePeBtn" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display:block; text-align:center; margin-bottom:10px;">
+        ⚡ Open PhonePe Gateway
       </a>
 
-      <div class="upi-copy-pill">
-        <span id="upiIdText">Q327996912@ybl</span>
-        <button type="button" onclick="copyUpiId()" id="copyUpiBtn" style="background:var(--ember); color:#fff; border:none; padding:5px 10px; border-radius:4px; font-size:11px; font-weight:700; cursor:pointer;">📋 Copy UPI</button>
-      </div>
-
       <a href="#" id="whatsappProofBtn" target="_blank" class="btn-primary" style="display:block; text-align:center; margin-bottom:10px; background:#25D366;">
-        🟢 Send Payment Screenshot on WhatsApp
+        🟢 Share Order Details on WhatsApp
       </a>
 
       <button class="btn-ghost" onclick="finishOrderProcess()" style="width:100%;">Done / Close</button>
@@ -786,8 +780,6 @@
 
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbwoPMtzyJI1bq4HiH5Z1WEboc_8XMOZK8bnPmnCIvvpIpkCUbetYNGd_isyCFiNI-in/exec";
-  const MERCHANT_UPI = "Q327996912@ybl";
-  const MERCHANT_NAME = "Grow Up Fitness";
 
   const CATEGORY_CUSTOM_IMAGES = {
     "all": "",
@@ -2173,14 +2165,6 @@
   function closeCheckoutModal() { document.getElementById("checkoutModal").classList.remove("open"); }
   function closeProofModal() { document.getElementById("proofModal").classList.remove("open"); }
 
-  function copyUpiId() {
-    navigator.clipboard.writeText(MERCHANT_UPI).then(() => {
-      const btn = document.getElementById("copyUpiBtn");
-      btn.innerText = "✅ Copied!";
-      setTimeout(() => { btn.innerText = "📋 Copy UPI"; }, 2000);
-    });
-  }
-
   async function launchPhonePePayment() {
     if (isCheckingOut) return;
     const fullName = document.getElementById("chkFullName").value.trim();
@@ -2217,6 +2201,7 @@
 
     let pgOrderId = "";
     let pgRedirectUrl = "";
+    let pgErrorMsg = "";
 
     try {
       const pgRes = await fetch(API_URL, {
@@ -2235,10 +2220,10 @@
         pgRedirectUrl = pgData.redirectUrl;
         pgOrderId = pgData.merchantOrderId || "";
       } else {
-        console.warn("PhonePe PG response:", pgData);
+        pgErrorMsg = (pgData && pgData.error) ? pgData.error : "PhonePe Gateway URL generate nahi ho paya.";
       }
     } catch (err) {
-      console.error("PhonePe order error:", err);
+      pgErrorMsg = err.message || "Gateway connection error";
     }
 
     try {
@@ -2251,28 +2236,27 @@
           items: itemsCombined,
           pointsUsed: appliedRewardDiscount,
           couponUsed: activeCoupon ? activeCoupon.code : "",
-          fileName: pgOrderId ? ("PhonePe PG: " + pgOrderId) : "Sent via WhatsApp"
+          fileName: pgOrderId ? ("PhonePe PG: " + pgOrderId) : "PhonePe Gateway Pending"
         })
       });
     } catch (err) { console.error(err); }
 
     const couponLine = usedCouponCode ? `\nCoupon Applied: ${usedCouponCode}` : "";
-    const waText = encodeURIComponent(`Hi Grow Up Fitness, order for ₹${finalPayable} (Points used: ${appliedRewardDiscount}).${couponLine}\nName: ${fullName}\nPhone: ${phone}\nPincode: ${pincode}\nAddress: ${address}, ${city}, ${state}`);
+    const waText = encodeURIComponent(`Hi Grow Up Fitness, order for ₹${finalPayable} (Points used: ${appliedRewardDiscount}).${couponLine}\nOrder ID: ${pgOrderId || "Pending"}\nName: ${fullName}\nPhone: ${phone}\nPincode: ${pincode}\nAddress: ${address}, ${city}, ${state}`);
     document.getElementById("whatsappProofBtn").href = `https://wa.me/919571214461?text=${waText}`;
-
-    const upiLink = `upi://pay?pa=${MERCHANT_UPI}&pn=${encodeURIComponent(MERCHANT_NAME)}&am=${finalPayable}&cu=INR&tn=${encodeURIComponent("Order by " + fullName)}`;
     document.getElementById("payModalAmount").innerText = `₹${finalPayable}`;
-    document.getElementById("upiIdText").innerText = MERCHANT_UPI;
 
     closeCheckoutModal();
 
     if (pgRedirectUrl) {
-      document.getElementById("directUpiAppBtn").href = pgRedirectUrl;
+      document.getElementById("directPhonePeBtn").href = pgRedirectUrl;
+      document.getElementById("directPhonePeBtn").style.display = "block";
+      document.getElementById("gatewayStatusNote").innerText = "PhonePe Payment Gateway open ho raha hai. Agar redirect nahi hua toh neeche tap karein:";
       window.location.href = pgRedirectUrl;
     } else {
-      document.getElementById("directUpiAppBtn").href = upiLink;
+      document.getElementById("directPhonePeBtn").style.display = "none";
+      document.getElementById("gatewayStatusNote").innerText = `Gateway Status: ${pgErrorMsg}. Aapka order record ho gaya hai—confirm karne ke liye WhatsApp par message bhejein.`;
       document.getElementById("proofModal").classList.add("open");
-      window.location.href = upiLink;
     }
 
     setTimeout(() => {
@@ -2318,7 +2302,7 @@
     syncCart();
     renderCartBadge();
     closeProofModal();
-    alert("Order completed! Thank you for shopping with Grow Up Fitness.");
+    alert("Order details saved! Thank you for shopping with Grow Up Fitness.");
   }
 
   ["cartDrawer", "wishlistDrawer", "loginModal", "checkoutModal", "proofModal", "productModal", "brandModal", "flavourModal", "orderHistoryDrawer"].forEach(id => {
