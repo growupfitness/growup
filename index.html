@@ -721,21 +721,21 @@
       </div>
     </div>
 
-    <button class="btn-primary" id="proceedPayBtn" onclick="launchUPIPayment()" style="width:100%;">Proceed to Pay via UPI</button>
+    <button class="btn-primary" id="proceedPayBtn" onclick="launchPhonePePayment()" style="width:100%;">Proceed to Pay via PhonePe</button>
   </div>
 </div>
 
-<!-- STEP 2: PHONEPE UPI DIRECT REDIRECT + BACKUP OPTIONS -->
+<!-- STEP 2: PHONEPE PAYMENT GATEWAY + BACKUP OPTIONS -->
 <div class="modal-overlay" id="proofModal">
   <div style="display:flex; align-items:center; justify-content:center; width:100%; height:100%; padding:14px;">
     <div class="login-box" style="text-align:center; max-width:440px;">
       <button class="modal-close" onclick="closeProofModal()">✕</button>
-      <div style="font-size:34px; margin-bottom:8px;">📲</div>
-      <h2 style="margin-bottom:6px;">Pay <span id="payModalAmount" style="color:var(--ember);">₹0</span> via UPI</h2>
-      <p class="sub-text" style="margin-bottom:12px;">Payment app open ho gaya hoga. Agar open nahi hua toh neeche tap karein:</p>
+      <div style="font-size:34px; margin-bottom:8px;">💳</div>
+      <h2 style="margin-bottom:6px;">Pay <span id="payModalAmount" style="color:var(--ember);">₹0</span> via PhonePe</h2>
+      <p class="sub-text" style="margin-bottom:12px;">PhonePe Payment Gateway page open ho gaya hoga. Agar open nahi hua toh neeche tap karein:</p>
 
-      <a href="#" id="directUpiAppBtn" class="btn-primary" style="display:block; text-align:center; margin-bottom:10px;">
-        ⚡ Open UPI App (Amount Auto-Filled)
+      <a href="#" id="directPhonePeBtn" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display:block; text-align:center; margin-bottom:10px;">
+        ⚡ Open PhonePe Gateway Page
       </a>
 
       <div class="upi-copy-pill">
@@ -744,7 +744,7 @@
       </div>
 
       <a href="#" id="whatsappProofBtn" target="_blank" class="btn-primary" style="display:block; text-align:center; margin-bottom:10px; background:#25D366;">
-        🟢 Send Payment Screenshot on WhatsApp
+        🟢 Send Order / Payment Details on WhatsApp
       </a>
 
       <button class="btn-ghost" onclick="finishOrderProcess()" style="width:100%;">Done / Close</button>
@@ -785,9 +785,8 @@
 <a href="https://wa.me/919571214461?text=Hi,%20I%20have%20an%20inquiry" target="_blank" class="wa-float">💬</a>
 
 <script>
-  const API_URL = "https://script.google.com/macros/s/AKfycbzkfenVMprvsaoDWVK6PX0Lc7JpmM3ND4HbjIlbNcEYiT7B3bVi6l8med6cOWGE_3I/exec";
+  const API_URL = "https://script.google.com/macros/s/AKfycbwy5oUuNFh4HKwzX8sanZFbx9pSH27KHClm19lu4fncqO07sFGS-CA3bIWTrFMVGvMn/exec";
   const MERCHANT_UPI = "Q327996912@ybl";
-  const MERCHANT_NAME = "Grow Up Fitness";
 
   const CATEGORY_CUSTOM_IMAGES = {
     "all": "",
@@ -809,6 +808,7 @@
     "fruit punch": "https://github.com/growupfitness/growup/blob/main/Flavours%20Icon/Fruit%20Punch%20Flavour%20Icon.webp?raw=true",
     "malai kulfi": "https://github.com/growupfitness/growup/blob/main/Flavours%20Icon/Malai%20Kulfi%20Flavour%20Icon.webp?raw=true",
     "orange": "https://github.com/growupfitness/growup/blob/main/Flavours%20Icon/Orange%20Flavour%20Icon.webp?raw=true",
+    "unflavored": "https://github.com/growupfitness/growup/blob/main/Flavours%20Icon/Unflavored%20Icon.webp?raw=true",
     "unflavoured": "https://github.com/growupfitness/growup/blob/main/Flavours%20Icon/Unflavored%20Icon.webp?raw=true"
   };
 
@@ -1597,8 +1597,8 @@
         const parsed = parseOrderString(ord.itemText);
         const dateStr = ord.date || "Recent";
         const totalAmount = Number(ord.amount) || 0;
-        const statusStr = ord.status || "Pending Order";
-        const isConfirmed = statusStr.toLowerCase().includes("confirm");
+        const statusStr = ord.status || "Pending Payment";
+        const isConfirmed = statusStr.toLowerCase().includes("confirm") || statusStr.toLowerCase().includes("paid") || statusStr.toLowerCase().includes("complet");
         const matchedProduct = allProducts.find(p => (p["Product Name"] || "").trim().toLowerCase() === parsed.title.toLowerCase());
         const pidToOrder = matchedProduct ? getProductKey(matchedProduct) : "";
         return `
@@ -1611,7 +1611,7 @@
               ${parsed.qty ? `<span class="meta-tag">Qty: ${parsed.qty}</span>` : ''}
             </div>
             <div class="order-item-footer">
-              <div><span style="font-size:10px; color:var(--steel); display:block;">Paid Amount</span><span style="font-size:15px; font-weight:800; color:var(--chalk);">₹${totalAmount || 'Paid'}</span></div>
+              <div><span style="font-size:10px; color:var(--steel); display:block;">Order Amount</span><span style="font-size:15px; font-weight:800; color:var(--chalk);">₹${totalAmount || 'Paid'}</span></div>
               ${matchedProduct ? `<button class="btn-ghost" style="padding:5px 12px; font-size:11px;" onclick="reorderProduct('${escapeQuotes(pidToOrder)}')">↻ Re-order</button>` : ''}
             </div>
           </div>
@@ -2180,7 +2180,7 @@
     });
   }
 
-  async function launchUPIPayment() {
+  async function launchPhonePePayment() {
     if (isCheckingOut) return;
     const fullName = document.getElementById("chkFullName").value.trim();
     const phone = document.getElementById("chkPhone").value.trim();
@@ -2200,7 +2200,7 @@
     const payBtn = document.getElementById("proceedPayBtn");
     isCheckingOut = true;
     payBtn.disabled = true;
-    payBtn.innerText = "Saving Order...";
+    payBtn.innerText = "Connecting PhonePe...";
 
     const nameParts = fullName.split(/\s+/);
     const firstName = nameParts[0] || fullName;
@@ -2214,36 +2214,102 @@
       return p ? `${p["Product Name"]} (${p["Weight / Size"] || ""}) [${p["Flavour"] || ""}] x${item.qty}` : "";
     }).filter(Boolean).join(", ");
 
+    const couponLine = usedCouponCode ? `\nCoupon Applied: ${usedCouponCode}` : "";
+    const waText = encodeURIComponent(`Hi Grow Up Fitness, order for ₹${finalPayable} (Points used: ${appliedRewardDiscount}).${couponLine}\nName: ${fullName}\nPhone: ${phone}\nPincode: ${pincode}\nAddress: ${address}, ${city}, ${state}`);
+    document.getElementById("whatsappProofBtn").href = `https://wa.me/919571214461?text=${waText}`;
+    document.getElementById("payModalAmount").innerText = `₹${finalPayable}`;
+    document.getElementById("upiIdText").innerText = MERCHANT_UPI;
+
+    let pgOrderId = "";
+    let pgRedirectUrl = "";
+
+    try {
+      const pgRes = await fetch(API_URL, {
+        method: "POST",
+        body: JSON.stringify({
+          action: "createPhonePeOrder",
+          customerName: fullName,
+          phone: phone,
+          amount: finalPayable,
+          items: itemsCombined,
+          redirectUrl: window.location.origin + window.location.pathname
+        })
+      });
+      const pgData = await pgRes.json();
+      if (pgData && pgData.success && pgData.redirectUrl) {
+        pgRedirectUrl = pgData.redirectUrl;
+        pgOrderId = pgData.merchantOrderId || "";
+      } else {
+        alert("PhonePe Gateway Note: " + (pgData && pgData.error ? pgData.error : "Gateway link generate nahi ho paya, backup option khul raha hai."));
+      }
+    } catch (err) {
+      console.error("PhonePe order error:", err);
+    }
+
     try {
       await fetch(API_URL, {
         method: "POST",
         body: JSON.stringify({
-          action: "saveOrder", firstName, lastName, phone, email, address, city, state, pincode,
-          amount: finalPayable, items: itemsCombined, pointsUsed: appliedRewardDiscount,
-          couponUsed: activeCoupon ? activeCoupon.code : "", fileName: "Sent via WhatsApp"
+          action: "saveOrder",
+          firstName, lastName, phone, email, address, city, state, pincode,
+          amount: finalPayable,
+          items: itemsCombined,
+          pointsUsed: appliedRewardDiscount,
+          couponUsed: activeCoupon ? activeCoupon.code : "",
+          merchantOrderId: pgOrderId,
+          fileName: pgOrderId ? "PhonePe PG" : "Manual / WhatsApp",
+          status: pgOrderId ? "Initiated (PhonePe)" : "Pending Payment"
         })
       });
-    } catch (err) { console.error(err); }
-
-    const couponLine = usedCouponCode ? `\nCoupon Applied: ${usedCouponCode}` : "";
-    const waText = encodeURIComponent(`Hi Grow Up Fitness, order for ₹${finalPayable} (Points used: ${appliedRewardDiscount}).${couponLine}\nName: ${fullName}\nPhone: ${phone}\nPincode: ${pincode}\nAddress: ${address}, ${city}, ${state}`);
-    document.getElementById("whatsappProofBtn").href = `https://wa.me/919571214461?text=${waText}`;
-
-    const upiLink = `upi://pay?pa=${MERCHANT_UPI}&pn=${encodeURIComponent(MERCHANT_NAME)}&am=${finalPayable}&cu=INR&tn=${encodeURIComponent("Order by " + fullName)}`;
-    document.getElementById("payModalAmount").innerText = `₹${finalPayable}`;
-    document.getElementById("upiIdText").innerText = MERCHANT_UPI;
-    document.getElementById("directUpiAppBtn").href = upiLink;
+    } catch (err) {
+      console.error("Save order error:", err);
+    }
 
     closeCheckoutModal();
-    document.getElementById("proofModal").classList.add("open");
 
-    window.location.href = upiLink;
+    if (pgRedirectUrl) {
+      document.getElementById("directPhonePeBtn").href = pgRedirectUrl;
+      window.location.href = pgRedirectUrl;
+    } else {
+      document.getElementById("directPhonePeBtn").href = "https://business.phonepe.com/login";
+      document.getElementById("proofModal").classList.add("open");
+    }
 
     setTimeout(() => {
       isCheckingOut = false;
       payBtn.disabled = false;
-      payBtn.innerText = "Proceed to Pay via UPI";
+      payBtn.innerText = "Proceed to Pay via PhonePe";
     }, 2000);
+  }
+
+  async function verifyPhonePeReturnStatus() {
+    const params = new URLSearchParams(window.location.search);
+    const pgOrderId = params.get("pgOrderId");
+    if (!pgOrderId) return;
+
+    try {
+      const res = await fetch(`${API_URL}?action=checkPhonePeStatus&orderId=${encodeURIComponent(pgOrderId)}&_t=${new Date().getTime()}`);
+      const statusData = await res.json();
+      const stateStr = (statusData && statusData.state) ? String(statusData.state).toUpperCase() : "";
+
+      if (stateStr === "COMPLETED" || stateStr === "PAID" || stateStr === "SUCCESS") {
+        cart = [];
+        activeCoupon = null;
+        syncCart();
+        renderCartBadge();
+        alert(`✅ Payment Successful! Order ID: ${pgOrderId}`);
+      } else if (stateStr === "FAILED" || stateStr === "CANCELLED" || stateStr === "DECLINED") {
+        alert(`⚠️ Payment status: ${stateStr} (Order ID: ${pgOrderId}). Aap cart se dobara try kar sakte hain.`);
+      } else {
+        alert(`ℹ️ Order ID: ${pgOrderId} — Payment status: ${stateStr || "Processing"}.`);
+      }
+
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+    } catch (e) {
+      console.error("Status check error:", e);
+    }
   }
 
   function finishOrderProcess() {
@@ -2264,6 +2330,7 @@
   loadProducts();
   loadBrandsAndCertificates();
   loadGallery();
+  verifyPhonePeReturnStatus();
 </script>
 </body>
 </html>
