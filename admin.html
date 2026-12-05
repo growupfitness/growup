@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grow Up Fitness — Store Stock & Offline POS</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#64748b;
+    --accent:#0072ff;--ok:#10b981;--warn:#f59e0b;--err:#ef4444;
+    --border:rgba(15,23,42,0.12);--radius:8px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;padding:20px;min-height:100vh;}
+  .wrap{max-width:720px;margin:0 auto;}
+  .top-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:10px;flex-wrap:wrap;}
+  .top-head h1{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:1px;}
+  .back-link{font-size:12px;font-weight:700;color:var(--accent);text-decoration:none;border:1px solid var(--border);padding:7px 12px;border-radius:var(--radius);background:var(--card);}
+
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:0 6px 24px rgba(0,0,0,0.05);}
+  .pin-box{max-width:360px;margin:60px auto;text-align:center;}
+  .pin-box h2{font-size:20px;margin-bottom:8px;}
+  .pin-box p{font-size:12.5px;color:var(--muted);margin-bottom:14px;}
+
+  .tabs{display:flex;gap:8px;margin-bottom:18px;border-bottom:1px solid var(--border);padding-bottom:10px;}
+  .tab-btn{flex:1;padding:10px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-weight:700;font-size:13px;border-radius:var(--radius);cursor:pointer;}
+  .tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .field{margin-bottom:12px;}
+  .field label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.4px;}
+  .field input,.field select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--ink);font-size:13px;font-family:'Inter',sans-serif;outline:none;}
+  .field input:focus,.field select:focus{border-color:var(--accent);}
+
+  .info-strip{background:rgba(0,114,255,0.06);border:1px dashed var(--accent);border-radius:6px;padding:10px 12px;margin-bottom:14px;font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+  .info-strip strong{color:var(--accent);}
+
+  .btn-submit{width:100%;padding:12px;border:none;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:13px;cursor:pointer;}
+  .btn-submit:disabled{opacity:0.6;cursor:not-allowed;}
+
+  .status-box{margin-top:14px;padding:10px 12px;border-radius:6px;font-size:12.5px;font-weight:600;display:none;}
+  .status-box.ok{display:block;background:rgba(16,185,129,0.12);color:#047857;border:1px solid rgba(16,185,129,0.35);}
+  .status-box.err{display:block;background:rgba(239,68,68,0.12);color:#b91c1c;border:1px solid rgba(239,68,68,0.35);}
+
+  @media(max-width:600px){ .grid-2{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="top-head">
+    <h1>GROW UP FITNESS — STORE DESK</h1>
+    <a href="index.html" class="back-link">← Back to Store</a>
+  </div>
+
+  <div class="card pin-box" id="pinGate">
+    <h2>🔒 Store Staff PIN</h2>
+    <p>Stock In aur Offline Counter Sale ke liye PIN enter karein.</p>
+    <div class="field">
+      <input type="password" id="pinInput" placeholder="Enter PIN" maxlength="8" onkeydown="if(event.key==='Enter') unlockDesk()">
+    </div>
+    <button class="btn-submit" onclick="unlockDesk()">Unlock Store Desk</button>
+    <div class="status-box err" id="pinErr"></div>
+  </div>
+
+  <div class="card" id="deskPanel" style="display:none;">
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tabStockIn" onclick="switchTab('stockIn')">📦 Stock In (Naya Maal)</button>
+      <button type="button" class="tab-btn" id="tabOfflineSale" onclick="switchTab('offlineSale')">🧾 Offline Sale (Counter)</button>
+    </div>
+
+    <!-- STOCK IN FORM -->
+    <div id="formStockIn">
+      <div class="grid-2">
+        <div class="field">
+          <label>Invoice / Bill No.</label>
+          <input type="text" id="inInvoice" placeholder="e.g. INV-2026-104">
+        </div>
+        <div class="field">
+          <label>Supplier / Distributor</label>
+          <input type="text" id="inSupplier" placeholder="e.g. Authorized Importer / Dealer">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Product Name *</label>
+        <select id="inProduct" onchange="onProductChange('in')"></select>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Weight / Size *</label>
+          <select id="inWeight" onchange="onWeightChange('in')"></select>
+        </div>
+        <div class="field">
+          <label>Flavour *</label>
+          <select id="inFlavour" onchange="updatePreview('in')"></select>
+        </div>
+      </div>
+
+      <div class="info-strip" id="inPreviewStrip">
+        <span>Current Stock: <strong id="inCurrStock">-</strong></span>
+        <span>Discount %: <strong id="inDiscPct">0</strong>%</span>
+        <span>Est. Selling Price: <strong id="inEstSp">₹0</strong></span>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Batch MRP (₹) *</label>
+          <input type="number" id="inMrp" placeholder="e.g. 8000" oninput="updatePreview('in')">
+        </div>
+        <div class="field">
+          <label>Purchase Rate (₹)</label>
+          <input type="number" id="inPurchaseRate" placeholder="e.g. 5500">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Opening Qty (Kitne Dabbe Aaye) *</label>
+        <input type="number" id="inQty" placeholder="e.g. 5" min="1">
+      </div>
+
+      <button type="button" class="btn-submit" id="btnSubmitStockIn" onclick="submitStockIn()">Save Stock Batch to Inventory</button>
+      <div class="status-box" id="statusStockIn"></div>
+    </div>
+
+    <!-- OFFLINE SALE FORM -->
+    <div id="formOfflineSale" style="display:none;">
+      <div class="field">
+        <label>Product Name *</label>
+        <select id="saleProduct" onchange="onProductChange('sale')"></select>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Weight / Size *</label>
+          <select id="saleWeight" onchange="onWeightChange('sale')"></select>
+        </div>
+        <div class="field">
+          <label>Flavour *</label>
+          <select id="saleFlavour" onchange="updatePreview('sale')"></select>
+        </div>
+      </div>
+
+      <div class="info-strip" id="salePreviewStrip">
+        <span>Available Stock: <strong id="saleCurrStock">-</strong></span>
+        <span>Active MRP: <strong id="saleCurrMrp">₹0</strong></span>
+        <span>Suggested Price: <strong id="saleSugSp">₹0</strong></span>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Qty Sold *</label>
+          <input type="number" id="saleQty" value="1" min="1">
+        </div>
+        <div class="field">
+          <label>Selling Price Per Unit (₹) *</label>
+          <input type="number" id="salePrice" placeholder="Auto-filled">
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Payment Mode</label>
+          <select id="saleMode">
+            <option value="Cash">Cash</option>
+            <option value="Store UPI">Store UPI</option>
+            <option value="Card">Card</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Customer Name (Optional)</label>
+          <input type="text" id="saleCustomer" placeholder="Walk-in Customer">
+        </div>
+      </div>
+
+      <button type="button" class="btn-submit" id="btnSubmitSale" onclick="submitOfflineSale()">Deduct FIFO Stock & Record Sale</button>
+      <div class="status-box" id="statusOfflineSale"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const API_URL = "https://script.google.com/macros/s/AKfycbzgk7yuCI7uydF7lko6T2VZAAosxzgQjl2TeZ4UxXkmrHUmM0SGbji8oNtz-7-NaFuf/exec";
+  const STAFF_PIN = "1411";
+
+  let productsList = [];
+
+  function unlockDesk() {
+    const val = document.getElementById("pinInput").value.trim();
+    const err = document.getElementById("pinErr");
+    if (val === STAFF_PIN) {
+      document.getElementById("pinGate").style.display = "none";
+      document.getElementById("deskPanel").style.display = "block";
+      loadCatalogForDesk();
+    } else {
+      err.innerText = "Galat PIN hai.";
+      err.className = "status-box err";
+    }
+  }
+
+  function switchTab(tab) {
+    const isIn = tab === "stockIn";
+    document.getElementById("tabStockIn").classList.toggle("active", isIn);
+    document.getElementById("tabOfflineSale").classList.toggle("active", !isIn);
+    document.getElementById("formStockIn").style.display = isIn ? "block" : "none";
+    document.getElementById("formOfflineSale").style.display = isIn ? "none" : "block";
+  }
+
+  async function loadCatalogForDesk() {
+    try {
+      const res = await fetch(`${API_URL}?action=getProducts&_t=${Date.now()}`);
+      const data = await res.json();
+      productsList = Array.isArray(data) ? data : [];
+      populateProductDropdowns();
+    } catch (e) {
+      alert("Products load nahi ho paaye: " + e.message);
+    }
+  }
+
+  function populateProductDropdowns() {
+    const names = [...new Set(productsList.map(p => String(p["Product Name"] || "").trim()).filter(Boolean))];
+    ["in", "sale"].forEach(prefix => {
+      const sel = document.getElementById(prefix + "Product");
+      sel.innerHTML = names.map(n => `<option value="${esc(n)}">${n}</option>`).join("");
+      onProductChange(prefix);
+    });
+  }
+
+  function onProductChange(prefix) {
+    const pName = document.getElementById(prefix + "Product").value;
+    const weights = [...new Set(
+      productsList
+        .filter(p => String(p["Product Name"] || "").trim() === pName)
+        .map(p => String(p["Weight / Size"] || "").trim())
+        .filter(Boolean)
+    )];
+    const wSel = document.getElementById(prefix + "Weight");
+    wSel.innerHTML = weights.length
+      ? weights.map(w => `<option value="${esc(w)}">${w}</option>`).join("")
+      : `<option value="">Default</option>`;
+    onWeightChange(prefix);
+  }
+
+  function onWeightChange(prefix) {
+    const pName = document.getElementById(prefix + "Product").value;
+    const wVal = document.getElementById(prefix + "Weight").value;
+    const flavours = [...new Set(
+      productsList
+        .filter(p =>
+          String(p["Product Name"] || "").trim() === pName &&
+          (!wVal || String(p["Weight / Size"] || "").trim() === wVal)
+        )
+        .map(p => String(p["Flavour"] || "").trim())
+        .filter(Boolean)
+    )];
+    const fSel = document.getElementById(prefix + "Flavour");
+    fSel.innerHTML = flavours.length
+      ? flavours.map(f => `<option value="${esc(f)}">${f}</option>`).join("")
+      : `<option value="">Standard</option>`;
+    updatePreview(prefix);
+  }
+
+  function findMatchedRow(prefix) {
+    const pName = document.getElementById(prefix + "Product").value;
+    const wVal = document.getElementById(prefix + "Weight").value;
+    const fVal = document.getElementById(prefix + "Flavour").value;
+
+    return productsList.find(p =>
+      String(p["Product Name"] || "").trim() === pName &&
+      String(p["Weight / Size"] || "").trim() === wVal &&
+      String(p["Flavour"] || "").trim() === fVal
+    ) || productsList.find(p => String(p["Product Name"] || "").trim() === pName);
+  }
+
+  function updatePreview(prefix) {
+    const row = findMatchedRow(prefix);
+    if (!row) return;
+
+    const disc = Number(row["Discount %"] || 0) || 0;
+    const stockVal = row["Available Stock"] !== "" && row["Available Stock"] !== undefined
+      ? Number(row["Available Stock"])
+      : (String(row["Stock Status"] || "").toLowerCase() === "out of stock" ? 0 : "Sheet");
+
+    if (prefix === "in") {
+      document.getElementById("inCurrStock").innerText = stockVal;
+      document.getElementById("inDiscPct").innerText = disc;
+      const inputMrp = Number(document.getElementById("inMrp").value || row["MRP"] || 0);
+      const estSp = disc > 0 && inputMrp > 0 ? Math.round(inputMrp * (1 - disc / 100)) : (Number(row["Selling Price"]) || inputMrp);
+      document.getElementById("inEstSp").innerText = "₹" + estSp;
+    } else {
+      const mrp = Number(row["MRP"] || 0);
+      const sp = Number(row["Selling Price"] || 0);
+      document.getElementById("saleCurrStock").innerText = stockVal;
+      document.getElementById("saleCurrMrp").innerText = "₹" + mrp;
+      document.getElementById("saleSugSp").innerText = "₹" + sp;
+      document.getElementById("salePrice").value = sp || "";
+    }
+  }
+
+  async function submitStockIn() {
+    const btn = document.getElementById("btnSubmitStockIn");
+    const box = document.getElementById("statusStockIn");
+    const payload = {
+      action: "stockIn",
+      invoiceNo: document.getElementById("inInvoice").value.trim(),
+      supplier: document.getElementById("inSupplier").value.trim(),
+      productName: document.getElementById("inProduct").value.trim(),
+      weightSize: document.getElementById("inWeight").value.trim(),
+      flavour: document.getElementById("inFlavour").value.trim(),
+      mrp: Number(document.getElementById("inMrp").value || 0),
+      purchaseRate: Number(document.getElementById("inPurchaseRate").value || 0),
+      openingQty: Number(document.getElementById("inQty").value || 0)
+    };
+
+    if (!payload.productName || payload.mrp <= 0 || payload.openingQty <= 0) {
+      box.className = "status-box err";
+      box.innerText = "Product, MRP aur Qty (> 0) bharna zaroori hai.";
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerText = "Saving Batch...";
+    try {
+      const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
+      const data = await res.json();
+      if (data && data.success) {
+        box.className = "status-box ok";
+        box.innerText = `Batch ${data.batchId} save ho gaya (${payload.openingQty} units).`;
+        document.getElementById("inQty").value = "";
+        await loadCatalogForDesk();
+      } else {
+        box.className = "status-box err";
+        box.innerText = data.error || "Save nahi ho paya.";
+      }
+    } catch (e) {
+      box.className = "status-box err";
+      box.innerText = "Error: " + e.message;
+    } finally {
+      btn.disabled = false;
+      btn.innerText = "Save Stock Batch to Inventory";
+    }
+  }
+
+  async function submitOfflineSale() {
+    const btn = document.getElementById("btnSubmitSale");
+    const box = document.getElementById("statusOfflineSale");
+    const payload = {
+      action: "recordOfflineSale",
+      productName: document.getElementById("saleProduct").value.trim(),
+      weightSize: document.getElementById("saleWeight").value.trim(),
+      flavour: document.getElementById("saleFlavour").value.trim(),
+      qty: Number(document.getElementById("saleQty").value || 1),
+      sellingPrice: Number(document.getElementById("salePrice").value || 0),
+      paymentMode: document.getElementById("saleMode").value,
+      customerName: document.getElementById("saleCustomer").value.trim()
+    };
+
+    btn.disabled = true;
+    btn.innerText = "Updating Stock...";
+    try {
+      const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
+      const data = await res.json();
+      if (data && data.success) {
+        box.className = "status-box ok";
+        box.innerText = `Offline sale record ho gayi! Batch used: ${data.batchesUsed || "FIFO"}.`;
+        document.getElementById("saleQty").value = "1";
+        document.getElementById("saleCustomer").value = "";
+        await loadCatalogForDesk();
+      } else {
+        box.className = "status-box err";
+        box.innerText = data.error || "Stock deduct nahi ho paya.";
+      }
+    } catch (e) {
+      box.className = "status-box err";
+      box.innerText = "Error: " + e.message;
+    } finally {
+      btn.disabled = false;
+      btn.innerText = "Deduct FIFO Stock & Record Sale";
+    }
+  }
+
+  function esc(s) {
+    return String(s || "").replace(/'/g, "&#39;").replace(/"/g, "&quot;");
+  }
+</script>
+</body>
+</html>
