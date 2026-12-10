@@ -282,7 +282,10 @@
   .footer-grid{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;}
   footer h5{font-size:12px;letter-spacing:1px;margin-bottom:12px;color:var(--steel);}
   footer a{display:block;color:var(--chalk);opacity:0.8;font-size:13px;margin-bottom:8px;}
-  .footer-bottom{max-width:1140px;margin:30px auto 0;padding-top:16px;border-top:1px solid var(--border-color);color:var(--steel);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+  .policy-strip{max-width:1140px;margin:24px auto 0;background:var(--iron-light);border:1px solid var(--border-color);border-radius:8px;padding:16px 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .policy-box h6{font-family:'Inter',sans-serif;font-size:12px;font-weight:800;color:var(--chalk);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.4px;}
+  .policy-box p{font-size:11.5px;color:var(--steel);line-height:1.45;margin:0;}
+  .footer-bottom{max-width:1140px;margin:24px auto 0;padding-top:16px;border-top:1px solid var(--border-color);color:var(--steel);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
   .wa-float{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 6px 20px rgba(0,0,0,0.2);z-index:60;}
   .order-item-card {background: var(--iron);border: 1px solid var(--border-color);border-radius: 8px;padding: 14px;margin-bottom: 12px;display: flex;flex-direction: column;gap: 8px;width: 100%;box-sizing: border-box;}
   .order-item-header {display: flex;justify-content: space-between;align-items: center;border-bottom: 1px solid var(--border-color);padding-bottom: 6px;font-size: 11px;color: var(--steel);}
@@ -342,6 +345,7 @@
     .modal-info h2{font-size:22px;}
     .why, .cert-grid, .gallery-grid {grid-template-columns:repeat(2, 1fr); gap:12px;}
     .store-location-box {grid-template-columns: 1fr;}
+    .policy-strip{grid-template-columns:1fr; padding:14px;}
     .footer-grid{grid-template-columns:1fr; gap:24px;}
     .form-grid { grid-template-columns: 1fr; }
   }
@@ -720,6 +724,10 @@
       </div>
     </div>
 
+    <p style="font-size:11px; color:var(--steel); line-height:1.4; margin-bottom:10px;">
+      Note: Supplements are non-refundable once ordered/dispatched. For damage/wrong item claims, a 360° uncut unboxing video within 24 hours of delivery is mandatory.
+    </p>
+
     <button class="btn-primary" id="proceedPayBtn" onclick="launchPhonePePayment()" style="width:100%;">Proceed to Pay via PhonePe</button>
   </div>
 </div>
@@ -765,14 +773,31 @@
       <a href="#" class="logo-link">
         <img src="https://raw.githubusercontent.com/growupfitness/growup/main/growup-logoo.png" alt="Grow Up Fitness" class="nav-logo-img" style="margin-bottom:12px;">
       </a>
-      <p style="color:var(--steel);font-size:13px;margin-top:12px;max-width:280px;">100% genuine and authentic supplements for people who train hard and expect results.</p>
+      <p style="color:var(--steel);font-size:13px;margin-top:12px;max-width:300px;">100% genuine and authentic supplements for people who train hard and expect results.</p>
+      <p style="color:var(--chalk);font-size:11.5px;font-weight:700;margin-top:10px;">🛡️ FSSAI Reg. No.: 22221088003745</p>
     </div>
     <div><h5>SHOP</h5><a href="#shop-by-category">Categories</a><a href="#shop-by-flavours">Flavours</a><a href="#deals">Combos &amp; Sale</a><a href="#certificates">Certificates</a></div>
     <div><h5>CONTACT</h5><a href="tel:9571214461">📞 95712 14461</a><a href="mailto:Growupfitness14@gmail.com">✉️ Growupfitness14@gmail.com</a><a href="https://wa.me/919571214461" target="_blank">WhatsApp Us</a><a href="#location">Store Location</a></div>
   </div>
+
+  <div class="policy-strip">
+    <div class="policy-box">
+      <h6>🚫 Non-Refundable Policy</h6>
+      <p>Health &amp; nutrition supplements are strictly non-refundable once ordered/dispatched. Opened or tampered seals are not eligible for return or exchange.</p>
+    </div>
+    <div class="policy-box">
+      <h6>🎥 Uncut Video Proof Required</h6>
+      <p>For any damaged, leaked, or wrong item claim, a clear 360° uncut unboxing video (from sealed parcel to opening) is mandatory within 24 hours of delivery.</p>
+    </div>
+    <div class="policy-box">
+      <h6>✅ Authenticity &amp; FSSAI</h6>
+      <p>All products are sourced from authorized channels/importers with batch verification. FSSAI Reg. No. 22221088003745 (Valid up to 20-12-2029).</p>
+    </div>
+  </div>
+
   <div class="footer-bottom">
     <span>© 2026 Grow Up Fitness. All rights reserved.</span>
-    <span>Made for lifters, by lifters.</span>
+    <span>FSSAI Reg: 22221088003745 · Made for lifters, by lifters.</span>
   </div>
 </footer>
 
@@ -795,7 +820,6 @@
     "skin & wellness": ""
   };
 
-  // Jese-jese naye flavour icons bante jayein, unke raw links yahan add karte jayein
   const FLAVOUR_CUSTOM_IMAGES = {
     "swiss coffee": "https://raw.githubusercontent.com/growupfitness/growup/main/Flavours%20Icon/Swiss%20Coffee%20Flavour%20Icon.webp",
     "blueberry": "https://raw.githubusercontent.com/growupfitness/growup/main/Flavours%20Icon/BlueBerry%20Flavour%20Icon.webp",
