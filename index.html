@@ -34,7 +34,7 @@
   }
   *{margin:0;padding:0;box-sizing:border-box; transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;}
   html, body{scroll-behavior:smooth;width:100%;overflow-x:clip;background:var(--iron);color:var(--chalk);font-family:'Inter',sans-serif;}
-  ::-webkit-scrollbar{width:6px;height:5px;}
+  ::-webkit-scrollbar{width:6px;height:6px;}
   ::-webkit-scrollbar-track{background:var(--iron);}
   ::-webkit-scrollbar-thumb{background:var(--ember-dim);border-radius:4px;}
   h1,h2,h3,.display{font-family:'Bebas Neue',sans-serif;letter-spacing:1px;text-transform:uppercase;line-height:0.95;}
@@ -66,23 +66,40 @@
   .suggestion-title{font-size:12px;font-weight:700;color:var(--chalk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .suggestion-sub{font-size:10px;color:var(--steel);display:flex;justify-content:space-between;margin-top:2px;}
 
-  /* COMPACT CATEGORY ROW */
-  .compact-cat-bar{display:flex;flex-direction:row;gap:10px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 2px 8px;align-items:stretch;}
-  .compact-cat-bar::-webkit-scrollbar{display:none;}
-  .compact-cat-item{background:var(--iron-light);border:1px solid var(--border-color);border-radius:10px;padding:8px 12px;min-width:162px;flex-shrink:0;cursor:pointer;display:flex;align-items:center;gap:10px;transition:all 0.2s ease;}
-  .compact-cat-item:hover{border-color:var(--ember);transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,0.06);}
-  .compact-cat-item.active{border-color:var(--ember);background:rgba(0,114,255,0.08);}
-  .compact-cat-item img{width:42px;height:42px;object-fit:contain;border-radius:8px;background:var(--iron);padding:3px;flex-shrink:0;}
-  .compact-cat-item span{font-size:12px;font-weight:700;color:var(--chalk);line-height:1.25;text-align:left;}
-  .compact-cat-item.active span{color:var(--ember);}
+  /* 4-CARD GOAL CATEGORY GRID */
+  .goal-cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .goal-cat-card{background:var(--iron-light);border:1px solid var(--border-color);border-radius:10px;padding:12px 14px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:all 0.2s ease;}
+  .goal-cat-card:hover{border-color:var(--ember);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,0.06);}
+  .goal-cat-card.active{border-color:var(--ember);background:rgba(0,114,255,0.08);}
+  .goal-cat-card img{width:46px;height:46px;object-fit:contain;border-radius:8px;background:var(--iron);padding:4px;flex-shrink:0;}
+  .goal-cat-title{font-family:'Inter',sans-serif;font-size:13.5px;font-weight:800;color:var(--chalk);line-height:1.25;text-transform:none;letter-spacing:0;}
+  .goal-cat-sub{font-size:11px;color:var(--steel);line-height:1.3;margin-top:2px;}
+  .goal-cat-card.active .goal-cat-title{color:var(--ember);}
 
-  /* SLEEK FLAVOUR FILTER PILL BAR ABOVE PRODUCTS */
-  .flavour-pill-bar{display:flex;flex-direction:row;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0 14px;align-items:center;}
-  .flavour-pill-bar::-webkit-scrollbar{display:none;}
+  /* HORIZONTAL FLAVOUR ROW + VIEW ALL BUTTON */
+  .flavour-strip-wrap{display:flex;align-items:center;gap:8px;margin-bottom:14px;}
+  .flavour-pill-bar{display:flex;flex-direction:row;gap:8px;overflow-x:auto;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;padding:4px 2px;align-items:center;flex:1;scrollbar-width:thin;}
   .flv-pill{background:var(--iron-light);border:1px solid var(--border-color);color:var(--chalk);border-radius:20px;padding:6px 12px;font-size:11.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex-shrink:0;transition:all 0.2s ease;}
   .flv-pill:hover{border-color:var(--ember);color:var(--ember);}
   .flv-pill.active{background:var(--ember);border-color:var(--ember);color:#fff;}
   .flv-pill img{width:18px;height:18px;object-fit:contain;border-radius:50%;background:#fff;padding:1px;}
+  .view-all-flv-btn{background:rgba(0,114,255,0.08);border:1px solid var(--ember);color:var(--ember);border-radius:20px;padding:6px 13px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all 0.2s ease;}
+  .view-all-flv-btn:hover{background:var(--ember);color:#fff;}
+
+  /* PREMIUM MODAL POP ANIMATION */
+  @keyframes modalPopIn {
+    0% { opacity: 0; transform: translateY(14px) scale(0.96); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .modal-overlay.open .all-flavours-box {
+    animation: modalPopIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .all-flavours-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;}
+  .all-flv-tile{background:var(--iron);border:1px solid var(--border-color);border-radius:8px;padding:10px 12px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:all 0.18s ease;text-align:left;}
+  .all-flv-tile:hover{border-color:var(--ember);transform:translateY(-2px);background:rgba(0,114,255,0.06);}
+  .all-flv-tile.active{border-color:var(--ember);background:rgba(0,114,255,0.12);}
+  .all-flv-tile img{width:28px;height:28px;object-fit:contain;border-radius:6px;background:var(--iron-light);padding:2px;flex-shrink:0;}
+  .all-flv-tile span{font-size:12px;font-weight:700;color:var(--chalk);line-height:1.25;}
 
   .nav-links{display:flex;gap:18px;font-size:13px;font-weight:600;letter-spacing:0.5px;}
   .nav-links a{opacity:0.8;transition:opacity .2s;cursor:pointer;}
@@ -100,14 +117,14 @@
   .icon-btn{position:relative;background:none;border:1px solid var(--border-color);color:var(--chalk);width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;}
   .icon-btn:hover{border-color:var(--ember);color:var(--ember);}
   .badge{position:absolute;top:-5px;right:-5px;background:var(--ember);color:#fff;font-size:9px;font-weight:800;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
-  .card-heart{position:absolute;top:8px;right:8px;z-index:2;background:rgba(0,0,0,0.5);border:none;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:13px;}
+  .card-heart{position:absolute;top:6px;right:6px;z-index:2;background:rgba(0,0,0,0.5);border:none;color:#fff;width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:11px;}
   .card-heart.wishlisted{color:var(--ember);}
-  .card-badges-container {position: absolute;top: 8px;left: 8px;display: flex;flex-direction: column;gap: 4px;align-items: flex-start;z-index: 5;pointer-events: none;}
-  .badge-discount {background: var(--ember);color: #fff;font-size: 8.5px;font-weight: 800;padding: 3px 7px;border-radius: 20px;text-transform: uppercase;box-shadow: 0 2px 6px rgba(0, 114, 255, 0.25);}
-  .badge-outstock {background: #64748b;color: #fff;font-size: 8.5px;font-weight: 800;padding: 3px 7px;border-radius: 20px;text-transform: uppercase;}
-  .badge-bestseller {background: linear-gradient(135deg, #f59e0b, #ef4444);color: #fff;font-size: 8px;font-weight: 800;padding: 3px 7px;border-radius: 20px;text-transform: uppercase;box-shadow: 0 2px 8px rgba(239, 68, 68, 0.35);letter-spacing: 0.3px;display: inline-flex;align-items: center;gap: 3px;}
-  .badge-saletag {background: linear-gradient(135deg, #dc2626, #ea580c);color: #fff;font-size: 8.5px;font-weight: 800;padding: 3px 8px;border-radius: 20px;text-transform: uppercase;box-shadow: 0 3px 10px rgba(220, 38, 38, 0.35);letter-spacing: 0.4px;display: inline-flex;align-items: center;gap: 3px;}
-  .badge-buyer {background: rgba(16, 185, 129, 0.92);color: #fff;font-size: 8px;font-weight: 800;padding: 3px 7px;border-radius: 20px;letter-spacing: 0.2px;display: inline-flex;align-items: center;gap: 3px;box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);}
+  .card-badges-container {position: absolute;top: 6px;left: 6px;display: flex;flex-direction: column;gap: 3px;align-items: flex-start;z-index: 5;pointer-events: none;}
+  .badge-discount {background: var(--ember);color: #fff;font-size: 8px;font-weight: 800;padding: 2px 6px;border-radius: 20px;text-transform: uppercase;box-shadow: 0 2px 6px rgba(0, 114, 255, 0.25);}
+  .badge-outstock {background: #64748b;color: #fff;font-size: 8px;font-weight: 800;padding: 2px 6px;border-radius: 20px;text-transform: uppercase;}
+  .badge-bestseller {background: linear-gradient(135deg, #f59e0b, #ef4444);color: #fff;font-size: 8px;font-weight: 800;padding: 2px 6px;border-radius: 20px;text-transform: uppercase;box-shadow: 0 2px 8px rgba(239, 68, 68, 0.35);letter-spacing: 0.3px;display: inline-flex;align-items: center;gap: 3px;}
+  .badge-saletag {background: linear-gradient(135deg, #dc2626, #ea580c);color: #fff;font-size: 8px;font-weight: 800;padding: 2px 7px;border-radius: 20px;text-transform: uppercase;box-shadow: 0 3px 10px rgba(220, 38, 38, 0.35);letter-spacing: 0.4px;display: inline-flex;align-items: center;gap: 3px;}
+  .badge-buyer {background: rgba(16, 185, 129, 0.92);color: #fff;font-size: 7.5px;font-weight: 800;padding: 2px 6px;border-radius: 20px;letter-spacing: 0.2px;display: inline-flex;align-items: center;gap: 3px;box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);}
   .deals-banner-shell {background: linear-gradient(135deg, rgba(239, 68, 68, 0.08), rgba(0, 114, 255, 0.08));border: 1px solid rgba(239, 68, 68, 0.25);border-radius: 10px;padding: 20px 16px;}
   .reset-filter-btn {display: inline-flex;align-items: center;gap: 6px;background: var(--iron-light);border: 1px solid var(--border-color);color: var(--chalk);padding: 4px 10px;font-size: 11px;font-weight: 700;border-radius: 20px;cursor: pointer;margin-left: 4px;transition: all 0.2s ease;}
   .reset-filter-btn:hover, .reset-filter-btn.active {border-color: var(--ember);color: #fff;background: var(--ember);}
@@ -142,7 +159,7 @@
   .form-grid {display: grid;grid-template-columns: 1fr 1fr;gap: 12px;}
   .request-form-card input, .request-form-card select, .request-form-card textarea {width: 100%;padding: 12px 14px;background: var(--iron);border: 1px solid var(--border-color);border-radius: var(--radius);color: var(--chalk);font-size: 13px;font-family: 'Inter', sans-serif;margin-bottom: 12px;outline: none;}
   .request-form-card input:focus, .request-form-card select:focus, .request-form-card textarea:focus { border-color: var(--ember); }
-  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:10000;align-items:center;justify-content:center;padding:16px;}
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.72);backdrop-filter:blur(4px);z-index:10000;align-items:center;justify-content:center;padding:16px;}
   .modal-overlay.open{display:flex;}
   .modal-box{background:var(--iron-light);max-width:900px;width:100%;max-height:90vh;overflow-y:auto;border-radius:8px;position:relative;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border-color);}
   .modal-close{position:absolute;top:12px;right:12px;background:rgba(0,0,0,0.5);color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;z-index:10;}
@@ -174,33 +191,43 @@
   .brand-card-item.all-brands {grid-column: 1 / -1;background: rgba(0, 114, 255, 0.06);border: 1.5px dashed var(--ember);color: var(--ember);min-height: 48px;padding: 10px;flex-direction: row;gap: 8px;}
   .brand-card-item.all-brands h4 {font-size: 14px;font-weight: 800;margin: 0;}
   .authenticity-badge-box {display: flex;align-items: center;gap: 10px;background: rgba(16, 185, 129, 0.08);border: 1px solid rgba(16, 185, 129, 0.25);border-radius: 6px;padding: 10px 14px;margin-top: 14px;color: #10b981;font-size: 12px;font-weight: 600;}
-  .hero-video-section{position:relative;width:100%;height:310px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;}
+  .hero-video-section{position:relative;width:100%;height:280px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;}
   .hero-video-section video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0.65;}
   .hero-video-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(180deg, rgba(0,0,0,0.3) 0%, var(--iron) 100%);z-index:2;}
   .hero-video-content{position:relative;z-index:3;padding:0 20px;max-width:700px;}
-  .hero-video-content h1{font-size:52px;margin-bottom:8px;color:var(--chalk);}
-  .hero-video-content p{color:var(--steel);font-size:14px;margin-bottom:16px;}
-  .section{padding:20px 20px;max-width:1140px;margin:0 auto;}
-  .section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:12px;flex-wrap:wrap;gap:10px;}
-  .section-head .tag{color:var(--ember);font-weight:700;font-size:11px;letter-spacing:1.5px;margin-bottom:4px;display:block;}
-  .section-head h2{font-size:30px;}
-  .section-head p{color:var(--steel);max-width:440px;font-size:12.5px;line-height:1.35;}
+  .hero-video-content h1{font-size:48px;margin-bottom:6px;color:var(--chalk);}
+  .hero-video-content p{color:var(--steel);font-size:13.5px;margin-bottom:14px;}
+  .section{padding:16px 20px;max-width:1140px;margin:0 auto;}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px;flex-wrap:wrap;gap:10px;}
+  .section-head .tag{color:var(--ember);font-weight:700;font-size:11px;letter-spacing:1.5px;margin-bottom:3px;display:block;}
+  .section-head h2{font-size:28px;}
+  .section-head p{color:var(--steel);max-width:440px;font-size:12px;line-height:1.35;}
 
-  .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
-  .cat-card{background:var(--iron-light);border:1px solid var(--border-color);border-radius:8px;padding:14px 14px;position:relative;overflow:hidden;transition:border-color .2s,transform .2s; cursor:pointer;display:flex;align-items:center;gap:12px;}
+  .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .cat-card{background:var(--iron-light);border:1px solid var(--border-color);border-radius:8px;padding:11px 12px;position:relative;overflow:hidden;transition:border-color .2s,transform .2s; cursor:pointer;display:flex;align-items:center;gap:10px;}
   .cat-card:hover{border-color:var(--ember);transform:translateY(-2px);}
-  .cat-plate{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--ember);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue';font-size:11px;flex-shrink:0;color:var(--ember);}
-  .cat-card h3{font-size:18px;margin-bottom:2px;}
-  .cat-card p{color:var(--steel);font-size:11.5px;line-height:1.3;}
+  .cat-plate{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--ember);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue';font-size:10px;flex-shrink:0;color:var(--ember);}
+  .cat-card h3{font-size:16px;margin-bottom:1px;}
+  .cat-card p{color:var(--steel);font-size:11px;line-height:1.25;}
 
-  .featured-strip-shell{background:var(--iron-light);border:1px solid var(--border-color);border-radius:10px;padding:16px;}
-  .featured-strip-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;}
-  .featured-strip-head h3{font-size:22px;color:var(--chalk);}
-  .featured-strip-head span{font-size:11px;color:var(--steel);font-weight:600;}
+  /* COMPACT RECENT CUSTOMER PURCHASES STRIP */
+  .featured-strip-shell{background:var(--iron-light);border:1px solid var(--border-color);border-radius:10px;padding:11px 12px;}
+  .featured-strip-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:10px;}
+  .featured-strip-head h3{font-size:18px;color:var(--chalk);}
+  .featured-strip-head span{font-size:10.5px;color:var(--steel);font-weight:600;}
 
   .prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;width:100%;}
-  .prod-grid.horizontal-scroll{display:flex;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:8px;gap:12px;}
-  .prod-grid.horizontal-scroll .prod-card{min-width:215px;max-width:215px;flex-shrink:0;scroll-snap-align:start;}
+  .prod-grid.horizontal-scroll{display:flex;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:6px;gap:10px;}
+  .prod-grid.horizontal-scroll .prod-card{min-width:176px;max-width:176px;flex-shrink:0;scroll-snap-align:start;}
+  .prod-grid.horizontal-scroll .prod-img{height:122px;}
+  .prod-grid.horizontal-scroll .prod-img .slide-track img{height:122px;padding:6px;}
+  .prod-grid.horizontal-scroll .prod-body{padding:9px 10px;}
+  .prod-grid.horizontal-scroll .prod-body h4{font-size:13px;margin:2px 0;}
+  .prod-grid.horizontal-scroll .prod-desc-snippet{display:none;}
+  .prod-grid.horizontal-scroll .prod-price{margin-top:6px;gap:4px;}
+  .prod-grid.horizontal-scroll .prod-price .price{font-size:13.5px;}
+  .prod-grid.horizontal-scroll .prod-price .mrp-crossed{font-size:10.5px;}
+  .prod-grid.horizontal-scroll .prod-price button{padding:4px 8px;font-size:10px;}
 
   .prod-card{background:var(--iron-light);border:1px solid var(--border-color);border-radius:var(--radius);overflow:hidden;cursor:pointer;position:relative;transition:border-color .25s ease, transform .25s ease, box-shadow .25s ease;display:flex;flex-direction:column;opacity: 1 !important;}
   .prod-card:hover{border-color:var(--ember);transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,0.08);}
@@ -287,6 +314,10 @@
   .order-status-badge {padding: 3px 8px;border-radius: 4px;font-size: 10px;font-weight: 800;text-transform: uppercase;background: rgba(245, 158, 11, 0.15);color: #f59e0b;}
   .order-status-badge.confirmed {background: rgba(16, 185, 129, 0.15);color: #10b981;}
 
+  @media(max-width:960px){
+    .goal-cat-grid{grid-template-columns:repeat(2,1fr);}
+  }
+
   @media(max-width:768px){
     body { padding-top: 126px; }
     nav{padding:8px 14px; gap:8px;}
@@ -296,31 +327,37 @@
     .search-box input{padding:8px 12px 8px 34px; font-size:12px;}
     .search-suggestions-dropdown{width:100%; min-width:auto;}
 
-    .compact-cat-item{min-width:146px;padding:7px 10px;gap:8px;}
-    .compact-cat-item img{width:36px;height:36px;}
-    .compact-cat-item span{font-size:11px;}
+    .goal-cat-grid{grid-template-columns:repeat(2,1fr);gap:8px;}
+    .goal-cat-card{padding:9px 10px;gap:8px;}
+    .goal-cat-card img{width:38px;height:38px;}
+    .goal-cat-title{font-size:12px;}
+    .goal-cat-sub{font-size:10px;}
 
-    .hero-video-section{height:240px;}
+    .all-flavours-grid{grid-template-columns:repeat(2,1fr);gap:8px;}
+
+    .hero-video-section{height:230px;}
     .hero-video-content h1{font-size:38px;}
     .hero-video-content p{font-size:12.5px;margin-bottom:14px;}
-    .section{padding:16px 14px;}
+    .section{padding:14px 14px;}
     .section-head{margin-bottom:10px;}
     .section-head h2{font-size:26px;}
 
     .cat-grid{display:flex;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:8px;padding-bottom:4px;}
-    .cat-card{min-width:148px;max-width:155px;padding:10px 10px;gap:8px;flex-shrink:0;scroll-snap-align:start;}
-    .cat-plate{width:30px;height:30px;font-size:9.5px;}
-    .cat-card h3{font-size:14px;}
+    .cat-card{min-width:144px;max-width:152px;padding:9px 10px;gap:8px;flex-shrink:0;scroll-snap-align:start;}
+    .cat-plate{width:28px;height:28px;font-size:9px;}
+    .cat-card h3{font-size:13.5px;}
     .cat-card p{display:none;}
 
     .prod-grid{grid-template-columns:repeat(2, 1fr); gap:10px;}
-    .prod-grid.horizontal-scroll .prod-card{min-width:165px;max-width:165px;}
+    .prod-grid.horizontal-scroll .prod-card{min-width:146px;max-width:146px;}
+    .prod-grid.horizontal-scroll .prod-img{height:108px;}
+    .prod-grid.horizontal-scroll .prod-img .slide-track img{height:108px;padding:5px;}
     .prod-card{border-radius:6px;}
     .prod-img{height:140px;}
     .prod-img .slide-track img{height:140px;padding:6px;}
     .prod-body{padding:10px;}
     .prod-body h4{font-size:13px;margin:2px 0;}
-    .prod-price{flex-direction:column;align-items:flex-start;gap:6px;}
+    .prod-price{flex-direction:column;align-items:flex-start;gap:5px;}
     .prod-price button{width:100%; text-align:center; padding:6px 0; font-size:11px;}
     .modal-box{grid-template-columns:1fr;}
     .modal-gallery .slide-track img{height:240px;}
@@ -392,15 +429,15 @@
   </div>
 </section>
 
-<!-- Compact Category Strip -->
-<section class="section reveal" id="shop-by-category" style="padding-top:14px; padding-bottom:8px;">
+<!-- 4 Goal-Based Category Cards -->
+<section class="section reveal" id="shop-by-category" style="padding-top:12px; padding-bottom:8px;">
   <div class="section-head" style="margin-bottom:8px;">
     <div>
-      <span class="tag" style="margin-bottom:2px;">QUICK FILTER</span>
+      <span class="tag" style="margin-bottom:2px;">SHOP BY GOAL</span>
       <h2 style="font-size:24px;">Shop By Category</h2>
     </div>
   </div>
-  <div class="compact-cat-bar" id="shopByCategoryGrid"></div>
+  <div class="goal-cat-grid" id="shopByCategoryGrid"></div>
 </section>
 
 <section class="section reveal" id="deals" style="display:none;">
@@ -439,28 +476,28 @@
         <p id="lpDesc">Past purchases &amp; status.</p>
       </div>
     </div>
-    <div class="cat-card" onclick="openFlavourModal()">
+    <div class="cat-card" onclick="openAllFlavoursModal()">
       <div class="cat-plate">FLV</div>
       <div>
         <h3>Shop by Flavour</h3>
-        <p>Jump to flavour filter.</p>
+        <p>View all flavours in grid.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Recent Customer Purchases Strip Between 01 and 02 -->
-<section class="section reveal" id="recent-purchases-strip" style="padding-top:6px; padding-bottom:10px;">
+<!-- Compact Recent Customer Purchases Strip -->
+<section class="section reveal" id="recent-purchases-strip" style="padding-top:4px; padding-bottom:8px;">
   <div class="featured-strip-shell">
     <div class="featured-strip-head">
       <div>
-        <span class="tag" style="margin-bottom:2px; color:#10b981;">🟢 LIVE STORE ACTIVITY</span>
+        <span class="tag" style="margin-bottom:1px; color:#10b981; font-size:9.5px;">🟢 LIVE STORE ACTIVITY</span>
         <h3>Recent Customer Purchases</h3>
       </div>
       <span>Swipe →</span>
     </div>
     <div class="prod-grid horizontal-scroll" id="recentPurchasesGrid">
-      <p class="prod-empty" style="padding:18px 0;">Loading recent customer orders…</p>
+      <p class="prod-empty" style="padding:12px 0;">Loading recent customer orders…</p>
     </div>
   </div>
 </section>
@@ -478,8 +515,11 @@
     </div>
   </div>
 
-  <!-- Sleek Flavour Filter Pills -->
-  <div class="flavour-pill-bar" id="shopByFlavoursGrid"></div>
+  <!-- Horizontal Flavour Row + View All Flavours Trigger -->
+  <div class="flavour-strip-wrap">
+    <div class="flavour-pill-bar" id="shopByFlavoursGrid"></div>
+    <button type="button" class="view-all-flv-btn" onclick="openAllFlavoursModal()">✨ View All Flavours</button>
+  </div>
 
   <div class="prod-grid" id="prodGrid">
     <p class="prod-empty">Loading products…</p>
@@ -599,12 +639,20 @@
   </div>
 </div>
 
+<!-- ANIMATED VIEW ALL FLAVOURS MODAL -->
 <div class="modal-overlay" id="flavourModal">
-  <div class="modal-box" style="display:block; max-width:620px; padding:24px;">
-    <button class="modal-close" onclick="closeFlavourModal()">✕</button>
-    <h2 style="font-size:24px; margin-bottom:20px; font-family:'Inter'; font-weight:700; color:var(--chalk);">Select Flavour</h2>
-    <div id="flavourGrid" style="display:grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
-      <p style="color:var(--steel);">Loading flavours...</p>
+  <div class="all-flavours-box login-box" style="max-width:640px; padding:24px;">
+    <button class="modal-close" onclick="closeAllFlavoursModal()">✕</button>
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding-right:34px;">
+      <div>
+        <span style="font-size:10.5px; font-weight:800; color:var(--ember); letter-spacing:1.2px; text-transform:uppercase;">TASTE &amp; FORMULA</span>
+        <h2 style="margin-bottom:2px;">All Available Flavours</h2>
+      </div>
+      <button type="button" class="btn-ghost" style="padding:6px 12px; font-size:11px;" onclick="clearFlavourFilter(); closeAllFlavoursModal();">Show All</button>
+    </div>
+    <p class="sub-text" style="margin-bottom:10px;">Tap any flavour below to filter matching supplements instantly.</p>
+    <div class="all-flavours-grid" id="allFlavoursGrid">
+      <p style="color:var(--steel); grid-column:1/-1; text-align:center;">Loading flavours...</p>
     </div>
   </div>
 </div>
@@ -780,17 +828,10 @@
   const API_URL = "https://script.google.com/macros/s/AKfycbx02dz8-B7l05SYRbTOKc6JFqzh8ODh_DiadO4oc_0J-FcLWS5wCcKdPR1nhG0uUqKU/exec";
 
   const CATEGORY_CUSTOM_IMAGES = {
-    "all": "",
-    "sale": "",
     "protein": "https://raw.githubusercontent.com/growupfitness/growup/main/Category%20Icon/Protein%20Category%20Icon%20Chat%20.webp",
     "fat loss protein": "https://raw.githubusercontent.com/growupfitness/growup/main/Category%20Icon/Fat%20Loss%20Supplement%20Category%20Icon.png",
     "pre-workout": "https://raw.githubusercontent.com/growupfitness/growup/main/Category%20Icon/Pre%20Workout%20Category%20Icon.webp",
-    "fat burner": "https://raw.githubusercontent.com/growupfitness/growup/main/Category%20Icon/Fat%20Loss%20Category%20Icon.webp",
-    "Mass Gainer": "https://raw.githubusercontent.com/growupfitness/growup/main/Category%20Icon/Mass%20Gainer%20Category%20Icon.webp",
-    "vitamins and minerals": "https://raw.githubusercontent.com/growupfitness/growup/main/Category%20Icon/Vitamins%20%26%20Minerals%20Category%20Icon.webp",
-    "essentials": "https://raw.githubusercontent.com/growupfitness/growup/main/Category%20Icon/Essentials%20Category%20Icon.webp",
-    "breakfast and snacks": "https://raw.githubusercontent.com/growupfitness/growup/main/Category%20Icon/Breakfast%20%26%20Snacks%20Category%20Icon.webp",
-    "skin & wellness": ""
+    "vitamins and minerals": "https://raw.githubusercontent.com/growupfitness/growup/main/Category%20Icon/Vitamins%20%26%20Minerals%20Category%20Icon.webp"
   };
 
   const FLAVOUR_CUSTOM_IMAGES = {
@@ -807,17 +848,35 @@
     "unflavored": "https://raw.githubusercontent.com/growupfitness/growup/main/Flavours%20Icon/Unflavored%20Icon.webp"
   };
 
-  const CATEGORY_CONFIG = [
-    { key: "protein", label: "Proteins", isSale: false },
-    { key: "fat loss protein", label: "Fat Loss Protein", isSale: false },
-    { key: "pre-workout", label: "Pre Workout", isSale: false },
-    { key: "fat burner", label: "Fat Burner", isSale: false },
-    { key: "Mass Gainer", label: "Mass Gainer", isSale: false },
-    { key: "vitamins and minerals", label: "Vitamins & Minerals", isSale: false },
-    { key: "essentials", label: "Essentials", isSale: false },
-    { key: "breakfast and snacks", label: "Breakfast & Snacks", isSale: false },
-    { key: "skin & wellness", label: "Skin & Wellness", isSale: false },
-    { key: "sale", label: "Combos & Sale", isSale: true }
+  const GOAL_CATEGORY_CONFIG = [
+    {
+      key: "muscle-building",
+      title: "Muscle Building",
+      sub: "Whey, Isolate, Mass Gainer",
+      thumbKey: "protein",
+      keywords: ["protein", "whey", "isolate", "gainer"]
+    },
+    {
+      key: "fat-loss",
+      title: "Fat Loss & Lean Cut",
+      sub: "Fat Loss Protein, Fat Burners",
+      thumbKey: "fat loss protein",
+      keywords: ["fat loss", "fat burner", "burner", "lean", "carnitine"]
+    },
+    {
+      key: "energy-pump",
+      title: "Energy & Pump",
+      sub: "Pre-Workout, Creatine, Essentials",
+      thumbKey: "pre-workout",
+      keywords: ["pre-workout", "pre workout", "creatine", "essential", "bcaa", "eaa"]
+    },
+    {
+      key: "daily-health",
+      title: "Daily Health & Recovery",
+      sub: "Vitamins, Fish Oil, Snacks",
+      thumbKey: "vitamins and minerals",
+      keywords: ["vitamin", "mineral", "fish oil", "omega", "snack", "breakfast", "wellness"]
+    }
   ];
 
   let allProducts = [];
@@ -836,7 +895,7 @@
   let appliedRewardDiscount = 0;
   let activeCoupon = null;
   let isHorizontalRow = false;
-  let activeCategoryKey = "";
+  let activeGoalKey = "";
   let activeFlavourKey = "";
 
   function scrollHorizontalRow(containerId, offset) {
@@ -860,57 +919,68 @@
     return `${brand} ${name}${wt}${flv}. Authentic batch sourced for daily training, strength, and recovery support.`;
   }
 
-  function getCategoryThumbnail(catKey) {
-    const customUrl = CATEGORY_CUSTOM_IMAGES[catKey];
-    if (customUrl && String(customUrl).trim() !== "") return String(customUrl).trim();
-
+  function getGoalThumbnail(goal) {
+    if (goal.thumbKey && CATEGORY_CUSTOM_IMAGES[goal.thumbKey]) {
+      return CATEGORY_CUSTOM_IMAGES[goal.thumbKey];
+    }
     const fallbackLogo = "https://growupfitness.vercel.app/growup-logo-square.png";
     if (!Array.isArray(allProducts) || allProducts.length === 0) return fallbackLogo;
-    if (catKey === "sale") {
-      const p = allProducts.find(item => getSaleTagValue(item) !== "" && item["Image 1"]);
-      return p ? p["Image 1"] : (allProducts[0]["Image 1"] || fallbackLogo);
-    }
-    if (catKey === "skin & wellness") {
-      const wellnessMatch = allProducts.find(item => {
-        const c = (item["Category"] || "").toLowerCase();
-        return (c.includes("skin") || c.includes("wellness") || c.includes("vitamin") || c.includes("health")) && item["Image 1"];
-      });
-      return wellnessMatch ? wellnessMatch["Image 1"] : (allProducts[0]["Image 1"] || fallbackLogo);
-    }
-    const q = catKey.toLowerCase().trim();
-    const matched = allProducts.find(item =>
-      ((item["Category"] || "").toLowerCase().includes(q) || (item["Product Name"] || "").toLowerCase().includes(q)) && item["Image 1"]
-    );
+    const matched = allProducts.find(item => {
+      const text = ((item["Category"] || "") + " " + (item["Product Name"] || "")).toLowerCase();
+      return goal.keywords.some(kw => text.includes(kw)) && item["Image 1"];
+    });
     return matched ? matched["Image 1"] : (allProducts[0]["Image 1"] || fallbackLogo);
   }
 
   function renderShopByCategoryVisual() {
     const grid = document.getElementById("shopByCategoryGrid");
     if (!grid) return;
-    grid.innerHTML = CATEGORY_CONFIG.map(cat => {
-      const imgUrl = getCategoryThumbnail(cat.key);
-      const isActive = activeCategoryKey === cat.key;
+    grid.innerHTML = GOAL_CATEGORY_CONFIG.map(goal => {
+      const imgUrl = getGoalThumbnail(goal);
+      const isActive = activeGoalKey === goal.key;
       return `
-        <div class="compact-cat-item ${isActive ? 'active' : ''}" onclick="onVisualCategorySelect('${escapeQuotes(cat.key)}', '${escapeQuotes(cat.label)}')">
-          <img src="${imgUrl}" alt="${cat.label}" onerror="this.src='https://growupfitness.vercel.app/growup-logo-square.png'">
-          <span>${cat.label}</span>
+        <div class="goal-cat-card ${isActive ? 'active' : ''}" onclick="filterByGoalCategory('${escapeQuotes(goal.key)}')">
+          <img src="${imgUrl}" alt="${goal.title}" onerror="this.src='https://growupfitness.vercel.app/growup-logo-square.png'">
+          <div>
+            <div class="goal-cat-title">${goal.title}</div>
+            <div class="goal-cat-sub">${goal.sub}</div>
+          </div>
         </div>
       `;
     }).join("");
   }
 
-  function onVisualCategorySelect(key, label) {
-    activeCategoryKey = key;
+  function filterByGoalCategory(goalKey) {
+    const goal = GOAL_CATEGORY_CONFIG.find(g => g.key === goalKey);
+    if (!goal) return;
+
+    activeGoalKey = goalKey;
     activeFlavourKey = "";
     renderShopByCategoryVisual();
     renderShopByFlavoursVisual();
-    if (key === "sale") {
-      filterBySaleOnly();
-    } else if (key === "skin & wellness") {
-      filterBySkinWellness(label);
-    } else {
-      filterByCategory(key, label);
-    }
+
+    const matched = allProducts.filter(p => {
+      const text = ((p["Category"] || "") + " " + (p["Product Name"] || "")).toLowerCase();
+      return goal.keywords.some(kw => text.includes(kw));
+    });
+
+    const uniqueMap = new Map();
+    matched.forEach(p => {
+      const key = (p["Product Name"] || "").trim() + "_" + (p["Weight / Size"] || "").trim();
+      if (!uniqueMap.has(key)) uniqueMap.set(key, p);
+    });
+
+    displayProducts = Array.from(uniqueMap.values());
+    const desc = document.getElementById("activeFilterDesc");
+    if (desc) desc.innerText = `Goal: "${goal.title}"`;
+    const resetBtn = document.getElementById("btnResetFilter");
+    if (resetBtn) resetBtn.style.display = "inline-flex";
+
+    if (displayProducts.length === 0) renderProductsGrid(true, goal.title);
+    else renderProductsGrid(false, "");
+
+    const sec = document.getElementById("products");
+    if (sec) sec.scrollIntoView({ behavior: 'smooth' });
   }
 
   function getFlavourCustomImage(name) {
@@ -947,10 +1017,7 @@
     return "👅";
   }
 
-  function renderShopByFlavoursVisual() {
-    const grid = document.getElementById("shopByFlavoursGrid");
-    if (!grid) return;
-
+  function getUniqueFlavoursList() {
     const flavourMap = new Map();
     allProducts.forEach(p => {
       const f = String(p["Flavour"] || "").trim();
@@ -958,8 +1025,14 @@
         flavourMap.set(f.toLowerCase(), f);
       }
     });
+    return Array.from(flavourMap.values());
+  }
 
-    const uniqueFlavours = Array.from(flavourMap.values());
+  function renderShopByFlavoursVisual() {
+    const grid = document.getElementById("shopByFlavoursGrid");
+    if (!grid) return;
+
+    const uniqueFlavours = getUniqueFlavoursList();
     if (uniqueFlavours.length === 0) {
       grid.innerHTML = "";
       return;
@@ -988,32 +1061,49 @@
     grid.innerHTML = allPill + pillsHTML;
   }
 
+  function renderAllFlavoursGridModal() {
+    const modalGrid = document.getElementById("allFlavoursGrid");
+    if (!modalGrid) return;
+    const uniqueFlavours = getUniqueFlavoursList();
+    if (uniqueFlavours.length === 0) {
+      modalGrid.innerHTML = `<p style="color:var(--steel); grid-column:1/-1; text-align:center;">No flavours found.</p>`;
+      return;
+    }
+    modalGrid.innerHTML = uniqueFlavours.map(flv => {
+      const customImg = getFlavourCustomImage(flv);
+      const isSelected = activeFlavourKey === flv.toLowerCase();
+      const iconHTML = customImg
+        ? `<img src="${customImg}" alt="${flv}" onerror="this.outerHTML='<span style=\\'font-size:20px;\\'>${getFlavourEmoji(flv)}</span>'">`
+        : `<span style="font-size:20px;">${getFlavourEmoji(flv)}</span>`;
+      return `
+        <button type="button" class="all-flv-tile ${isSelected ? 'active' : ''}" onclick="selectFlavourFromModal('${escapeQuotes(flv)}')">
+          ${iconHTML}
+          <span>${flv}</span>
+        </button>
+      `;
+    }).join("");
+  }
+
+  function openAllFlavoursModal() {
+    renderAllFlavoursGridModal();
+    document.getElementById("flavourModal").classList.add("open");
+  }
+
+  function closeAllFlavoursModal() {
+    document.getElementById("flavourModal").classList.remove("open");
+  }
+
+  function selectFlavourFromModal(flavourName) {
+    filterByFlavour(flavourName);
+    closeAllFlavoursModal();
+    const sec = document.getElementById("products");
+    if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+  }
+
   function clearFlavourFilter() {
     activeFlavourKey = "";
     renderShopByFlavoursVisual();
     resetToAllProducts();
-  }
-
-  function filterBySkinWellness(displayLabel = "Skin & Wellness") {
-    const matched = allProducts.filter(p => {
-      const c = (p["Category"] || "").toLowerCase();
-      const n = (p["Product Name"] || "").toLowerCase();
-      return c.includes("skin") || c.includes("wellness") || c.includes("vitamin") || n.includes("skin") || n.includes("wellness") || n.includes("collagen") || n.includes("biotin");
-    });
-    const uniqueMap = new Map();
-    matched.forEach(p => {
-      const key = (p["Product Name"] || "").trim() + "_" + (p["Weight / Size"] || "").trim();
-      if (!uniqueMap.has(key)) uniqueMap.set(key, p);
-    });
-    displayProducts = Array.from(uniqueMap.values());
-    const desc = document.getElementById("activeFilterDesc");
-    if (desc) desc.innerText = `Category: "${displayLabel}"`;
-    const resetBtn = document.getElementById("btnResetFilter");
-    if (resetBtn) resetBtn.style.display = "inline-flex";
-    if (displayProducts.length === 0) renderProductsGrid(true, displayLabel);
-    else renderProductsGrid(false, "");
-    const sec = document.getElementById("products");
-    if (sec) sec.scrollIntoView({ behavior: 'smooth' });
   }
 
   function toggleHorizontalScroll() {
@@ -1210,7 +1300,7 @@
   }
 
   function resetToAllProducts() {
-    activeCategoryKey = "";
+    activeGoalKey = "";
     activeFlavourKey = "";
     renderShopByCategoryVisual();
     renderShopByFlavoursVisual();
@@ -1456,16 +1546,11 @@
     document.getElementById("products").scrollIntoView({ behavior: 'smooth' });
   }
 
-  function openFlavourModal() {
-    const el = document.getElementById("shopByFlavoursGrid");
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  }
-
-  function closeFlavourModal() { document.getElementById("flavourModal").classList.remove("open"); }
-
   function filterByFlavour(flavourName) {
     const q = flavourName.trim().toLowerCase();
     activeFlavourKey = q;
+    activeGoalKey = "";
+    renderShopByCategoryVisual();
     renderShopByFlavoursVisual();
     const matched = allProducts.filter(p => (p["Flavour"] || "").trim().toLowerCase() === q);
     const uniqueMap = new Map();
@@ -1474,7 +1559,6 @@
       if (!uniqueMap.has(key)) uniqueMap.set(key, p);
     });
     displayProducts = Array.from(uniqueMap.values());
-    closeFlavourModal();
     const desc = document.getElementById("activeFilterDesc");
     if (desc) desc.innerText = `Flavour: "${flavourName}"`;
     const resetBtn = document.getElementById("btnResetFilter");
@@ -1486,7 +1570,7 @@
   function showAllProductsFromModal() {
     resetToAllProducts();
     closeBrandModal();
-    closeFlavourModal();
+    closeAllFlavoursModal();
     document.getElementById("products").scrollIntoView({ behavior: 'smooth' });
   }
 
