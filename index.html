@@ -66,32 +66,23 @@
   .suggestion-title{font-size:12px;font-weight:700;color:var(--chalk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .suggestion-sub{font-size:10px;color:var(--steel);display:flex;justify-content:space-between;margin-top:2px;}
 
-  .visual-section-heading{text-align:center;margin-bottom:16px;}
-  .visual-section-heading h2{font-size:34px;color:var(--chalk);margin-bottom:4px;}
-  .visual-section-heading p{font-size:12.5px;color:var(--steel);}
+  /* COMPACT CATEGORY ROW */
+  .compact-cat-bar{display:flex;flex-direction:row;gap:10px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 2px 8px;align-items:stretch;}
+  .compact-cat-bar::-webkit-scrollbar{display:none;}
+  .compact-cat-item{background:var(--iron-light);border:1px solid var(--border-color);border-radius:10px;padding:8px 12px;min-width:162px;flex-shrink:0;cursor:pointer;display:flex;align-items:center;gap:10px;transition:all 0.2s ease;}
+  .compact-cat-item:hover{border-color:var(--ember);transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,0.06);}
+  .compact-cat-item.active{border-color:var(--ember);background:rgba(0,114,255,0.08);}
+  .compact-cat-item img{width:42px;height:42px;object-fit:contain;border-radius:8px;background:var(--iron);padding:3px;flex-shrink:0;}
+  .compact-cat-item span{font-size:12px;font-weight:700;color:var(--chalk);line-height:1.25;text-align:left;}
+  .compact-cat-item.active span{color:var(--ember);}
 
-  .h-scroll-wrapper{position:relative;display:flex;align-items:center;}
-  .h-scroll-arrow{position:absolute;top:42%;transform:translateY(-50%);z-index:10;width:36px;height:36px;border-radius:50%;background:var(--iron-light);border:1px solid var(--border-color);color:var(--chalk);font-size:20px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,0.14);transition:all 0.2s ease;}
-  .h-scroll-arrow:hover{background:var(--ember);border-color:var(--ember);color:#fff;}
-  .h-scroll-arrow.prev{left:4px;}
-  .h-scroll-arrow.next{right:4px;}
-  @media(max-width:768px){ .h-scroll-arrow{display:none;} }
-
-  .shop-cat-visual-grid{display:flex;flex-direction:row;gap:18px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 42px 8px;align-items:flex-start;width:100%;}
-  .shop-cat-visual-grid::-webkit-scrollbar{display:none;}
-  .shop-cat-visual-card{background:transparent;border:none;box-shadow:none;border-radius:0;padding:0;min-width:128px;max-width:136px;flex-shrink:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;transition:transform 0.2s ease;}
-  .shop-cat-visual-card:hover{transform:translateY(-3px);background:transparent;border:none;box-shadow:none;}
-  .shop-cat-visual-card img{width:118px;height:118px;object-fit:contain;display:block;background:transparent;border:none;}
-  .shop-cat-visual-card span{font-size:12px;font-weight:700;color:var(--chalk);line-height:1.25;}
-  .shop-cat-visual-card.active span{color:var(--ember);text-decoration:underline;text-underline-offset:3px;}
-
-  .shop-flv-visual-grid{display:flex;flex-direction:row;gap:18px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 42px 8px;align-items:flex-start;width:100%;}
-  .shop-flv-visual-grid::-webkit-scrollbar{display:none;}
-  .shop-flv-visual-card{background:transparent;border:none;box-shadow:none;border-radius:0;padding:0;min-width:124px;max-width:132px;flex-shrink:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;transition:transform 0.2s ease;}
-  .shop-flv-visual-card:hover{transform:translateY(-3px);background:transparent;border:none;}
-  .shop-flv-visual-card img.flv-custom-img{width:112px;height:112px;object-fit:contain;display:block;background:transparent;border:none;}
-  .shop-flv-visual-card .flv-badge-icon{width:84px;height:84px;border-radius:0;background:transparent;border:none;display:flex;align-items:center;justify-content:center;font-size:48px;line-height:1;}
-  .shop-flv-visual-card span{font-size:12px;font-weight:700;color:var(--chalk);line-height:1.25;}
+  /* SLEEK FLAVOUR FILTER PILL BAR ABOVE PRODUCTS */
+  .flavour-pill-bar{display:flex;flex-direction:row;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0 14px;align-items:center;}
+  .flavour-pill-bar::-webkit-scrollbar{display:none;}
+  .flv-pill{background:var(--iron-light);border:1px solid var(--border-color);color:var(--chalk);border-radius:20px;padding:6px 12px;font-size:11.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex-shrink:0;transition:all 0.2s ease;}
+  .flv-pill:hover{border-color:var(--ember);color:var(--ember);}
+  .flv-pill.active{background:var(--ember);border-color:var(--ember);color:#fff;}
+  .flv-pill img{width:18px;height:18px;object-fit:contain;border-radius:50%;background:#fff;padding:1px;}
 
   .nav-links{display:flex;gap:18px;font-size:13px;font-weight:600;letter-spacing:0.5px;}
   .nav-links a{opacity:0.8;transition:opacity .2s;cursor:pointer;}
@@ -183,16 +174,16 @@
   .brand-card-item.all-brands {grid-column: 1 / -1;background: rgba(0, 114, 255, 0.06);border: 1.5px dashed var(--ember);color: var(--ember);min-height: 48px;padding: 10px;flex-direction: row;gap: 8px;}
   .brand-card-item.all-brands h4 {font-size: 14px;font-weight: 800;margin: 0;}
   .authenticity-badge-box {display: flex;align-items: center;gap: 10px;background: rgba(16, 185, 129, 0.08);border: 1px solid rgba(16, 185, 129, 0.25);border-radius: 6px;padding: 10px 14px;margin-top: 14px;color: #10b981;font-size: 12px;font-weight: 600;}
-  .hero-video-section{position:relative;width:100%;height:340px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;}
+  .hero-video-section{position:relative;width:100%;height:310px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;}
   .hero-video-section video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0.65;}
   .hero-video-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(180deg, rgba(0,0,0,0.3) 0%, var(--iron) 100%);z-index:2;}
   .hero-video-content{position:relative;z-index:3;padding:0 20px;max-width:700px;}
-  .hero-video-content h1{font-size:54px;margin-bottom:8px;color:var(--chalk);}
-  .hero-video-content p{color:var(--steel);font-size:14px;margin-bottom:18px;}
-  .section{padding:24px 20px;max-width:1140px;margin:0 auto;}
-  .section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px;flex-wrap:wrap;gap:10px;}
+  .hero-video-content h1{font-size:52px;margin-bottom:8px;color:var(--chalk);}
+  .hero-video-content p{color:var(--steel);font-size:14px;margin-bottom:16px;}
+  .section{padding:20px 20px;max-width:1140px;margin:0 auto;}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:12px;flex-wrap:wrap;gap:10px;}
   .section-head .tag{color:var(--ember);font-weight:700;font-size:11px;letter-spacing:1.5px;margin-bottom:4px;display:block;}
-  .section-head h2{font-size:32px;}
+  .section-head h2{font-size:30px;}
   .section-head p{color:var(--steel);max-width:440px;font-size:12.5px;line-height:1.35;}
 
   .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
@@ -305,22 +296,15 @@
     .search-box input{padding:8px 12px 8px 34px; font-size:12px;}
     .search-suggestions-dropdown{width:100%; min-width:auto;}
 
-    .shop-cat-visual-grid{gap:12px;padding:4px 4px 8px;}
-    .shop-cat-visual-card{min-width:102px;max-width:108px;gap:5px;}
-    .shop-cat-visual-card img{width:96px;height:96px;}
-    .shop-cat-visual-card span{font-size:11px;}
+    .compact-cat-item{min-width:146px;padding:7px 10px;gap:8px;}
+    .compact-cat-item img{width:36px;height:36px;}
+    .compact-cat-item span{font-size:11px;}
 
-    .shop-flv-visual-grid{gap:12px;padding:4px 4px 8px;}
-    .shop-flv-visual-card{min-width:98px;max-width:106px;gap:5px;}
-    .shop-flv-visual-card img.flv-custom-img{width:90px;height:90px;}
-    .shop-flv-visual-card .flv-badge-icon{width:64px;height:64px;font-size:38px;}
-    .shop-flv-visual-card span{font-size:11px;}
-
-    .hero-video-section{height:250px;}
+    .hero-video-section{height:240px;}
     .hero-video-content h1{font-size:38px;}
     .hero-video-content p{font-size:12.5px;margin-bottom:14px;}
-    .section{padding:18px 14px;}
-    .section-head{margin-bottom:12px;}
+    .section{padding:16px 14px;}
+    .section-head{margin-bottom:10px;}
     .section-head h2{font-size:26px;}
 
     .cat-grid{display:flex;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:8px;padding-bottom:4px;}
@@ -368,7 +352,7 @@
 
     <div class="nav-links">
       <a href="#shop-by-category">Categories</a>
-      <a href="#shop-by-flavours">Flavours</a>
+      <a href="#products">Flavours</a>
       <a href="#deals" style="color:#ef4444; font-weight:800;">Combos &amp; Sale</a>
       <a onclick="handleNavRecentOrders()">Recent Orders</a>
       <a href="#certificates">Certificates</a>
@@ -402,36 +386,21 @@
     <h1>FUEL THE GRIND</h1>
     <p>Lab-tested protein, pre-workouts and recovery fuel for elite performance.</p>
     <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-      <a onclick="handleNavRecentOrders()" class="btn-primary" style="cursor:pointer;">Live Customer Orders</a>
-      <a href="#deals" class="btn-ghost" style="border-color:#ef4444; color:#ef4444; background:rgba(255,255,255,0.85);">🔥 Combos &amp; Sale</a>
+      <a href="#products" class="btn-primary">Shop Supplements</a>
+      <a href="#deals" class="btn-ghost" style="border-color:#ef4444; color:#ef4444; background:rgba(255,255,255,0.88);">🔥 Combos &amp; Sale</a>
     </div>
   </div>
 </section>
 
-<!-- Shop By Category -->
-<section class="section reveal" id="shop-by-category">
-  <div class="visual-section-heading">
-    <h2>Shop By Category</h2>
-    <p>Tap any category to filter supplements instantly.</p>
+<!-- Compact Category Strip -->
+<section class="section reveal" id="shop-by-category" style="padding-top:14px; padding-bottom:8px;">
+  <div class="section-head" style="margin-bottom:8px;">
+    <div>
+      <span class="tag" style="margin-bottom:2px;">QUICK FILTER</span>
+      <h2 style="font-size:24px;">Shop By Category</h2>
+    </div>
   </div>
-  <div class="h-scroll-wrapper">
-    <button type="button" class="h-scroll-arrow prev" onclick="scrollHorizontalRow('shopByCategoryGrid', -320)" aria-label="Scroll left">‹</button>
-    <div class="shop-cat-visual-grid" id="shopByCategoryGrid"></div>
-    <button type="button" class="h-scroll-arrow next" onclick="scrollHorizontalRow('shopByCategoryGrid', 320)" aria-label="Scroll right">›</button>
-  </div>
-</section>
-
-<!-- Shop By Flavours -->
-<section class="section reveal" id="shop-by-flavours">
-  <div class="visual-section-heading">
-    <h2>Shop by Flavours</h2>
-    <p>Pick your favorite taste and find matching supplements.</p>
-  </div>
-  <div class="h-scroll-wrapper">
-    <button type="button" class="h-scroll-arrow prev" onclick="scrollHorizontalRow('shopByFlavoursGrid', -320)" aria-label="Scroll left">‹</button>
-    <div class="shop-flv-visual-grid" id="shopByFlavoursGrid"></div>
-    <button type="button" class="h-scroll-arrow next" onclick="scrollHorizontalRow('shopByFlavoursGrid', 320)" aria-label="Scroll right">›</button>
-  </div>
+  <div class="compact-cat-bar" id="shopByCategoryGrid"></div>
 </section>
 
 <section class="section reveal" id="deals" style="display:none;">
@@ -474,14 +443,14 @@
       <div class="cat-plate">FLV</div>
       <div>
         <h3>Shop by Flavour</h3>
-        <p>Find your favorite taste.</p>
+        <p>Jump to flavour filter.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- Recent Customer Purchases Strip Between 01 and 02 -->
-<section class="section reveal" id="recent-purchases-strip" style="padding-top:8px; padding-bottom:12px;">
+<section class="section reveal" id="recent-purchases-strip" style="padding-top:6px; padding-bottom:10px;">
   <div class="featured-strip-shell">
     <div class="featured-strip-head">
       <div>
@@ -508,6 +477,10 @@
       <button type="button" class="reset-filter-btn" id="btnResetFilter" style="display:none;" onclick="resetToAllProducts()">✕ View All Products</button>
     </div>
   </div>
+
+  <!-- Sleek Flavour Filter Pills -->
+  <div class="flavour-pill-bar" id="shopByFlavoursGrid"></div>
+
   <div class="prod-grid" id="prodGrid">
     <p class="prod-empty">Loading products…</p>
   </div>
@@ -776,7 +749,7 @@
       <p style="color:var(--steel);font-size:13px;margin-top:12px;max-width:300px;">100% genuine and authentic supplements for people who train hard and expect results.</p>
       <p style="color:var(--chalk);font-size:11.5px;font-weight:700;margin-top:10px;">🛡️ FSSAI Reg. No.: 22221088003745</p>
     </div>
-    <div><h5>SHOP</h5><a href="#shop-by-category">Categories</a><a href="#shop-by-flavours">Flavours</a><a href="#deals">Combos &amp; Sale</a><a href="#certificates">Certificates</a></div>
+    <div><h5>SHOP</h5><a href="#shop-by-category">Categories</a><a href="#products">Flavours</a><a href="#deals">Combos &amp; Sale</a><a href="#certificates">Certificates</a></div>
     <div><h5>CONTACT</h5><a href="tel:9571214461">📞 95712 14461</a><a href="mailto:Growupfitness14@gmail.com">✉️ Growupfitness14@gmail.com</a><a href="https://wa.me/919571214461" target="_blank">WhatsApp Us</a><a href="#location">Store Location</a></div>
   </div>
 
@@ -864,6 +837,7 @@
   let activeCoupon = null;
   let isHorizontalRow = false;
   let activeCategoryKey = "";
+  let activeFlavourKey = "";
 
   function scrollHorizontalRow(containerId, offset) {
     const el = document.getElementById(containerId);
@@ -917,7 +891,7 @@
       const imgUrl = getCategoryThumbnail(cat.key);
       const isActive = activeCategoryKey === cat.key;
       return `
-        <div class="shop-cat-visual-card ${isActive ? 'active' : ''}" onclick="onVisualCategorySelect('${escapeQuotes(cat.key)}', '${escapeQuotes(cat.label)}')">
+        <div class="compact-cat-item ${isActive ? 'active' : ''}" onclick="onVisualCategorySelect('${escapeQuotes(cat.key)}', '${escapeQuotes(cat.label)}')">
           <img src="${imgUrl}" alt="${cat.label}" onerror="this.src='https://growupfitness.vercel.app/growup-logo-square.png'">
           <span>${cat.label}</span>
         </div>
@@ -927,7 +901,9 @@
 
   function onVisualCategorySelect(key, label) {
     activeCategoryKey = key;
+    activeFlavourKey = "";
     renderShopByCategoryVisual();
+    renderShopByFlavoursVisual();
     if (key === "sale") {
       filterBySaleOnly();
     } else if (key === "skin & wellness") {
@@ -985,22 +961,37 @@
 
     const uniqueFlavours = Array.from(flavourMap.values());
     if (uniqueFlavours.length === 0) {
-      grid.innerHTML = `<p class="prod-empty">Flavours loading from sheet...</p>`;
+      grid.innerHTML = "";
       return;
     }
 
-    grid.innerHTML = uniqueFlavours.map(flv => {
+    const allPill = `
+      <button type="button" class="flv-pill ${activeFlavourKey === "" ? 'active' : ''}" onclick="clearFlavourFilter()">
+        <span>All Flavours</span>
+      </button>
+    `;
+
+    const pillsHTML = uniqueFlavours.map(flv => {
       const customImg = getFlavourCustomImage(flv);
-      const visualHTML = customImg
-        ? `<img src="${customImg}" alt="${flv}" class="flv-custom-img" onerror="this.outerHTML='<div class=\\'flv-badge-icon\\'>${getFlavourEmoji(flv)}</div>'">`
-        : `<div class="flv-badge-icon">${getFlavourEmoji(flv)}</div>`;
+      const isSelected = activeFlavourKey === flv.toLowerCase();
+      const iconHTML = customImg
+        ? `<img src="${customImg}" alt="${flv}" onerror="this.outerHTML='<span>${getFlavourEmoji(flv)}</span>'">`
+        : `<span>${getFlavourEmoji(flv)}</span>`;
       return `
-        <div class="shop-flv-visual-card" onclick="filterByFlavour('${escapeQuotes(flv)}')">
-          ${visualHTML}
+        <button type="button" class="flv-pill ${isSelected ? 'active' : ''}" onclick="filterByFlavour('${escapeQuotes(flv)}')">
+          ${iconHTML}
           <span>${flv}</span>
-        </div>
+        </button>
       `;
     }).join("");
+
+    grid.innerHTML = allPill + pillsHTML;
+  }
+
+  function clearFlavourFilter() {
+    activeFlavourKey = "";
+    renderShopByFlavoursVisual();
+    resetToAllProducts();
   }
 
   function filterBySkinWellness(displayLabel = "Skin & Wellness") {
@@ -1220,7 +1211,9 @@
 
   function resetToAllProducts() {
     activeCategoryKey = "";
+    activeFlavourKey = "";
     renderShopByCategoryVisual();
+    renderShopByFlavoursVisual();
     filterByCategory('all', 'All Supplements');
     const resetBtn = document.getElementById("btnResetFilter");
     if (resetBtn) resetBtn.style.display = "none";
@@ -1464,7 +1457,7 @@
   }
 
   function openFlavourModal() {
-    const el = document.getElementById("shop-by-flavours");
+    const el = document.getElementById("shopByFlavoursGrid");
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   }
 
@@ -1472,6 +1465,8 @@
 
   function filterByFlavour(flavourName) {
     const q = flavourName.trim().toLowerCase();
+    activeFlavourKey = q;
+    renderShopByFlavoursVisual();
     const matched = allProducts.filter(p => (p["Flavour"] || "").trim().toLowerCase() === q);
     const uniqueMap = new Map();
     matched.forEach(p => {
@@ -1486,7 +1481,6 @@
     if (resetBtn) resetBtn.style.display = "inline-flex";
     if (displayProducts.length === 0) renderProductsGrid(true, flavourName);
     else renderProductsGrid(false, "");
-    document.getElementById("products").scrollIntoView({ behavior: 'smooth' });
   }
 
   function showAllProductsFromModal() {
