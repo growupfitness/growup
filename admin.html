@@ -19,6 +19,17 @@
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   body{background:var(--iron);color:var(--chalk);font-family:'Inter',sans-serif;padding:20px 14px 50px;}
+
+  /* 4-DIGIT PIN LOCK OVERLAY */
+  .pin-gate{position:fixed;inset:0;background:var(--iron);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;}
+  .pin-gate.unlocked{display:none;}
+  .pin-card{width:100%;max-width:360px;background:var(--iron-light);border:1px solid var(--border-color);border-radius:14px;padding:28px 22px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,0.12);}
+  .pin-card h2{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:1px;color:var(--chalk);margin-bottom:4px;}
+  .pin-card p{font-size:12.5px;color:var(--steel);margin-bottom:18px;}
+  .pin-input{width:100%;max-width:210px;margin:0 auto 12px;display:block;text-align:center;font-size:24px;font-weight:800;letter-spacing:12px;padding:12px 14px;background:var(--iron);border:1.5px solid var(--border-color);border-radius:8px;color:var(--chalk);outline:none;font-family:'Inter',sans-serif;}
+  .pin-input:focus{border-color:var(--ember);}
+  .pin-err{color:#ef4444;font-size:12px;font-weight:600;min-height:18px;margin-bottom:10px;}
+
   .container{max-width:740px;margin:0 auto;}
   .top-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px;}
   .top-header h1{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:1px;color:var(--chalk);}
@@ -57,10 +68,25 @@
 </style>
 </head>
 <body>
+
+<!-- 4-DIGIT PIN LOCK SCREEN -->
+<div class="pin-gate" id="pinGate">
+  <form class="pin-card" onsubmit="handlePinUnlock(event)">
+    <div style="font-size:32px;margin-bottom:6px;">🔐</div>
+    <h2>STORE DESK LOCK</h2>
+    <p>Enter your 4-digit PIN to access Stock In &amp; Counter Sale.</p>
+    <input type="password" id="adminPinInput" class="pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" autocomplete="off" required>
+    <div class="pin-err" id="pinErrorMsg"></div>
+    <button type="submit" class="btn-submit">Unlock Store Desk</button>
+    <a href="index.html" class="btn-back" style="display:inline-block;margin-top:12px;">← Back to Store</a>
+  </form>
+</div>
+
 <div class="container">
   <div class="top-header">
     <h1>GROW UP FITNESS — STORE DESK</h1>
     <div class="top-actions">
+      <button type="button" class="btn-back" onclick="lockDesk()">🔒 Lock</button>
       <button type="button" class="btn-back" onclick="toggleTheme()" id="themeBtn">🌙</button>
       <a href="index.html" class="btn-back">← Back to Store</a>
     </div>
@@ -205,7 +231,49 @@
 
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbyLhho4Avf6M_DdBucoeMF4jSgLWU6vkNqS_uJ03rxv1h2T0l8qE3qBiDAz8VyQ9KlV/exec";
+  const ADMIN_PIN = "1411"; // Apna 4-digit PIN yahan set karein
+  const PIN_SESSION_KEY = "gufDeskUnlocked";
+
   let deskProducts = [];
+
+  function initPinGate() {
+    const gate = document.getElementById("pinGate");
+    if (sessionStorage.getItem(PIN_SESSION_KEY) === "true") {
+      gate.classList.add("unlocked");
+    } else {
+      gate.classList.remove("unlocked");
+      setTimeout(() => {
+        const inp = document.getElementById("adminPinInput");
+        if (inp) inp.focus();
+      }, 80);
+    }
+  }
+
+  function handlePinUnlock(e) {
+    e.preventDefault();
+    const inp = document.getElementById("adminPinInput");
+    const errEl = document.getElementById("pinErrorMsg");
+    const entered = String(inp.value || "").trim();
+
+    if (entered === ADMIN_PIN) {
+      sessionStorage.setItem(PIN_SESSION_KEY, "true");
+      errEl.innerText = "";
+      inp.value = "";
+      document.getElementById("pinGate").classList.add("unlocked");
+    } else {
+      errEl.innerText = "Galat PIN hai. Dobara try karein.";
+      inp.value = "";
+      inp.focus();
+    }
+  }
+
+  function lockDesk() {
+    sessionStorage.removeItem(PIN_SESSION_KEY);
+    document.getElementById("pinErrorMsg").innerText = "";
+    document.getElementById("adminPinInput").value = "";
+    document.getElementById("pinGate").classList.remove("unlocked");
+    setTimeout(() => document.getElementById("adminPinInput").focus(), 80);
+  }
 
   function initTheme() {
     const saved = localStorage.getItem("gufTheme") || "light";
@@ -433,6 +501,7 @@
   }
 
   initTheme();
+  initPinGate();
   loadDeskProducts();
 </script>
 </body>
