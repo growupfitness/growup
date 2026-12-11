@@ -2,445 +2,438 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Grow Up Fitness — Store Stock & Offline POS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Grow Up Fitness — Store Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#64748b;
-    --accent:#0072ff;--ok:#10b981;--warn:#f59e0b;--err:#ef4444;
-    --border:rgba(15,23,42,0.12);--radius:8px;
+    --iron:#f8fafc;--iron-light:#ffffff;--steel:#64748b;--chalk:#0f172a;
+    --ember:#0072ff;--ember-dim:#0056b3;
+    --border-color: rgba(15, 23, 42, 0.12);--radius:8px;
+  }
+  [data-theme="dark"] {
+    --iron:#141414;--iron-light:#1E1E1E;--steel:#8B8B88;--chalk:#F5F5F3;
+    --ember:#00A0E3;--ember-dim:#075D82;
+    --border-color: rgba(243,241,233,0.15);
   }
   *{margin:0;padding:0;box-sizing:border-box;}
-  body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;padding:20px;min-height:100vh;}
-  .wrap{max-width:720px;margin:0 auto;}
-  .top-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:10px;flex-wrap:wrap;}
-  .top-head h1{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:1px;}
-  .back-link{font-size:12px;font-weight:700;color:var(--accent);text-decoration:none;border:1px solid var(--border);padding:7px 12px;border-radius:var(--radius);background:var(--card);}
+  body{background:var(--iron);color:var(--chalk);font-family:'Inter',sans-serif;padding:20px 14px 50px;}
+  .container{max-width:740px;margin:0 auto;}
+  .top-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px;}
+  .top-header h1{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:1px;color:var(--chalk);}
+  .top-actions{display:flex;gap:8px;align-items:center;}
+  .btn-back{background:var(--iron-light);border:1px solid var(--border-color);color:var(--chalk);padding:8px 14px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;}
+  .btn-back:hover{border-color:var(--ember);color:var(--ember);}
 
-  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:0 6px 24px rgba(0,0,0,0.05);}
-  .pin-box{max-width:360px;margin:60px auto;text-align:center;}
-  .pin-box h2{font-size:20px;margin-bottom:8px;}
-  .pin-box p{font-size:12.5px;color:var(--muted);margin-bottom:14px;}
+  .mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+  .mode-tab{background:var(--iron-light);border:1.5px solid var(--border-color);color:var(--chalk);padding:12px;border-radius:var(--radius);font-size:13px;font-weight:800;cursor:pointer;text-align:center;transition:all 0.2s ease;}
+  .mode-tab.active{background:var(--ember);border-color:var(--ember);color:#fff;}
 
-  .tabs{display:flex;gap:8px;margin-bottom:14px;border-bottom:1px solid var(--border);padding-bottom:10px;}
-  .tab-btn{flex:1;padding:10px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-weight:700;font-size:13px;border-radius:var(--radius);cursor:pointer;}
-  .tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
-
-  .sync-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;padding:8px 12px;background:var(--bg);border:1px solid var(--border);border-radius:6px;font-size:12px;color:var(--muted);}
-  .btn-mini{padding:5px 10px;font-size:11px;font-weight:700;border:1px solid var(--border);border-radius:5px;background:var(--card);color:var(--ink);cursor:pointer;}
+  .card{background:var(--iron-light);border:1px solid var(--border-color);border-radius:12px;padding:22px 20px;box-shadow:0 8px 24px rgba(0,0,0,0.05);}
+  .status-bar{display:flex;justify-content:space-between;align-items:center;background:var(--iron);border:1px solid var(--border-color);border-radius:6px;padding:10px 12px;margin-bottom:16px;font-size:12px;color:var(--steel);gap:8px;flex-wrap:wrap;}
+  .form-group{margin-bottom:13px;}
+  .form-group label{display:block;font-size:11px;font-weight:700;color:var(--steel);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:5px;}
+  .form-group input, .form-group select{width:100%;padding:11px 12px;background:var(--iron);border:1px solid var(--border-color);border-radius:6px;color:var(--chalk);font-size:13px;font-family:'Inter',sans-serif;outline:none;}
+  .form-group input:focus, .form-group select:focus{border-color:var(--ember);}
 
   .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-  .field{margin-bottom:12px;}
-  .field label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.4px;}
-  .field input,.field select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--ink);font-size:13px;font-family:'Inter',sans-serif;outline:none;}
-  .field input:focus,.field select:focus{border-color:var(--accent);}
+  .grid-3{display:grid;grid-template-columns:repeat(3, 1fr);gap:12px;}
 
-  .info-strip{background:rgba(0,114,255,0.06);border:1px dashed var(--accent);border-radius:6px;padding:10px 12px;margin-bottom:14px;font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
-  .info-strip strong{color:var(--accent);}
+  .live-summary{background:rgba(0,114,255,0.06);border:1px dashed var(--ember);border-radius:8px;padding:11px 14px;margin-bottom:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;}
+  .live-summary strong{color:var(--chalk);}
 
-  .btn-submit{width:100%;padding:12px;border:none;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:13px;cursor:pointer;}
+  .btn-submit{width:100%;background:var(--ember);color:#fff;border:none;padding:13px 18px;border-radius:6px;font-size:13px;font-weight:800;cursor:pointer;margin-top:4px;}
+  .btn-submit:hover{background:var(--ember-dim);}
   .btn-submit:disabled{opacity:0.6;cursor:not-allowed;}
 
-  .status-box{margin-top:14px;padding:10px 12px;border-radius:6px;font-size:12.5px;font-weight:600;display:none;}
-  .status-box.ok{display:block;background:rgba(16,185,129,0.12);color:#047857;border:1px solid rgba(16,185,129,0.35);}
-  .status-box.err{display:block;background:rgba(239,68,68,0.12);color:#b91c1c;border:1px solid rgba(239,68,68,0.35);}
+  .msg-box{margin-top:14px;padding:12px 14px;border-radius:6px;font-size:12.5px;font-weight:600;display:none;line-height:1.45;}
+  .msg-box.ok{display:block;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.35);color:#10b981;}
+  .msg-box.err{display:block;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.35);color:#ef4444;}
 
-  @media(max-width:600px){ .grid-2{grid-template-columns:1fr;} }
+  @media(max-width:600px){
+    .grid-2, .grid-3{grid-template-columns:1fr;}
+  }
 </style>
 </head>
 <body>
-
-<div class="wrap">
-  <div class="top-head">
+<div class="container">
+  <div class="top-header">
     <h1>GROW UP FITNESS — STORE DESK</h1>
-    <a href="index.html" class="back-link">← Back to Store</a>
+    <div class="top-actions">
+      <button type="button" class="btn-back" onclick="toggleTheme()" id="themeBtn">🌙</button>
+      <a href="index.html" class="btn-back">← Back to Store</a>
+    </div>
   </div>
 
-  <div class="card pin-box" id="pinGate">
-    <h2>🔒 Store Staff PIN</h2>
-    <p>Stock In aur Offline Counter Sale ke liye PIN enter karein.</p>
-    <div class="field">
-      <input type="password" id="pinInput" placeholder="Enter PIN" maxlength="8" onkeydown="if(event.key==='Enter') unlockDesk()">
-    </div>
-    <button class="btn-submit" onclick="unlockDesk()">Unlock Store Desk</button>
-    <div class="status-box err" id="pinErr"></div>
+  <div class="mode-tabs">
+    <button type="button" class="mode-tab active" id="tabStockIn" onclick="switchMode('stockIn')">📦 Stock In (Naya Maal)</button>
+    <button type="button" class="mode-tab" id="tabOfflineSale" onclick="switchMode('offlineSale')">🧾 Offline Sale (Counter)</button>
   </div>
 
-  <div class="card" id="deskPanel" style="display:none;">
-    <div class="tabs">
-      <button type="button" class="tab-btn active" id="tabStockIn" onclick="switchTab('stockIn')">📦 Stock In (Naya Maal)</button>
-      <button type="button" class="tab-btn" id="tabOfflineSale" onclick="switchTab('offlineSale')">🧾 Offline Sale (Counter)</button>
-    </div>
-
-    <div class="sync-bar">
-      <span id="catalogSyncStatus">Products list load ho rahi hai...</span>
-      <button type="button" class="btn-mini" onclick="loadCatalogForDesk()">↻ Reload Products</button>
+  <div class="card">
+    <div class="status-bar">
+      <span id="sheetStatusText">Loading products from Products tab...</span>
+      <button type="button" class="btn-back" style="padding:5px 10px;font-size:11px;" onclick="loadDeskProducts()">↻ Reload Products</button>
     </div>
 
     <!-- STOCK IN FORM -->
-    <div id="formStockIn">
+    <form id="stockInForm" onsubmit="handleStockInSubmit(event)">
       <div class="grid-2">
-        <div class="field">
+        <div class="form-group">
           <label>Invoice / Bill No.</label>
-          <input type="text" id="inInvoice" placeholder="e.g. INV-2026-104">
+          <input type="text" id="inInvoiceNo" placeholder="e.g. INV-1042">
         </div>
-        <div class="field">
+        <div class="form-group">
           <label>Supplier / Distributor</label>
-          <input type="text" id="inSupplier" placeholder="e.g. Authorized Importer / Dealer">
+          <input type="text" id="inSupplier" placeholder="e.g. Mylife Nutrition">
         </div>
       </div>
 
-      <div class="field">
+      <div class="form-group">
         <label>Product Name *</label>
-        <select id="inProduct" onchange="onProductChange('in')">
-          <option value="">-- Loading Products --</option>
-        </select>
+        <select id="inProductName" required onchange="onDeskProductChange('in')"></select>
       </div>
 
       <div class="grid-2">
-        <div class="field">
+        <div class="form-group">
           <label>Weight / Size *</label>
-          <select id="inWeight" onchange="onWeightChange('in')">
-            <option value="">-- Select Weight --</option>
-          </select>
+          <select id="inWeightSize" required onchange="updateDeskLiveInfo('in')"></select>
         </div>
-        <div class="field">
+        <div class="form-group">
           <label>Flavour *</label>
-          <select id="inFlavour" onchange="updatePreview('in')">
-            <option value="">-- Select Flavour --</option>
-          </select>
+          <select id="inFlavour" required onchange="updateDeskLiveInfo('in')"></select>
         </div>
       </div>
 
-      <div class="info-strip" id="inPreviewStrip">
-        <span>Current Stock: <strong id="inCurrStock">-</strong></span>
-        <span>Discount %: <strong id="inDiscPct">0</strong>%</span>
+      <div class="live-summary" id="inLiveSummary">
+        <span>Current Stock: <strong id="inCurStock">—</strong></span>
+        <span>Discount %: <strong id="inDiscPct">0%</strong></span>
         <span>Est. Selling Price: <strong id="inEstSp">₹0</strong></span>
       </div>
 
       <div class="grid-2">
-        <div class="field">
+        <div class="form-group">
           <label>Batch MRP (₹) *</label>
-          <input type="number" id="inMrp" placeholder="e.g. 8000" oninput="updatePreview('in')">
+          <input type="number" id="inMrp" step="1" min="1" required placeholder="e.g. 6999" oninput="updateDeskLiveInfo('in')">
         </div>
-        <div class="field">
+        <div class="form-group">
           <label>Purchase Rate (₹)</label>
-          <input type="number" id="inPurchaseRate" placeholder="e.g. 5500">
+          <input type="number" id="inPurchaseRate" step="0.01" min="0" placeholder="e.g. 4200">
         </div>
       </div>
 
-      <div class="field">
+      <div class="form-group">
         <label>Opening Qty (Kitne Dabbe Aaye) *</label>
-        <input type="number" id="inQty" placeholder="e.g. 5" min="1">
+        <input type="number" id="inOpeningQty" step="1" min="1" required placeholder="e.g. 5">
       </div>
 
-      <button type="button" class="btn-submit" id="btnSubmitStockIn" onclick="submitStockIn()">Save Stock Batch to Inventory</button>
-      <div class="status-box" id="statusStockIn"></div>
-    </div>
+      <div class="grid-3">
+        <div class="form-group">
+          <label>Batch Number</label>
+          <input type="text" id="inBatchNo" placeholder="e.g. MLN-2612A">
+        </div>
+        <div class="form-group">
+          <label>MFG Date</label>
+          <input type="month" id="inMfgDate">
+        </div>
+        <div class="form-group">
+          <label>EXP Date</label>
+          <input type="month" id="inExpDate">
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit" id="btnSubmitStockIn">Save Stock Batch to Inventory</button>
+    </form>
 
     <!-- OFFLINE SALE FORM -->
-    <div id="formOfflineSale" style="display:none;">
-      <div class="field">
+    <form id="offlineSaleForm" style="display:none;" onsubmit="handleOfflineSaleSubmit(event)">
+      <div class="form-group">
         <label>Product Name *</label>
-        <select id="saleProduct" onchange="onProductChange('sale')">
-          <option value="">-- Loading Products --</option>
-        </select>
+        <select id="saleProductName" required onchange="onDeskProductChange('sale')"></select>
       </div>
 
       <div class="grid-2">
-        <div class="field">
+        <div class="form-group">
           <label>Weight / Size *</label>
-          <select id="saleWeight" onchange="onWeightChange('sale')">
-            <option value="">-- Select Weight --</option>
-          </select>
+          <select id="saleWeightSize" required onchange="updateDeskLiveInfo('sale')"></select>
         </div>
-        <div class="field">
+        <div class="form-group">
           <label>Flavour *</label>
-          <select id="saleFlavour" onchange="updatePreview('sale')">
-            <option value="">-- Select Flavour --</option>
-          </select>
+          <select id="saleFlavour" required onchange="updateDeskLiveInfo('sale')"></select>
         </div>
       </div>
 
-      <div class="info-strip" id="salePreviewStrip">
-        <span>Available Stock: <strong id="saleCurrStock">-</strong></span>
-        <span>Active MRP: <strong id="saleCurrMrp">₹0</strong></span>
+      <div class="live-summary" id="saleLiveSummary">
+        <span>Available Stock: <strong id="saleCurStock">—</strong></span>
+        <span>Batch MRP: <strong id="saleBatchMrp">₹0</strong></span>
         <span>Suggested Price: <strong id="saleSugSp">₹0</strong></span>
       </div>
 
       <div class="grid-2">
-        <div class="field">
-          <label>Qty Sold *</label>
-          <input type="number" id="saleQty" value="1" min="1">
+        <div class="form-group">
+          <label>Qty *</label>
+          <input type="number" id="saleQty" step="1" min="1" value="1" required>
         </div>
-        <div class="field">
-          <label>Selling Price Per Unit (₹) *</label>
-          <input type="number" id="salePrice" placeholder="Auto-filled">
+        <div class="form-group">
+          <label>Selling Price (₹)</label>
+          <input type="number" id="saleSellingPrice" step="1" min="0" placeholder="Auto from sheet if blank">
         </div>
       </div>
 
       <div class="grid-2">
-        <div class="field">
+        <div class="form-group">
           <label>Payment Mode</label>
-          <select id="saleMode">
+          <select id="salePaymentMode">
+            <option value="UPI">UPI</option>
             <option value="Cash">Cash</option>
-            <option value="Store UPI">Store UPI</option>
             <option value="Card">Card</option>
           </select>
         </div>
-        <div class="field">
-          <label>Customer Name (Optional)</label>
-          <input type="text" id="saleCustomer" placeholder="Walk-in Customer">
+        <div class="form-group">
+          <label>Customer Name</label>
+          <input type="text" id="saleCustomerName" placeholder="Walk-in Customer">
         </div>
       </div>
 
-      <button type="button" class="btn-submit" id="btnSubmitSale" onclick="submitOfflineSale()">Deduct FIFO Stock & Record Sale</button>
-      <div class="status-box" id="statusOfflineSale"></div>
-    </div>
+      <button type="submit" class="btn-submit" id="btnSubmitOfflineSale">Record Counter Sale &amp; Deduct FIFO Stock</button>
+    </form>
+
+    <div class="msg-box" id="deskMsgBox"></div>
   </div>
 </div>
 
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbyLhho4Avf6M_DdBucoeMF4jSgLWU6vkNqS_uJ03rxv1h2T0l8qE3qBiDAz8VyQ9KlV/exec";
-  const STAFF_PIN = "1411";
+  let deskProducts = [];
 
-  let productsList = [];
-
-  function unlockDesk() {
-    const val = document.getElementById("pinInput").value.trim();
-    const err = document.getElementById("pinErr");
-    if (val === STAFF_PIN) {
-      document.getElementById("pinGate").style.display = "none";
-      document.getElementById("deskPanel").style.display = "block";
-      loadCatalogForDesk();
+  function initTheme() {
+    const saved = localStorage.getItem("gufTheme") || "light";
+    const btn = document.getElementById("themeBtn");
+    if (saved === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+      btn.innerText = "☀️";
     } else {
-      err.innerText = "Galat PIN hai.";
-      err.className = "status-box err";
+      document.documentElement.removeAttribute("data-theme");
+      btn.innerText = "🌙";
     }
   }
 
-  function switchTab(tab) {
-    const isIn = tab === "stockIn";
-    document.getElementById("tabStockIn").classList.toggle("active", isIn);
-    document.getElementById("tabOfflineSale").classList.toggle("active", !isIn);
-    document.getElementById("formStockIn").style.display = isIn ? "block" : "none";
-    document.getElementById("formOfflineSale").style.display = isIn ? "none" : "block";
+  function toggleTheme() {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const btn = document.getElementById("themeBtn");
+    if (isDark) {
+      document.documentElement.removeAttribute("data-theme");
+      localStorage.setItem("gufTheme", "light");
+      btn.innerText = "🌙";
+    } else {
+      document.documentElement.setAttribute("data-theme", "dark");
+      localStorage.setItem("gufTheme", "dark");
+      btn.innerText = "☀️";
+    }
   }
 
-  function extractProductName(row) {
-    if (!row || typeof row !== "object") return "";
-    if (row["Product Name"] !== undefined && String(row["Product Name"]).trim() !== "") {
-      return String(row["Product Name"]).trim();
-    }
-    const keys = Object.keys(row);
-    if (keys.length >= 3) {
-      return String(row[keys[2]] || "").trim();
-    }
-    return "";
+  function showMsg(type, text) {
+    const box = document.getElementById("deskMsgBox");
+    box.className = "msg-box " + type;
+    box.innerHTML = text;
   }
 
-  async function loadCatalogForDesk() {
-    const statusEl = document.getElementById("catalogSyncStatus");
-    statusEl.innerText = "Products list load ho rahi hai...";
+  function clearMsg() {
+    const box = document.getElementById("deskMsgBox");
+    box.className = "msg-box";
+    box.innerHTML = "";
+  }
+
+  function switchMode(mode) {
+    clearMsg();
+    const isStockIn = mode === "stockIn";
+    document.getElementById("tabStockIn").classList.toggle("active", isStockIn);
+    document.getElementById("tabOfflineSale").classList.toggle("active", !isStockIn);
+    document.getElementById("stockInForm").style.display = isStockIn ? "block" : "none";
+    document.getElementById("offlineSaleForm").style.display = isStockIn ? "none" : "block";
+    updateDeskLiveInfo(isStockIn ? "in" : "sale");
+  }
+
+  async function loadDeskProducts() {
+    const statusEl = document.getElementById("sheetStatusText");
+    statusEl.innerText = "Loading products from Products tab...";
     try {
-      const res = await fetch(`${API_URL}?action=getProducts&_t=${Date.now()}`, { cache: "no-store" });
+      const res = await fetch(`${API_URL}?action=getProducts&_t=${Date.now()}`);
       const data = await res.json();
-      if (!Array.isArray(data)) {
-        throw new Error(data && data.error ? data.error : "Invalid products response");
+      if (!Array.isArray(data) || data.length === 0) {
+        statusEl.innerText = "No products found in Products tab.";
+        return;
       }
-      productsList = data;
+      deskProducts = data;
+      statusEl.innerText = `${deskProducts.length} product rows loaded from Products tab`;
       populateProductDropdowns();
-      const count = document.getElementById("inProduct").options.length;
-      statusEl.innerText = `${count} products loaded from Products tab`;
-    } catch (e) {
-      statusEl.innerHTML = `Load error: ${e.message} <button type="button" class="btn-mini" onclick="loadCatalogForDesk()">Retry</button>`;
+    } catch (err) {
+      statusEl.innerText = "Failed to load products: " + err.message;
     }
   }
 
   function populateProductDropdowns() {
-    const seen = new Map();
-    productsList.forEach(p => {
-      const rawName = extractProductName(p);
-      if (!rawName) return;
-      const key = rawName.toLowerCase();
-      if (!seen.has(key)) seen.set(key, rawName);
-    });
-    const names = Array.from(seen.values());
-
+    const uniqueNames = [...new Set(deskProducts.map(p => String(p["Product Name"] || "").trim()).filter(Boolean))];
     ["in", "sale"].forEach(prefix => {
-      const sel = document.getElementById(prefix + "Product");
-      const prevVal = sel.value;
-      if (names.length === 0) {
-        sel.innerHTML = `<option value="">-- No Products Found --</option>`;
-      } else {
-        sel.innerHTML = names.map(n => `<option value="${esc(n)}">${n}</option>`).join("");
-        if (prevVal && names.includes(prevVal)) sel.value = prevVal;
-      }
-      onProductChange(prefix);
+      const sel = document.getElementById(prefix + "ProductName");
+      sel.innerHTML = uniqueNames.map(name => `<option value="${escapeAttr(name)}">${escapeHtml(name)}</option>`).join("");
+      onDeskProductChange(prefix);
     });
   }
 
-  function onProductChange(prefix) {
-    const pName = document.getElementById(prefix + "Product").value;
-    const wMap = new Map();
-    productsList
-      .filter(p => extractProductName(p) === pName)
-      .forEach(p => {
-        const w = String(p["Weight / Size"] || "").trim();
-        if (w && !wMap.has(w.toLowerCase())) wMap.set(w.toLowerCase(), w);
-      });
-    const weights = Array.from(wMap.values());
-    const wSel = document.getElementById(prefix + "Weight");
-    wSel.innerHTML = weights.length
-      ? weights.map(w => `<option value="${esc(w)}">${w}</option>`).join("")
-      : `<option value="">Standard</option>`;
-    onWeightChange(prefix);
-  }
+  function onDeskProductChange(prefix) {
+    const pName = document.getElementById(prefix + "ProductName").value;
+    const rowsForProd = deskProducts.filter(p => String(p["Product Name"] || "").trim() === pName);
 
-  function onWeightChange(prefix) {
-    const pName = document.getElementById(prefix + "Product").value;
-    const wVal = document.getElementById(prefix + "Weight").value;
-    const fMap = new Map();
-    productsList
-      .filter(p =>
-        extractProductName(p) === pName &&
-        (!wVal || wVal === "Standard" || String(p["Weight / Size"] || "").trim() === wVal)
-      )
-      .forEach(p => {
-        const f = String(p["Flavour"] || "").trim();
-        if (f && !fMap.has(f.toLowerCase())) fMap.set(f.toLowerCase(), f);
-      });
-    const flavours = Array.from(fMap.values());
+    const weights = [...new Set(rowsForProd.map(p => String(p["Weight / Size"] || "").trim()).filter(Boolean))];
+    const flavours = [...new Set(rowsForProd.map(p => String(p["Flavour"] || "").trim()).filter(Boolean))];
+
+    const wSel = document.getElementById(prefix + "WeightSize");
     const fSel = document.getElementById(prefix + "Flavour");
-    fSel.innerHTML = flavours.length
-      ? flavours.map(f => `<option value="${esc(f)}">${f}</option>`).join("")
+
+    wSel.innerHTML = weights.length
+      ? weights.map(w => `<option value="${escapeAttr(w)}">${escapeHtml(w)}</option>`).join("")
       : `<option value="">Standard</option>`;
-    updatePreview(prefix);
+
+    fSel.innerHTML = flavours.length
+      ? flavours.map(f => `<option value="${escapeAttr(f)}">${escapeHtml(f)}</option>`).join("")
+      : `<option value="">Standard</option>`;
+
+    updateDeskLiveInfo(prefix);
   }
 
-  function findMatchedRow(prefix) {
-    const pName = document.getElementById(prefix + "Product").value;
-    const wVal = document.getElementById(prefix + "Weight").value;
-    const fVal = document.getElementById(prefix + "Flavour").value;
+  function updateDeskLiveInfo(prefix) {
+    const pName = document.getElementById(prefix + "ProductName").value;
+    const wSize = document.getElementById(prefix + "WeightSize").value;
+    const flavour = document.getElementById(prefix + "Flavour").value;
 
-    return productsList.find(p =>
-      extractProductName(p) === pName &&
-      String(p["Weight / Size"] || "").trim() === wVal &&
-      String(p["Flavour"] || "").trim() === fVal
-    ) || productsList.find(p => extractProductName(p) === pName);
-  }
+    const matched = deskProducts.find(p =>
+      String(p["Product Name"] || "").trim() === pName &&
+      (!wSize || String(p["Weight / Size"] || "").trim() === wSize) &&
+      (!flavour || String(p["Flavour"] || "").trim() === flavour)
+    ) || deskProducts.find(p => String(p["Product Name"] || "").trim() === pName);
 
-  function updatePreview(prefix) {
-    const row = findMatchedRow(prefix);
-    if (!row) return;
-
-    const disc = Number(row["Discount %"] || 0) || 0;
-    const stockVal = row["Available Stock"] !== "" && row["Available Stock"] !== undefined
-      ? Number(row["Available Stock"])
-      : (String(row["Stock Status"] || "").toLowerCase() === "out of stock" ? 0 : "Sheet");
+    const discPct = matched ? (Number(matched["Discount %"]) || 0) : 0;
+    const availStock = matched && matched["Available Stock"] !== "" && matched["Available Stock"] !== undefined
+      ? matched["Available Stock"]
+      : (matched ? matched["Stock Status"] : "—");
 
     if (prefix === "in") {
-      document.getElementById("inCurrStock").innerText = stockVal;
-      document.getElementById("inDiscPct").innerText = disc;
-      const inputMrp = Number(document.getElementById("inMrp").value || row["MRP"] || 0);
-      const estSp = disc > 0 && inputMrp > 0 ? Math.round(inputMrp * (1 - disc / 100)) : (Number(row["Selling Price"]) || inputMrp);
+      const sheetMrp = matched ? (Number(matched["MRP"]) || 0) : 0;
+      const inputMrp = Number(document.getElementById("inMrp").value) || sheetMrp;
+      if (!document.getElementById("inMrp").value && sheetMrp > 0) {
+        document.getElementById("inMrp").value = sheetMrp;
+      }
+      const estSp = inputMrp > 0 && discPct > 0 ? Math.round(inputMrp * (1 - discPct / 100)) : inputMrp;
+      document.getElementById("inCurStock").innerText = availStock;
+      document.getElementById("inDiscPct").innerText = discPct + "%";
       document.getElementById("inEstSp").innerText = "₹" + estSp;
     } else {
-      const mrp = Number(row["MRP"] || 0);
-      const sp = Number(row["Selling Price"] || 0);
-      document.getElementById("saleCurrStock").innerText = stockVal;
-      document.getElementById("saleCurrMrp").innerText = "₹" + mrp;
+      const mrp = matched ? (Number(matched["MRP"]) || 0) : 0;
+      const sp = matched ? (Number(matched["Selling Price"]) || 0) : 0;
+      document.getElementById("saleCurStock").innerText = availStock;
+      document.getElementById("saleBatchMrp").innerText = "₹" + mrp;
       document.getElementById("saleSugSp").innerText = "₹" + sp;
-      document.getElementById("salePrice").value = sp || "";
     }
   }
 
-  async function submitStockIn() {
+  async function handleStockInSubmit(e) {
+    e.preventDefault();
+    clearMsg();
     const btn = document.getElementById("btnSubmitStockIn");
-    const box = document.getElementById("statusStockIn");
-    const payload = {
-      action: "stockIn",
-      invoiceNo: document.getElementById("inInvoice").value.trim(),
-      supplier: document.getElementById("inSupplier").value.trim(),
-      productName: document.getElementById("inProduct").value.trim(),
-      weightSize: document.getElementById("inWeight").value.trim(),
-      flavour: document.getElementById("inFlavour").value.trim(),
-      mrp: Number(document.getElementById("inMrp").value || 0),
-      purchaseRate: Number(document.getElementById("inPurchaseRate").value || 0),
-      openingQty: Number(document.getElementById("inQty").value || 0)
-    };
-
-    if (!payload.productName || payload.mrp <= 0 || payload.openingQty <= 0) {
-      box.className = "status-box err";
-      box.innerText = "Product, MRP aur Qty (> 0) bharna zaroori hai.";
-      return;
-    }
-
     btn.disabled = true;
     btn.innerText = "Saving Batch...";
+
+    const payload = {
+      action: "stockIn",
+      invoiceNo: document.getElementById("inInvoiceNo").value.trim(),
+      supplier: document.getElementById("inSupplier").value.trim(),
+      productName: document.getElementById("inProductName").value.trim(),
+      weightSize: document.getElementById("inWeightSize").value.trim(),
+      flavour: document.getElementById("inFlavour").value.trim(),
+      mrp: Number(document.getElementById("inMrp").value) || 0,
+      purchaseRate: Number(document.getElementById("inPurchaseRate").value) || 0,
+      openingQty: Number(document.getElementById("inOpeningQty").value) || 0,
+      batchNo: document.getElementById("inBatchNo").value.trim(),
+      mfgDate: document.getElementById("inMfgDate").value.trim(),
+      expDate: document.getElementById("inExpDate").value.trim()
+    };
+
     try {
-      const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
+      const res = await fetch(API_URL, {
+        method: "POST",
+        body: JSON.stringify(payload)
+      });
       const data = await res.json();
       if (data && data.success) {
-        box.className = "status-box ok";
-        box.innerText = `Batch ${data.batchId} save ho gaya (${payload.openingQty} units).`;
-        document.getElementById("inQty").value = "";
-        await loadCatalogForDesk();
+        showMsg("ok", `✅ Batch saved! Batch ID: <strong>${escapeHtml(data.batchId)}</strong> | Remaining Qty: <strong>${data.remainingQty}</strong>${payload.batchNo ? ` | Batch No.: <strong>${escapeHtml(payload.batchNo)}</strong>` : ""}`);
+        document.getElementById("inOpeningQty").value = "";
+        document.getElementById("inBatchNo").value = "";
+        document.getElementById("inMfgDate").value = "";
+        document.getElementById("inExpDate").value = "";
+        await loadDeskProducts();
       } else {
-        box.className = "status-box err";
-        box.innerText = data.error || "Save nahi ho paya.";
+        showMsg("err", "❌ " + (data && data.error ? data.error : "Stock save nahi ho paya."));
       }
-    } catch (e) {
-      box.className = "status-box err";
-      box.innerText = "Error: " + e.message;
+    } catch (err) {
+      showMsg("err", "❌ Network error: " + err.message);
     } finally {
       btn.disabled = false;
       btn.innerText = "Save Stock Batch to Inventory";
     }
   }
 
-  async function submitOfflineSale() {
-    const btn = document.getElementById("btnSubmitSale");
-    const box = document.getElementById("statusOfflineSale");
+  async function handleOfflineSaleSubmit(e) {
+    e.preventDefault();
+    clearMsg();
+    const btn = document.getElementById("btnSubmitOfflineSale");
+    btn.disabled = true;
+    btn.innerText = "Recording Sale...";
+
     const payload = {
       action: "recordOfflineSale",
-      productName: document.getElementById("saleProduct").value.trim(),
-      weightSize: document.getElementById("saleWeight").value.trim(),
+      productName: document.getElementById("saleProductName").value.trim(),
+      weightSize: document.getElementById("saleWeightSize").value.trim(),
       flavour: document.getElementById("saleFlavour").value.trim(),
-      qty: Number(document.getElementById("saleQty").value || 1),
-      sellingPrice: Number(document.getElementById("salePrice").value || 0),
-      paymentMode: document.getElementById("saleMode").value,
-      customerName: document.getElementById("saleCustomer").value.trim()
+      qty: Number(document.getElementById("saleQty").value) || 1,
+      sellingPrice: Number(document.getElementById("saleSellingPrice").value) || 0,
+      paymentMode: document.getElementById("salePaymentMode").value.trim(),
+      customerName: document.getElementById("saleCustomerName").value.trim() || "Walk-in Customer"
     };
 
-    btn.disabled = true;
-    btn.innerText = "Updating Stock...";
     try {
-      const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
+      const res = await fetch(API_URL, {
+        method: "POST",
+        body: JSON.stringify(payload)
+      });
       const data = await res.json();
       if (data && data.success) {
-        box.className = "status-box ok";
-        box.innerText = `Offline sale record ho gayi! Batch used: ${data.batchesUsed || "FIFO"}.`;
+        showMsg("ok", `✅ Counter sale recorded! Sold at <strong>₹${data.sellingPrice}</strong> | Batches Used: <strong>${escapeHtml(data.batchesUsed || "FIFO")}</strong>`);
         document.getElementById("saleQty").value = "1";
-        document.getElementById("saleCustomer").value = "";
-        await loadCatalogForDesk();
+        document.getElementById("saleSellingPrice").value = "";
+        document.getElementById("saleCustomerName").value = "";
+        await loadDeskProducts();
       } else {
-        box.className = "status-box err";
-        box.innerText = data.error || "Stock deduct nahi ho paya.";
+        showMsg("err", "❌ " + (data && data.error ? data.error : "Offline sale record nahi ho payi."));
       }
-    } catch (e) {
-      box.className = "status-box err";
-      box.innerText = "Error: " + e.message;
+    } catch (err) {
+      showMsg("err", "❌ Network error: " + err.message);
     } finally {
       btn.disabled = false;
-      btn.innerText = "Deduct FIFO Stock & Record Sale";
+      btn.innerText = "Record Counter Sale & Deduct FIFO Stock";
     }
   }
 
-  function esc(s) {
-    return String(s || "").replace(/'/g, "&#39;").replace(/"/g, "&quot;");
+  function escapeHtml(str) {
+    return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
+  function escapeAttr(str) {
+    return String(str || "").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  initTheme();
+  loadDeskProducts();
 </script>
 </body>
 </html>
