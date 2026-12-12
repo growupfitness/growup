@@ -362,12 +362,11 @@
   .order-status-badge {padding: 3px 8px;border-radius: 4px;font-size: 10px;font-weight: 800;text-transform: uppercase;background: rgba(245, 158, 11, 0.15);color: #f59e0b;}
   .order-status-badge.confirmed {background: rgba(16, 185, 129, 0.15);color: #10b981;}
 
-  /* NON-GST BILL MODAL */
   .bill-sheet {background:#ffffff;color:#0f172a;border-radius:8px;padding:22px 20px;border:1px solid #cbd5e1;font-family:'Inter',sans-serif;}
   .bill-top {display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:2px solid #0f172a;padding-bottom:12px;margin-bottom:12px;flex-wrap:wrap;}
   .bill-store-name {font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;color:#0f172a;line-height:1;}
   .bill-store-sub {font-size:11px;color:#475569;line-height:1.45;margin-top:4px;}
-  .bill-badge-nongst {background:#eff6ff;border:1px solid #0072ff;color:#0056b3;font-size:10px;font-weight:800;padding:4px 8px;border-radius:4px;text-transform:uppercase;display:inline-block;}
+  .bill-badge-retail {background:#eff6ff;border:1px solid #0072ff;color:#0056b3;font-size:10px;font-weight:800;padding:4px 8px;border-radius:4px;text-transform:uppercase;display:inline-block;}
   .bill-meta-grid {display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:10px 12px;font-size:11.5px;margin-bottom:12px;}
   .bill-table {width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:12px;}
   .bill-table th, .bill-table td {border:1px solid #cbd5e1;padding:7px 8px;text-align:left;}
@@ -761,7 +760,7 @@
   </div>
 </div>
 
-<!-- NON-GST BILL MODAL -->
+<!-- RETAIL BILL MODAL -->
 <div class="modal-overlay" id="nonGstBillModal">
   <div class="login-box" style="max-width:600px; padding:18px;">
     <button class="modal-close" onclick="closeNonGstBillModal()">✕</button>
@@ -986,6 +985,29 @@
   let activeGoalKey = "";
   let activeFlavourKey = "";
   let groupedOrdersMap = {};
+
+  function formatCleanDate(rawDate) {
+    const str = String(rawDate || "").trim();
+    if (!str) return "Recent";
+    if (/^\d{2}\/\d{2}\/\d{4}/.test(str)) return str;
+    const parsed = new Date(str);
+    if (!isNaN(parsed.getTime())) {
+      const dd = String(parsed.getDate()).padStart(2, "0");
+      const mm = String(parsed.getMonth() + 1).padStart(2, "0");
+      const yyyy = parsed.getFullYear();
+      const hh = String(parsed.getHours()).padStart(2, "0");
+      const min = String(parsed.getMinutes()).padStart(2, "0");
+      return `${dd}/${mm}/${yyyy}, ${hh}:${min}`;
+    }
+    return str.replace(/\s*GMT[+-]\d{4}.*$/i, "").trim();
+  }
+
+  function formatShortBillNo(rawBillId) {
+    const str = String(rawBillId || "").trim();
+    const rowMatch = str.match(/^ROW-(\d+)/i);
+    if (rowMatch) return "GUF-INV-" + String(rowMatch[1]).padStart(4, "0");
+    return str;
+  }
 
   function isVariantInStock(v) {
     if (!v) return false;
@@ -1785,9 +1807,6 @@
     return { title: title || rawStr, weight, flavour, qty };
   }
 
-  // ==========================================
-  // ORDER HISTORY + SINGLE COMBINED NON-GST BILL
-  // ==========================================
   async function openOrderHistoryDrawer() {
     if (!currentUser) { openLoginModal(); return; }
     const wrap = document.getElementById("orderHistoryWrap");
@@ -1811,7 +1830,8 @@
         if (!groupedOrdersMap[key]) {
           groupedOrdersMap[key] = {
             billId: key,
-            date: ord.date || "Recent",
+            displayBillNo: formatShortBillNo(key),
+            date: formatCleanDate(ord.date || "Recent"),
             customerName: ord.customerName || currentUser["User Name"] || "Customer",
             phone: ord.phone || cleanUserMobile,
             address: ord.address || "",
@@ -1870,7 +1890,7 @@
         return `
           <div class="order-item-card">
             <div class="order-item-header">
-              <span>📅 ${escapeHtml(grp.date)} · <strong>${escapeHtml(grp.billId)}</strong></span>
+              <span>📅 ${escapeHtml(grp.date)} · <strong>${escapeHtml(grp.displayBillNo)}</strong></span>
               <span class="order-status-badge ${isConfirmed ? 'confirmed' : ''}">● ${escapeHtml(grp.status)}</span>
             </div>
             <div class="order-lines-box">${linesHTML}</div>
@@ -1925,8 +1945,8 @@
             </div>
           </div>
           <div style="text-align:right;">
-            <span class="bill-badge-nongst">Non-GST Retail Bill</span>
-            <div style="font-size:11px;color:#334155;margin-top:6px;">Bill No.: <strong>${escapeHtml(grp.billId)}</strong></div>
+            <span class="bill-badge-retail">Retail Bill</span>
+            <div style="font-size:11px;color:#334155;margin-top:6px;">Bill No.: <strong>${escapeHtml(grp.displayBillNo)}</strong></div>
             <div style="font-size:11px;color:#64748b;">Date: ${escapeHtml(grp.date)}</div>
           </div>
         </div>
@@ -1957,13 +1977,13 @@
         </table>
 
         <div class="bill-total-bar">
-          <span>GRAND TOTAL (NON-GST)</span>
+          <span>GRAND TOTAL</span>
           <span>₹${grp.amount || 0}</span>
         </div>
 
         <div class="bill-notes">
           <strong>Terms &amp; Policies:</strong><br>
-          1. This is a Non-GST retail bill issued against FSSAI Reg. No. ${escapeHtml(STORE_INFO.fssai)}.<br>
+          1. Retail bill issued against FSSAI Reg. No. ${escapeHtml(STORE_INFO.fssai)}.<br>
           2. Supplements are strictly non-refundable once ordered/dispatched; opened or tampered seals are not eligible for return or exchange.<br>
           3. For any damage, leakage, or wrong item claim, a clear 360° uncut unboxing video from sealed parcel to opening is mandatory within 24 hours of delivery.
         </div>
@@ -1994,7 +2014,7 @@
       <!DOCTYPE html>
       <html>
       <head>
-        <title>Grow Up Fitness — Non-GST Bill</title>
+        <title>Grow Up Fitness — Retail Bill</title>
         <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
         <style>
           body{margin:20px;font-family:'Inter',sans-serif;color:#0f172a;background:#fff;}
@@ -2002,7 +2022,7 @@
           .bill-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:2px solid #0f172a;padding-bottom:12px;margin-bottom:12px;}
           .bill-store-name{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;}
           .bill-store-sub{font-size:11px;color:#475569;line-height:1.45;margin-top:4px;}
-          .bill-badge-nongst{background:#eff6ff;border:1px solid #0072ff;color:#0056b3;font-size:10px;font-weight:800;padding:4px 8px;border-radius:4px;text-transform:uppercase;display:inline-block;}
+          .bill-badge-retail{background:#eff6ff;border:1px solid #0072ff;color:#0056b3;font-size:10px;font-weight:800;padding:4px 8px;border-radius:4px;text-transform:uppercase;display:inline-block;}
           .bill-meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:10px 12px;font-size:11.5px;margin-bottom:12px;}
           .bill-table{width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:12px;}
           .bill-table th,.bill-table td{border:1px solid #cbd5e1;padding:7px 8px;text-align:left;}
