@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="https://growupfitness.vercel.app/growup-logo-square.png">
 
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://growupfitness.vercel.app/">
+<meta property="og:url" content="https://www.growupfitness.in/">
 <meta property="og:title" content="Grow Up Fitness — Fuel The Grind">
 <meta property="og:description" content="100% Genuine &amp; Importer Certified Supplements. Lab-tested protein, pre-workouts and recovery fuel. Order directly via PhonePe Gateway &amp; WhatsApp.">
 <meta property="og:image" content="https://growupfitness.vercel.app/growup-logo-square.png">
@@ -186,10 +186,12 @@
   .store-detail-row strong {color: var(--chalk);display: block;}
   .store-map-side iframe {width: 100%;height: 100%;min-height: 320px;border: 0;display: block;}
   .coupon-box-wrap {background: rgba(0, 114, 255, 0.05);border: 1px dashed var(--ember);border-radius: 6px;padding: 10px 12px;margin-bottom: 12px;}
+  .coupon-select-dropdown {width: 100%;padding: 9px 12px;background: var(--iron);border: 1px solid var(--border-color);border-radius: var(--radius);color: var(--chalk);font-size: 12px;font-weight: 700;font-family: 'Inter', sans-serif;margin-bottom: 8px;outline: none;cursor: pointer;}
+  .coupon-select-dropdown:focus {border-color: var(--ember);}
   .coupon-input-row {display: flex;gap: 8px;}
   .coupon-input-row input {margin-bottom: 0 !important;text-transform: uppercase;font-weight: 700;letter-spacing: 0.5px;padding: 9px 12px !important;}
   .coupon-input-row button {padding: 0 16px;white-space: nowrap;flex-shrink: 0;}
-  .coupon-msg {font-size: 11.5px;font-weight: 600;margin-top: 6px;display: none;}
+  .coupon-msg {font-size: 11.5px;font-weight: 600;margin-top: 6px;display: none;line-height: 1.35;}
   .request-form-card {background: var(--iron-light);border: 2px dashed var(--ember);border-radius: 12px;padding: 32px 24px;margin-top: 35px;box-shadow: 0 16px 40px rgba(0, 114, 255, 0.12);grid-column: 1 / -1;max-width: 650px;margin-left: auto;margin-right: auto;width: 100%;text-align: left;position: relative;overflow: hidden;}
   .request-form-card::before {content: '🎯 PRIORITY ORDER DESK';position: absolute;top: 0;right: 0;background: var(--ember);color: #fff;font-size: 9px;font-weight: 800;padding: 4px 12px;border-bottom-left-radius: 8px;letter-spacing: 1px;}
   .request-form-card h3 {font-family: 'Inter', sans-serif;font-size: 20px;font-weight: 800;margin-bottom: 6px;color: var(--chalk);}
@@ -796,9 +798,12 @@
     </div>
 
     <div class="coupon-box-wrap">
-      <label style="font-size:11px; font-weight:700; color:var(--ember); display:block; margin-bottom:6px;">🎟️ Have a Trainer / VIP Coupon Code?</label>
+      <label style="font-size:11px; font-weight:700; color:var(--ember); display:block; margin-bottom:6px;">🎟️ Select Offer or Enter Coupon Code</label>
+      <select id="couponSelect" class="coupon-select-dropdown" onchange="handleCouponSelectChange(this.value)">
+        <option value="">-- Loading Available Offers --</option>
+      </select>
       <div class="coupon-input-row">
-        <input type="text" id="couponInput" placeholder="Enter Code (e.g. TRAINER30)">
+        <input type="text" id="couponInput" placeholder="Enter Code (e.g. NEWYEAR10)">
         <button type="button" class="btn-primary" id="applyCouponBtn" onclick="applyPromoCoupon()">Apply</button>
       </div>
       <div class="coupon-msg" id="couponStatusMsg"></div>
@@ -977,6 +982,7 @@
   let cart = [];
   let wishlist = [];
   let allBrands = [];
+  let availableCoupons = [];
   let currentSelectedVariant = null;
   let isCheckingOut = false;
   let isLoggingIn = false;
@@ -1626,6 +1632,48 @@
     } catch(e) {
       galleryGrid.innerHTML = `<p class="prod-empty">Community gallery loading...</p>`;
     }
+  }
+
+  async function loadAvailableCoupons() {
+    try {
+      const res = await fetch(`${API_URL}?action=getCouponsList&_t=${new Date().getTime()}`);
+      const data = await res.json();
+      availableCoupons = Array.isArray(data && data.coupons) ? data.coupons : [];
+      populateCouponDropdown();
+    } catch (e) {
+      availableCoupons = [];
+      populateCouponDropdown();
+    }
+  }
+
+  function populateCouponDropdown() {
+    const sel = document.getElementById("couponSelect");
+    if (!sel) return;
+    let optionsHtml = `<option value="">-- Choose an Offer / Promo Code --</option>`;
+    availableCoupons.forEach(c => {
+      optionsHtml += `<option value="${escapeHtml(c.code)}">${escapeHtml(c.label || (c.code + " — " + c.discountPct + "% OFF"))}</option>`;
+    });
+    sel.innerHTML = optionsHtml;
+  }
+
+  function handleCouponSelectChange(selectedCode) {
+    const input = document.getElementById("couponInput");
+    const btn = document.getElementById("applyCouponBtn");
+    const msgEl = document.getElementById("couponStatusMsg");
+    if (!input) return;
+
+    activeCoupon = null;
+    input.disabled = false;
+    btn.innerText = "Apply";
+    btn.disabled = false;
+    if (msgEl) msgEl.style.display = "none";
+
+    if (selectedCode) {
+      input.value = selectedCode;
+    } else {
+      input.value = "";
+    }
+    recalculateCheckoutTotal();
   }
 
   function openImageLightboxDirect(url) {
@@ -2582,7 +2630,7 @@
     } catch (e) {}
   }
 
-  function openCheckoutModal() {
+  async function openCheckoutModal() {
     if (!currentUser) { openLoginModal(); return; }
     closeDrawer('cartDrawer');
     const saved = getSavedCheckoutDetails();
@@ -2595,6 +2643,8 @@
     document.getElementById("chkState").value = saved.state || "";
 
     activeCoupon = null; appliedRewardDiscount = 0;
+    const selEl = document.getElementById("couponSelect");
+    if (selEl) selEl.value = "";
     document.getElementById("couponInput").value = "";
     document.getElementById("couponInput").disabled = false;
     document.getElementById("applyCouponBtn").innerText = "Apply";
@@ -2612,6 +2662,7 @@
 
     recalculateCheckoutTotal();
     document.getElementById("checkoutModal").classList.add("open");
+    loadAvailableCoupons();
   }
 
   async function applyPromoCoupon() {
@@ -2619,26 +2670,42 @@
     const btn = document.getElementById("applyCouponBtn");
     const msgEl = document.getElementById("couponStatusMsg");
     const code = codeInput.value.trim().toUpperCase();
-    if (!code) { msgEl.style.display = "block"; msgEl.style.color = "#ef4444"; msgEl.innerText = "Please enter a valid coupon code."; return; }
-    btn.innerText = "Checking..."; btn.disabled = true;
+    const chkPhoneVal = (document.getElementById("chkPhone").value || (currentUser && currentUser["Mobile Number"]) || "").replace(/\D/g, "").slice(-10);
+
+    if (!code) {
+      msgEl.style.display = "block";
+      msgEl.style.color = "#ef4444";
+      msgEl.innerText = "Please select or enter a valid coupon code.";
+      return;
+    }
+    btn.innerText = "Checking...";
+    btn.disabled = true;
     try {
-      const res = await fetch(`${API_URL}?action=validateCoupon&code=${encodeURIComponent(code)}&_t=${new Date().getTime()}`);
+      const res = await fetch(`${API_URL}?action=validateCoupon&code=${encodeURIComponent(code)}&mobile=${encodeURIComponent(chkPhoneVal)}&_t=${new Date().getTime()}`);
       const data = await res.json();
       if (data && data.valid) {
         activeCoupon = { code: data.code, discountPct: Number(data.discountPct) || 0 };
-        msgEl.style.display = "block"; msgEl.style.color = "#10b981";
+        msgEl.style.display = "block";
+        msgEl.style.color = "#10b981";
         msgEl.innerText = `✅ Applied! ${activeCoupon.discountPct}% OFF on Total MRP (₹${currentCartMrpTotal})`;
-        codeInput.disabled = true; btn.innerText = "Applied ✓";
+        codeInput.disabled = true;
+        btn.innerText = "Applied ✓";
         recalculateCheckoutTotal();
       } else {
-        activeCoupon = null; msgEl.style.display = "block"; msgEl.style.color = "#ef4444";
-        msgEl.innerText = `❌ ${data.message || "Invalid or already used coupon."}`;
-        btn.innerText = "Apply"; btn.disabled = false;
+        activeCoupon = null;
+        msgEl.style.display = "block";
+        msgEl.style.color = "#ef4444";
+        msgEl.innerText = `❌ ${data.message || "Invalid or expired coupon."}`;
+        btn.innerText = "Apply";
+        btn.disabled = false;
         recalculateCheckoutTotal();
       }
     } catch (e) {
-      msgEl.style.display = "block"; msgEl.style.color = "#ef4444"; msgEl.innerText = "❌ Connection error. Try again.";
-      btn.innerText = "Apply"; btn.disabled = false;
+      msgEl.style.display = "block";
+      msgEl.style.color = "#ef4444";
+      msgEl.innerText = "❌ Connection error. Try again.";
+      btn.innerText = "Apply";
+      btn.disabled = false;
     }
   }
 
@@ -2731,7 +2798,7 @@
     }
 
     try {
-      await fetch(API_URL, {
+      const saveRes = await fetch(API_URL, {
         method: "POST",
         body: JSON.stringify({
           action: "saveOrder",
@@ -2743,6 +2810,14 @@
           fileName: pgOrderId ? ("PhonePe PG: " + pgOrderId) : "PhonePe Gateway Pending"
         })
       });
+      const saveData = await saveRes.json();
+      if (saveData && saveData.success === false && saveData.error) {
+        alert(saveData.error);
+        isCheckingOut = false;
+        payBtn.disabled = false;
+        payBtn.innerText = "Proceed to Pay via PhonePe";
+        return;
+      }
     } catch (err) { console.error(err); }
 
     const couponLine = usedCouponCode ? `\nCoupon Applied: ${usedCouponCode}` : "";
@@ -2818,6 +2893,7 @@
   loadProducts();
   loadBrandsAndCertificates();
   loadGallery();
+  loadAvailableCoupons();
   verifyPhonePeReturnStatus();
 </script>
 </body>
