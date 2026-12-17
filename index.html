@@ -202,15 +202,15 @@
   .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.72);backdrop-filter:blur(4px);z-index:10000;align-items:center;justify-content:center;padding:16px;}
   .modal-overlay.open{display:flex;}
   .modal-box{background:var(--iron-light);max-width:900px;width:100%;max-height:90vh;overflow-y:auto;border-radius:8px;position:relative;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border-color);}
-  .modal-close{position:absolute;top:12px;right:12px;background:rgba(0,0,0,0.5);color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;z-index:10;transition:transform 0.2s var(--ease-smooth), background 0.2s ease;}
-  .modal-close:hover{transform:scale(1.08);background:rgba(0,0,0,0.75);}
-  .login-box {max-width: 420px;width: 92vw;background: var(--iron-light);border: 1px solid var(--border-color);border-radius: 8px;padding: 28px 22px;box-shadow: 0 16px 40px rgba(0,0,0,0.25);box-sizing: border-box;display: block !important;max-height: 92vh; overflow-y: auto;}
+  .modal-close{position:absolute;top:12px;right:12px;background:rgba(0,0,0,0.55);color:#fff;border:none;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer;z-index:25;display:flex;align-items:center;justify-content:center;transition:transform 0.2s var(--ease-smooth), background 0.2s ease;}
+  .modal-close:hover{transform:scale(1.08);background:rgba(0,0,0,0.8);}
+  .login-box {max-width: 420px;width: 92vw;background: var(--iron-light);border: 1px solid var(--border-color);border-radius: 8px;padding: 28px 22px;box-shadow: 0 16px 40px rgba(0,0,0,0.25);box-sizing: border-box;display: block !important;max-height: 92vh; overflow-y: auto;position:relative;}
   .login-box h2 {font-size: 24px;color: var(--chalk);margin-bottom: 8px;font-family: 'Inter', sans-serif;font-weight: 700;text-transform: none;}
   .login-box .sub-text {font-size: 13px;color: var(--steel);margin-bottom: 16px;line-height: 1.4;}
   .login-box input, .login-box textarea {width: 100%;padding: 11px 14px;background: var(--iron);border: 1px solid var(--border-color);border-radius: var(--radius);color: var(--chalk);font-size: 13px;font-family: 'Inter', sans-serif;margin-bottom: 10px;outline: none;}
   .login-box input:focus, .login-box textarea:focus {border-color: var(--ember);}
   .login-error {color: #ef4444;font-size: 12px;margin-bottom: 12px;display: none;}
-  .drawer-box{max-width:540px;width:94vw;padding:22px 18px;display:block;text-align:left; background:var(--iron-light);border:1px solid var(--border-color);max-height:88vh;overflow-y:auto;border-radius:8px;}
+  .drawer-box{max-width:540px;width:94vw;padding:22px 18px;display:block;text-align:left; background:var(--iron-light);border:1px solid var(--border-color);max-height:88vh;overflow-y:auto;border-radius:8px;position:relative;}
   .drawer-box h2{font-size:22px;margin-bottom:16px;text-transform:none;font-family:'Inter';color:var(--chalk);}
   .drawer-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border-color);align-items:center;}
   .drawer-item img{width:56px;height:56px;object-fit:contain;background:var(--iron);border-radius:var(--radius);padding:4px;flex-shrink:0;}
@@ -305,7 +305,7 @@
   .modal-thumb-strip{display:flex;gap:8px;padding:8px 12px 0;justify-content:center;flex-wrap:wrap;}
   .modal-thumb{width:52px;height:52px;object-fit:contain;background:var(--iron-light);border:1.5px solid var(--border-color);border-radius:6px;padding:3px;cursor:pointer;opacity:0.75;transition:all 0.2s ease;}
   .modal-thumb.active{border-color:var(--ember);opacity:1;}
-  .modal-gallery .arrow{position:absolute;top:145px;transform:translateY(-50%);background:rgba(0,0,0,0.5);color:#fff;border:none;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3;}
+  .modal-gallery .arrow{position:absolute;top:145px;transform:translateY(-50%);background:rgba(0,0,0,0.55);color:#fff;border:none;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:5;}
   .modal-gallery .arrow.left{left:8px;}
   .modal-gallery .arrow.right{right:8px;}
   .modal-info{padding:24px 22px;}
@@ -332,9 +332,22 @@
   .btn-ghost{border:1px solid var(--border-color);color:var(--chalk);padding:12px 20px;font-weight:700;font-size:12px;border-radius:var(--radius);background:none;cursor:pointer;display:inline-block;transition:all 0.2s var(--ease-smooth);}
   .btn-ghost:hover{background:var(--border-color);border-color:var(--chalk);transform:translateY(-1px);}
   .btn-ghost:active{transform:scale(0.97);}
-  .lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:20000;align-items:center;justify-content:center;padding:16px;}
+
+  /* LIGHTBOX WITH SLIDE + ZOOM */
+  .lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:20000;align-items:center;justify-content:center;padding:16px;flex-direction:column;user-select:none;}
   .lightbox.open{display:flex;}
-  .lightbox img{max-width:94vw;max-height:92vh;object-fit:contain;border-radius:6px;animation:modalPopIn 0.24s var(--ease-smooth) forwards;}
+  .lightbox-stage{position:relative;width:100%;max-width:860px;height:74vh;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:10px;background:rgba(255,255,255,0.03);}
+  .lightbox-stage img{max-width:92%;max-height:92%;object-fit:contain;border-radius:6px;transform-origin:center center;transition:transform 0.16s ease-out;cursor:grab;touch-action:none;}
+  .lightbox-stage img.dragging{cursor:grabbing;transition:none;}
+  .lb-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.16);color:#fff;border:1px solid rgba(255,255,255,0.28);width:42px;height:42px;border-radius:50%;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10;transition:background 0.2s ease;}
+  .lb-arrow:hover{background:rgba(0,114,255,0.85);}
+  .lb-arrow.left{left:12px;}
+  .lb-arrow.right{right:12px;}
+  .lb-toolbar{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:center;}
+  .lb-btn{background:rgba(255,255,255,0.14);color:#fff;border:1px solid rgba(255,255,255,0.24);padding:7px 13px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;}
+  .lb-btn:hover{background:var(--ember);border-color:var(--ember);}
+  .lb-counter{color:#e2e8f0;font-size:12px;font-weight:700;padding:0 6px;}
+
   .why{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:center;}
   .why .num{font-family:'Bebas Neue';font-size:42px;color:var(--ember);}
   .why h4{font-size:15px;margin:6px 0 4px;font-family:'Inter';font-weight:700;color:var(--chalk);}
@@ -370,9 +383,12 @@
   .bill-store-sub {font-size:11px;color:#475569;line-height:1.45;margin-top:4px;}
   .bill-badge-retail {background:#eff6ff;border:1px solid #0072ff;color:#0056b3;font-size:10px;font-weight:800;padding:4px 8px;border-radius:4px;text-transform:uppercase;display:inline-block;}
   .bill-meta-grid {display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:10px 12px;font-size:11.5px;margin-bottom:12px;}
-  .bill-table {width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:12px;}
-  .bill-table th, .bill-table td {border:1px solid #cbd5e1;padding:7px 8px;text-align:left;}
+  .bill-table {width:100%;border-collapse:collapse;font-size:11px;margin-bottom:12px;}
+  .bill-table th, .bill-table td {border:1px solid #cbd5e1;padding:6px 7px;text-align:left;vertical-align:top;}
   .bill-table th {background:#f1f5f9;font-weight:800;color:#0f172a;}
+  .bill-summary-box {background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:10px 12px;margin-bottom:12px;font-size:12px;}
+  .bill-summary-row {display:flex;justify-content:space-between;align-items:center;padding:3px 0;color:#334155;}
+  .bill-summary-row.savings {color:#059669;font-weight:700;}
   .bill-total-bar {display:flex;justify-content:space-between;align-items:center;background:#0f172a;color:#ffffff;padding:10px 12px;border-radius:6px;font-size:14px;font-weight:800;margin-bottom:12px;}
   .bill-notes {font-size:10.5px;color:#475569;line-height:1.45;background:#f8fafc;border-left:3px solid #0f172a;padding:8px 10px;border-radius:0 4px 4px 0;}
 
@@ -434,6 +450,7 @@
     .footer-grid{grid-template-columns:1fr; gap:24px;}
     .form-grid { grid-template-columns: 1fr; }
     .bill-meta-grid{grid-template-columns:1fr;}
+    .lb-arrow{width:36px;height:36px;font-size:18px;}
   }
 </style>
 </head>
@@ -768,7 +785,7 @@
 
 <!-- RETAIL BILL MODAL -->
 <div class="modal-overlay" id="nonGstBillModal">
-  <div class="login-box" style="max-width:600px; padding:18px;">
+  <div class="login-box" style="max-width:620px; padding:18px;">
     <button class="modal-close" onclick="closeNonGstBillModal()">✕</button>
     <div id="nonGstBillPreview"></div>
     <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
@@ -857,9 +874,21 @@
   </div>
 </div>
 
+<!-- LIGHTBOX WITH SLIDE + ZOOM -->
 <div class="lightbox" id="imageLightbox" onclick="closeLightbox()">
-  <button class="modal-close" onclick="closeLightbox()">✕</button>
-  <img id="lightboxImg" src="" onclick="event.stopPropagation()">
+  <button class="modal-close" onclick="event.stopPropagation(); closeLightbox()">✕</button>
+  <div class="lightbox-stage" id="lightboxStage" onclick="event.stopPropagation()">
+    <button type="button" class="lb-arrow left" id="lbPrevBtn" onclick="lightboxPrev(event)" title="Previous Image">‹</button>
+    <img id="lightboxImg" src="" alt="Product Preview">
+    <button type="button" class="lb-arrow right" id="lbNextBtn" onclick="lightboxNext(event)" title="Next Image">›</button>
+  </div>
+  <div class="lb-toolbar" onclick="event.stopPropagation()">
+    <button type="button" class="lb-btn" onclick="zoomLightbox(-0.5)">🔍 − Zoom Out</button>
+    <span class="lb-counter" id="lbZoomLabel">100%</span>
+    <button type="button" class="lb-btn" onclick="zoomLightbox(0.5)">🔍 + Zoom In</button>
+    <button type="button" class="lb-btn" onclick="resetLightboxZoom()">↺ Reset</button>
+    <span class="lb-counter" id="lbSlideCounter">1 / 1</span>
+  </div>
 </div>
 
 <section class="section reveal">
@@ -915,6 +944,7 @@
     fssai: "22221088003745"
   };
 
+  // Jab aap Shred & Cut ka naya icon image URL denge to neeche "fat loss protein" wali line update kar dena
   const CATEGORY_CUSTOM_IMAGES = {
     "protein": "https://raw.githubusercontent.com/growupfitness/growup/main/Category%20Icon/Protein%20Category%20Icon%20Chat%20.webp",
     "fat loss protein": "https://raw.githubusercontent.com/growupfitness/growup/main/Category%20Icon/Fat%20Loss%20Supplement%20Category%20Icon.png",
@@ -979,6 +1009,15 @@
   let displayProducts = [];
   let modalImages = [];
   let modalIndex = 0;
+  let lightboxImages = [];
+  let lightboxIndex = 0;
+  let lbScale = 1;
+  let lbPanX = 0;
+  let lbPanY = 0;
+  let lbDragging = false;
+  let lbDragStartX = 0;
+  let lbDragStartY = 0;
+
   let cart = [];
   let wishlist = [];
   let allBrands = [];
@@ -1678,9 +1717,170 @@
 
   function openImageLightboxDirect(url) {
     if (!url) return;
-    document.getElementById("lightboxImg").src = url;
+    lightboxImages = [url];
+    lightboxIndex = 0;
+    renderLightboxSlide(true);
     document.getElementById("imageLightbox").classList.add("open");
   }
+
+  function openProductLightbox(startIdx = 0) {
+    const validImgs = (Array.isArray(modalImages) ? modalImages : []).filter(u => u && String(u).trim() !== "");
+    if (validImgs.length === 0) return;
+    lightboxImages = validImgs;
+    lightboxIndex = Math.max(0, Math.min(startIdx, validImgs.length - 1));
+    renderLightboxSlide(true);
+    document.getElementById("imageLightbox").classList.add("open");
+  }
+
+  function renderLightboxSlide(resetZoom = true) {
+    const imgEl = document.getElementById("lightboxImg");
+    const counterEl = document.getElementById("lbSlideCounter");
+    const prevBtn = document.getElementById("lbPrevBtn");
+    const nextBtn = document.getElementById("lbNextBtn");
+    if (!imgEl || lightboxImages.length === 0) return;
+
+    if (resetZoom) {
+      lbScale = 1;
+      lbPanX = 0;
+      lbPanY = 0;
+    }
+    imgEl.src = lightboxImages[lightboxIndex];
+    applyLightboxTransform();
+
+    if (counterEl) counterEl.innerText = `${lightboxIndex + 1} / ${lightboxImages.length}`;
+    const showArrows = lightboxImages.length > 1;
+    if (prevBtn) prevBtn.style.display = showArrows ? "flex" : "none";
+    if (nextBtn) nextBtn.style.display = showArrows ? "flex" : "none";
+  }
+
+  function applyLightboxTransform() {
+    const imgEl = document.getElementById("lightboxImg");
+    const zoomLabel = document.getElementById("lbZoomLabel");
+    if (!imgEl) return;
+    imgEl.style.transform = `translate3d(${lbPanX}px, ${lbPanY}px, 0) scale(${lbScale})`;
+    imgEl.style.cursor = lbScale > 1 ? (lbDragging ? "grabbing" : "grab") : "zoom-in";
+    if (zoomLabel) zoomLabel.innerText = `${Math.round(lbScale * 100)}%`;
+  }
+
+  function zoomLightbox(delta) {
+    lbScale = Math.max(1, Math.min(4, Number((lbScale + delta).toFixed(2))));
+    if (lbScale === 1) {
+      lbPanX = 0;
+      lbPanY = 0;
+    }
+    applyLightboxTransform();
+  }
+
+  function resetLightboxZoom() {
+    lbScale = 1;
+    lbPanX = 0;
+    lbPanY = 0;
+    applyLightboxTransform();
+  }
+
+  function lightboxPrev(evt) {
+    if (evt) evt.stopPropagation();
+    if (lightboxImages.length <= 1) return;
+    lightboxIndex = (lightboxIndex - 1 + lightboxImages.length) % lightboxImages.length;
+    renderLightboxSlide(true);
+  }
+
+  function lightboxNext(evt) {
+    if (evt) evt.stopPropagation();
+    if (lightboxImages.length <= 1) return;
+    lightboxIndex = (lightboxIndex + 1) % lightboxImages.length;
+    renderLightboxSlide(true);
+  }
+
+  function closeLightbox() {
+    lbScale = 1;
+    lbPanX = 0;
+    lbPanY = 0;
+    lbDragging = false;
+    document.getElementById("imageLightbox").classList.remove("open");
+  }
+
+  (function setupLightboxInteractions() {
+    const imgEl = document.getElementById("lightboxImg");
+    const stageEl = document.getElementById("lightboxStage");
+    if (!imgEl || !stageEl) return;
+
+    imgEl.addEventListener("dblclick", function(e) {
+      e.stopPropagation();
+      if (lbScale > 1) {
+        resetLightboxZoom();
+      } else {
+        lbScale = 2;
+        applyLightboxTransform();
+      }
+    });
+
+    stageEl.addEventListener("wheel", function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      zoomLightbox(e.deltaY < 0 ? 0.35 : -0.35);
+    }, { passive: false });
+
+    imgEl.addEventListener("mousedown", function(e) {
+      if (lbScale <= 1) return;
+      e.preventDefault();
+      lbDragging = true;
+      lbDragStartX = e.clientX - lbPanX;
+      lbDragStartY = e.clientY - lbPanY;
+      imgEl.classList.add("dragging");
+    });
+
+    window.addEventListener("mousemove", function(e) {
+      if (!lbDragging) return;
+      lbPanX = e.clientX - lbDragStartX;
+      lbPanY = e.clientY - lbDragStartY;
+      applyLightboxTransform();
+    });
+
+    window.addEventListener("mouseup", function() {
+      if (!lbDragging) return;
+      lbDragging = false;
+      imgEl.classList.remove("dragging");
+    });
+
+    let touchPanStartX = 0;
+    let touchPanStartY = 0;
+    let swipeStartX = 0;
+
+    imgEl.addEventListener("touchstart", function(e) {
+      if (e.touches.length === 1) {
+        swipeStartX = e.touches[0].clientX;
+        if (lbScale > 1) {
+          lbDragging = true;
+          touchPanStartX = e.touches[0].clientX - lbPanX;
+          touchPanStartY = e.touches[0].clientY - lbPanY;
+        }
+      }
+    }, { passive: true });
+
+    imgEl.addEventListener("touchmove", function(e) {
+      if (e.touches.length === 1 && lbDragging && lbScale > 1) {
+        e.preventDefault();
+        lbPanX = e.touches[0].clientX - touchPanStartX;
+        lbPanY = e.touches[0].clientY - touchPanStartY;
+        applyLightboxTransform();
+      }
+    }, { passive: false });
+
+    imgEl.addEventListener("touchend", function(e) {
+      if (lbDragging) {
+        lbDragging = false;
+        return;
+      }
+      if (lbScale === 1 && e.changedTouches.length === 1) {
+        const diffX = e.changedTouches[0].clientX - swipeStartX;
+        if (Math.abs(diffX) > 45 && lightboxImages.length > 1) {
+          if (diffX < 0) lightboxNext();
+          else lightboxPrev();
+        }
+      }
+    });
+  })();
 
   function filterByCategory(keyword, displayLabel) {
     const desc = document.getElementById("activeFilterDesc");
@@ -1850,6 +2050,11 @@
     }
   }
 
+  function extractCouponFromOrderText(rawStr) {
+    const m = String(rawStr || "").match(/\[Coupon:\s*([^\]]+)\]/i);
+    return m ? String(m[1]).trim() : "";
+  }
+
   function parseOrderString(rawStr) {
     if (!rawStr || String(rawStr).trim() === "") return { title: "Nutritional Supplement", weight: "", flavour: "", qty: "1" };
     let title = String(rawStr).trim().replace(/\s*\[Coupon:.*?\]/gi, "").trim();
@@ -1862,6 +2067,25 @@
     if (weightMatch) { weight = weightMatch[1]; title = title.replace(weightMatch[0], "").trim(); }
     title = title.replace(/^,\s*|,\s*$/g, "").trim();
     return { title: title || rawStr, weight, flavour, qty };
+  }
+
+  function matchProductForOrderItem(parsed) {
+    const tLow = (parsed.title || "").trim().toLowerCase();
+    const wLow = (parsed.weight || "").trim().toLowerCase();
+    const fLow = (parsed.flavour || "").trim().toLowerCase();
+
+    return allProducts.find(p =>
+      (p["Product Name"] || "").trim().toLowerCase() === tLow &&
+      (!wLow || (p["Weight / Size"] || "").trim().toLowerCase() === wLow) &&
+      (!fLow || (p["Flavour"] || "").trim().toLowerCase() === fLow)
+    ) || allProducts.find(p =>
+      (p["Product Name"] || "").trim().toLowerCase() === tLow &&
+      (!wLow || (p["Weight / Size"] || "").trim().toLowerCase() === wLow)
+    ) || allProducts.find(p =>
+      (p["Product Name"] || "").trim().toLowerCase() === tLow
+    ) || allProducts.find(p =>
+      tLow && (p["Product Name"] || "").trim().toLowerCase().includes(tLow)
+    );
   }
 
   async function openOrderHistoryDrawer() {
@@ -1889,6 +2113,8 @@
 
       orders.forEach((ord, idx) => {
         const key = String(ord.billId || "").trim() || ("ORD-" + idx + "-" + String(ord.date || ""));
+        const couponCodeFound = extractCouponFromOrderText(ord.itemText);
+
         if (!groupedOrdersMap[key]) {
           groupedOrdersMap[key] = {
             billId: key,
@@ -1901,10 +2127,13 @@
             state: ord.state || "",
             pincode: ord.pincode || "",
             status: ord.status || "Pending Order",
+            couponCode: couponCodeFound || "",
             amount: 0,
             items: []
           };
           groupOrderKeys.push(key);
+        } else if (couponCodeFound && !groupedOrdersMap[key].couponCode) {
+          groupedOrdersMap[key].couponCode = couponCodeFound;
         }
 
         const grp = groupedOrdersMap[key];
@@ -1913,11 +2142,13 @@
         if (ord.status && ord.status !== "Pending Order") grp.status = ord.status;
 
         const parsed = parseOrderString(ord.itemText);
-        const matchedProduct = allProducts.find(p => (p["Product Name"] || "").trim().toLowerCase() === parsed.title.toLowerCase())
-                            || allProducts.find(p => (p["Product Name"] || "").trim().toLowerCase().includes(parsed.title.toLowerCase()));
+        const matchedProduct = matchProductForOrderItem(parsed);
         const unitSp = matchedProduct ? (Number(String(matchedProduct["Selling Price"] || "").replace(/[^0-9.]/g, "")) || 0) : 0;
         const unitMrp = matchedProduct ? (Number(String(matchedProduct["MRP"] || "").replace(/[^0-9.]/g, "")) || unitSp) : unitSp;
         const qtyNum = Math.max(1, parseInt(parsed.qty || "1", 10) || 1);
+        const lineMrpTotal = unitMrp > 0 ? unitMrp * qtyNum : 0;
+        const lineRateTotal = unitSp > 0 ? unitSp * qtyNum : 0;
+        const lineDiscount = lineMrpTotal > lineRateTotal ? (lineMrpTotal - lineRateTotal) : 0;
 
         grp.items.push({
           title: parsed.title,
@@ -1926,7 +2157,9 @@
           qty: qtyNum,
           unitMrp: unitMrp,
           unitPrice: unitSp,
-          lineTotal: unitSp > 0 ? unitSp * qtyNum : 0,
+          lineMrpTotal: lineMrpTotal,
+          lineTotal: lineRateTotal,
+          lineDiscount: lineDiscount,
           pid: matchedProduct ? getProductKey(matchedProduct) : ""
         });
       });
@@ -1936,6 +2169,8 @@
         const grp = groupedOrdersMap[key];
         const isConfirmed = String(grp.status || "").toLowerCase().includes("confirm");
         const firstPid = (grp.items.find(it => it.pid) || {}).pid || "";
+        const itemsRateSum = grp.items.reduce((s, it) => s + (it.lineTotal || 0), 0);
+        const finalGrandTotal = grp.amount > 0 ? grp.amount : itemsRateSum;
 
         const linesHTML = grp.items.map(it => `
           <div class="order-line-row">
@@ -1944,7 +2179,9 @@
               ${it.weight ? `<span class="meta-tag">⚖️ ${escapeHtml(it.weight)}</span>` : ''}
               ${it.flavour ? `<span class="meta-tag">👅 ${escapeHtml(it.flavour)}</span>` : ''}
               <span class="meta-tag">Qty: ${it.qty}</span>
-              ${it.lineTotal > 0 ? `<span class="meta-tag">₹${it.lineTotal}</span>` : ''}
+              ${it.unitMrp > 0 ? `<span class="meta-tag">MRP: ₹${it.unitMrp}</span>` : ''}
+              ${it.unitPrice > 0 ? `<span class="meta-tag">Rate: ₹${it.unitPrice}</span>` : ''}
+              ${it.lineTotal > 0 ? `<span class="meta-tag">Amt: ₹${it.lineTotal}</span>` : ''}
             </div>
           </div>
         `).join("");
@@ -1956,10 +2193,11 @@
               <span class="order-status-badge ${isConfirmed ? 'confirmed' : ''}">● ${escapeHtml(grp.status)}</span>
             </div>
             <div class="order-lines-box">${linesHTML}</div>
+            ${grp.couponCode ? `<div style="font-size:11px;color:#059669;font-weight:700;">🎟️ Coupon: ${escapeHtml(grp.couponCode)}</div>` : ''}
             <div class="order-item-footer">
               <div>
                 <span style="font-size:10px; color:var(--steel); display:block;">Order Total (${grp.items.length} item${grp.items.length > 1 ? 's' : ''})</span>
-                <span style="font-size:15px; font-weight:800; color:var(--chalk);">₹${grp.amount || '—'}</span>
+                <span style="font-size:15px; font-weight:800; color:var(--chalk);">₹${finalGrandTotal || '—'}</span>
               </div>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 <button type="button" class="btn-primary" style="padding:6px 12px; font-size:11px;" onclick="openNonGstBillModal('${escapeQuotes(grp.billId)}')">🧾 Download Bill</button>
@@ -1978,9 +2216,16 @@
     const addrParts = [grp.address, grp.city, grp.state, grp.pincode].map(s => String(s || "").trim()).filter(Boolean);
     const fullCustomerAddr = addrParts.length ? addrParts.join(", ") : "—";
 
+    const totalMrp = grp.items.reduce((sum, it) => sum + (it.lineMrpTotal > 0 ? it.lineMrpTotal : (it.lineTotal || 0)), 0);
+    const totalRateBeforeCoupon = grp.items.reduce((sum, it) => sum + (it.lineTotal || 0), 0);
+    const grandTotal = grp.amount > 0 ? grp.amount : totalRateBeforeCoupon;
+    const totalDiscount = Math.max(0, totalMrp - grandTotal);
+
     const rowsHtml = grp.items.map((it, idx) => {
-      const amtDisplay = it.lineTotal > 0 ? `₹${it.lineTotal}` : "—";
+      const mrpDisplay = it.unitMrp > 0 ? `₹${it.unitMrp}` : "—";
       const rateDisplay = it.unitPrice > 0 ? `₹${it.unitPrice}` : "—";
+      const amtDisplay = it.lineTotal > 0 ? `₹${it.lineTotal}` : "—";
+      const discDisplay = it.lineDiscount > 0 ? `-₹${it.lineDiscount}` : "₹0";
       const variantLabel = [it.weight, it.flavour].filter(Boolean).join(" · ");
       return `
         <tr>
@@ -1990,7 +2235,9 @@
             ${variantLabel ? `<div style="font-size:10px;color:#64748b;">${escapeHtml(variantLabel)}</div>` : ""}
           </td>
           <td style="text-align:center;">${it.qty}</td>
-          <td style="text-align:right;">${rateDisplay}</td>
+          <td style="text-align:right;color:#64748b;">${mrpDisplay}</td>
+          <td style="text-align:right;font-weight:700;">${rateDisplay}</td>
+          <td style="text-align:right;color:#059669;">${discDisplay}</td>
           <td style="text-align:right;font-weight:700;">${amtDisplay}</td>
         </tr>
       `;
@@ -2010,6 +2257,7 @@
             <span class="bill-badge-retail">Retail Bill</span>
             <div style="font-size:11px;color:#334155;margin-top:6px;">Bill No.: <strong>${escapeHtml(grp.displayBillNo)}</strong></div>
             <div style="font-size:11px;color:#64748b;">Date: ${escapeHtml(grp.date)}</div>
+            ${grp.couponCode ? `<div style="font-size:11px;color:#059669;font-weight:800;margin-top:3px;">Coupon: ${escapeHtml(grp.couponCode)}</div>` : ""}
           </div>
         </div>
 
@@ -2022,25 +2270,44 @@
           <div>
             <div style="font-size:10px;color:#64748b;font-weight:700;text-transform:uppercase;">Delivery Address</div>
             <div style="color:#334155;margin-top:2px;">${escapeHtml(fullCustomerAddr)}</div>
+            ${grp.couponCode ? `<div style="color:#059669;font-weight:700;margin-top:2px;">Applied Coupon: ${escapeHtml(grp.couponCode)}</div>` : ""}
           </div>
         </div>
 
         <table class="bill-table">
           <thead>
             <tr>
-              <th style="width:32px;">#</th>
+              <th style="width:26px;">#</th>
               <th>Item Description</th>
-              <th style="width:48px;text-align:center;">Qty</th>
-              <th style="width:74px;text-align:right;">Rate</th>
-              <th style="width:84px;text-align:right;">Amount</th>
+              <th style="width:40px;text-align:center;">Qty</th>
+              <th style="width:62px;text-align:right;">MRP</th>
+              <th style="width:62px;text-align:right;">Rate</th>
+              <th style="width:62px;text-align:right;">Disc.</th>
+              <th style="width:72px;text-align:right;">Amount</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
         </table>
 
+        <div class="bill-summary-box">
+          <div class="bill-summary-row">
+            <span>Total MRP</span>
+            <span>₹${totalMrp || grandTotal}</span>
+          </div>
+          ${grp.couponCode ? `
+          <div class="bill-summary-row">
+            <span>Coupon Code Applied</span>
+            <strong style="color:#059669;">${escapeHtml(grp.couponCode)}</strong>
+          </div>` : ""}
+          <div class="bill-summary-row savings">
+            <span>Total Discount Saved</span>
+            <span>-₹${totalDiscount}</span>
+          </div>
+        </div>
+
         <div class="bill-total-bar">
           <span>GRAND TOTAL</span>
-          <span>₹${grp.amount || 0}</span>
+          <span>₹${grandTotal || 0}</span>
         </div>
 
         <div class="bill-notes">
@@ -2086,9 +2353,12 @@
           .bill-store-sub{font-size:11px;color:#475569;line-height:1.45;margin-top:4px;}
           .bill-badge-retail{background:#eff6ff;border:1px solid #0072ff;color:#0056b3;font-size:10px;font-weight:800;padding:4px 8px;border-radius:4px;text-transform:uppercase;display:inline-block;}
           .bill-meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:10px 12px;font-size:11.5px;margin-bottom:12px;}
-          .bill-table{width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:12px;}
-          .bill-table th,.bill-table td{border:1px solid #cbd5e1;padding:7px 8px;text-align:left;}
+          .bill-table{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:12px;}
+          .bill-table th,.bill-table td{border:1px solid #cbd5e1;padding:6px 7px;text-align:left;}
           .bill-table th{background:#f1f5f9;font-weight:800;}
+          .bill-summary-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:10px 12px;margin-bottom:12px;font-size:12px;}
+          .bill-summary-row{display:flex;justify-content:space-between;align-items:center;padding:3px 0;color:#334155;}
+          .bill-summary-row.savings{color:#059669;font-weight:700;}
           .bill-total-bar{display:flex;justify-content:space-between;align-items:center;background:#0f172a;color:#fff;padding:10px 12px;border-radius:6px;font-size:14px;font-weight:800;margin-bottom:12px;}
           .bill-notes{font-size:10.5px;color:#475569;line-height:1.45;background:#f8fafc;border-left:3px solid #0f172a;padding:8px 10px;}
         </style>
@@ -2274,7 +2544,7 @@
     if (modalImages.length === 0) modalImages = [""];
     modalIndex = 0;
     const track = document.getElementById("modalSlideTrack");
-    track.innerHTML = modalImages.map(img => `<img src="${img}" onclick="openLightbox()">`).join("");
+    track.innerHTML = modalImages.map((img, i) => `<img src="${img}" onclick="openProductLightbox(${i})">`).join("");
     track.style.transform = "translateX(0%)";
     document.getElementById("modalThumbs").innerHTML = modalImages.map((img, i) => `<img src="${img}" class="modal-thumb ${i === 0 ? 'active' : ''}" onclick="modalGoTo(${i})">`).join("");
 
@@ -2361,8 +2631,6 @@
     document.getElementById("modalSlideTrack").style.transform = `translateX(-${modalIndex * 100}%)`;
     document.querySelectorAll("#modalThumbs .modal-thumb").forEach((d, i) => d.classList.toggle("active", i === modalIndex));
   }
-  function openLightbox() { document.getElementById("lightboxImg").src = modalImages[modalIndex]; document.getElementById("imageLightbox").classList.add("open"); }
-  function closeLightbox() { document.getElementById("imageLightbox").classList.remove("open"); }
 
   function openLoginModal() {
     pendingPinSetupMode = false;
