@@ -944,10 +944,9 @@
     fssai: "22221088003745"
   };
 
-  // Jab aap Shred & Cut ka naya icon image URL denge to neeche "fat loss protein" wali line update kar dena
   const CATEGORY_CUSTOM_IMAGES = {
     "protein": "https://raw.githubusercontent.com/growupfitness/growup/main/Category%20Icon/Protein%20Category%20Icon%20Chat%20.webp",
-    "fat loss protein": "https://raw.githubusercontent.com/growupfitness/growup/main/Category%20Icon/Fat%20Loss%20Supplement%20Category%20Icon.png",
+    "fat loss protein": "https://raw.githubusercontent.com/growupfitness/growup/main/Category%20Icon/Fat%20Loss%20Category%20Icon.webp",
     "pre-workout": "https://raw.githubusercontent.com/growupfitness/growup/main/Category%20Icon/Pre%20Workout%20Category%20Icon.webp",
     "vitamins and minerals": "https://raw.githubusercontent.com/growupfitness/growup/main/Category%20Icon/Vitamins%20%26%20Minerals%20Category%20Icon.webp"
   };
@@ -1038,6 +1037,20 @@
 
   function getAuthToken() {
     return (currentUser && currentUser["Session Token"]) || localStorage.getItem("gufToken") || "";
+  }
+
+  function clearCartAfterOrder(shouldSyncSheet = true) {
+    cart = [];
+    activeCoupon = null;
+    appliedRewardDiscount = 0;
+    currentCartTotal = 0;
+    currentCartMrpTotal = 0;
+    renderCartBadge();
+    const wrap = document.getElementById("cartItemsWrap");
+    if (wrap) wrap.innerHTML = `<p class="drawer-empty">Your cart is empty.</p>`;
+    if (shouldSyncSheet && currentUser) {
+      syncCart();
+    }
   }
 
   function formatCleanDate(rawDate) {
@@ -1603,7 +1616,10 @@
         
         const savedMobile = localStorage.getItem("gufMobile");
         const savedToken = localStorage.getItem("gufToken");
-        if (savedMobile && savedToken) checkExistingLogin();
+        if (savedMobile && savedToken) {
+          await checkExistingLogin();
+        }
+        await verifyPhonePeReturnStatus();
         return;
       } catch (err) {
         if (attempt === 2) {
@@ -2710,6 +2726,7 @@
       localStorage.setItem("gufToken", user["Session Token"]);
     }
     try { cart = JSON.parse(user["Cart Items"] || "[]"); } catch (e) { cart = []; }
+    if (!Array.isArray(cart)) cart = [];
     try { 
       var parsedWish = JSON.parse(user["Wishlist"] || "[]"); 
       wishlist = Array.isArray(parsedWish) ? parsedWish.filter(function(x){ return x && String(x).trim() !== ""; }) : [];
@@ -2744,6 +2761,7 @@
     localStorage.removeItem("gufMobile");
     localStorage.removeItem("gufName");
     localStorage.removeItem("gufToken");
+    localStorage.removeItem("gufPendingPgOrder");
     document.getElementById("authArea").innerHTML = `<button class="login-btn" onclick="openLoginModal()">Login</button>`;
     renderCartBadge(); renderWishlistBadge(); renderWalletBadge(); renderProductsGrid(false, "");
   }
@@ -2756,7 +2774,7 @@
       const res = await fetch(`${API_URL}?action=verifySession&mobile=${savedMobile}&token=${encodeURIComponent(savedToken)}&_t=${new Date().getTime()}`);
       const user = await res.json();
       if (user.success) {
-        handleLoginSuccess(user);
+        await handleLoginSuccess(user);
       } else {
         logout();
       }
@@ -3002,7 +3020,10 @@
   }
 
   function closeCheckoutModal() { document.getElementById("checkoutModal").classList.remove("open"); }
-  function closeProofModal() { document.getElementById("proofModal").classList.remove("open"); }
+  function closeProofModal() {
+    document.getElementById("proofModal").classList.remove("open");
+    clearCartAfterOrder(true);
+  }
 
   async function launchPhonePePayment() {
     if (isCheckingOut) return;
@@ -3088,6 +3109,11 @@
       }
     } catch (err) { console.error(err); }
 
+    clearCartAfterOrder(true);
+    if (pgOrderId) {
+      try { localStorage.setItem("gufPendingPgOrder", pgOrderId); } catch (e) {}
+    }
+
     const couponLine = usedCouponCode ? `\nCoupon Applied: ${usedCouponCode}` : "";
     const waText = encodeURIComponent(`Hi Grow Up Fitness, order for ₹${finalPayable} (Points used: ${appliedRewardDiscount}).${couponLine}\nOrder ID: ${pgOrderId || "Pending"}\nName: ${fullName}\nPhone: ${phone}\nPincode: ${pincode}\nAddress: ${address}, ${city}, ${state}`);
     document.getElementById("whatsappProofBtn").href = `https://wa.me/919571214461?text=${waText}`;
@@ -3115,7 +3141,7 @@
 
   async function verifyPhonePeReturnStatus() {
     const params = new URLSearchParams(window.location.search);
-    const pgOrderId = params.get("pgOrderId");
+    const pgOrderId = params.get("pgOrderId") || localStorage.getItem("gufPendingPgOrder") || "";
     if (!pgOrderId) return;
 
     try {
@@ -3124,18 +3150,18 @@
       const stateStr = (statusData && statusData.state) ? String(statusData.state).toUpperCase() : "";
 
       if (stateStr === "COMPLETED" || stateStr === "PAID" || stateStr === "SUCCESS") {
-        cart = [];
-        activeCoupon = null;
-        syncCart();
-        renderCartBadge();
+        localStorage.removeItem("gufPendingPgOrder");
+        clearCartAfterOrder(true);
         alert(`✅ Payment Successful! Order Confirmed (ID: ${pgOrderId})`);
       } else if (stateStr === "FAILED" || stateStr === "CANCELLED" || stateStr === "DECLINED") {
-        alert(`⚠️ Payment status: ${stateStr} (Order ID: ${pgOrderId}). Aap cart se dobara try kar sakte hain.`);
-      } else {
+        localStorage.removeItem("gufPendingPgOrder");
+        clearCartAfterOrder(true);
+        alert(`⚠️ Payment status: ${stateStr} (Order ID: ${pgOrderId}).`);
+      } else if (params.get("pgOrderId")) {
         alert(`ℹ️ Order ID: ${pgOrderId} — Payment status: ${stateStr || "Processing"}.`);
       }
 
-      if (window.history && window.history.replaceState) {
+      if (window.history && window.history.replaceState && params.get("pgOrderId")) {
         window.history.replaceState({}, document.title, window.location.pathname);
       }
     } catch (e) {
@@ -3144,11 +3170,8 @@
   }
 
   function finishOrderProcess() {
-    cart = [];
-    activeCoupon = null;
-    syncCart();
-    renderCartBadge();
-    closeProofModal();
+    clearCartAfterOrder(true);
+    document.getElementById("proofModal").classList.remove("open");
     alert("Order details saved! Thank you for shopping with Grow Up Fitness.");
   }
 
@@ -3162,7 +3185,6 @@
   loadBrandsAndCertificates();
   loadGallery();
   loadAvailableCoupons();
-  verifyPhonePeReturnStatus();
 </script>
 </body>
 </html>
