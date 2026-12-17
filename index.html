@@ -2036,33 +2036,84 @@
     }
   });
 
-  async function lookupPincode(pin, cityId, stateId, statusId) {
-    const cleanPin = pin.trim();
+ async function lookupPincode(pin, cityId, stateId, statusId) {
+    const cleanPin = String(pin || "").replace(/\D/g, "").trim();
     const statusEl = document.getElementById(statusId);
     const cityInput = document.getElementById(cityId);
-    const stateInput = document.getElementById(stateId);
+    const stateInput = stateId ? document.getElementById(stateId) : null;
+
+    function applyLocation(cityVal, stateVal) {
+      const c = String(cityVal || "").trim();
+      const s = String(stateVal || "").trim();
+      if (!c && !s) return false;
+      if (stateInput) {
+        if (cityInput && c) cityInput.value = c;
+        if (stateInput && s) stateInput.value = s;
+      } else if (cityInput) {
+        cityInput.value = [c, s].filter(Boolean).join(", ");
+      }
+      if (statusEl) {
+        statusEl.style.display = "block";
+        statusEl.innerText = "✅ Location auto-filled!";
+        statusEl.style.color = "#10b981";
+      }
+      return true;
+    }
+
     if (cleanPin.length === 6) {
-      if(statusEl) { statusEl.style.display = "block"; statusEl.innerText = "🔍 Fetching location..."; statusEl.style.color = "var(--ember)"; }
+      if (statusEl) {
+        statusEl.style.display = "block";
+        statusEl.innerText = "🔍 Fetching location...";
+        statusEl.style.color = "var(--ember)";
+      }
+
+      // 1) Primary source: India Post API
       try {
-        const response = await fetch(`https://api.postalpincode.in/pincode/${cleanPin}`);
-        const data = await response.json();
-        if (data && data[0] && data[0].Status === "Success") {
-          const details = data[0].PostOffice[0];
-          if (stateId) {
-            if(cityInput) cityInput.value = details.District || details.Block || "";
-            if(stateInput) stateInput.value = details.State || "";
-          } else {
-            if(cityInput) cityInput.value = `${details.District || details.Block || ""}, ${details.State || ""}`;
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 4500);
+        const response = await fetch(`https://api.postalpincode.in/pincode/${cleanPin}`, {
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        if (response.ok) {
+          const data = await response.json();
+          if (Array.isArray(data) && data[0] && data[0].Status === "Success" && Array.isArray(data[0].PostOffice) && data[0].PostOffice.length > 0) {
+            const details = data[0].PostOffice[0];
+            if (applyLocation(details.District || details.Block || details.Name, details.State)) return;
           }
-          if(statusEl) { statusEl.innerText = "✅ Location auto-filled!"; statusEl.style.color = "#10b981"; }
-        } else {
-          if(statusEl) { statusEl.innerText = "❌ Invalid Pincode"; statusEl.style.color = "#ef4444"; }
+          if (Array.isArray(data) && data[0] && data[0].Status === "Error") {
+            if (statusEl) {
+              statusEl.style.display = "block";
+              statusEl.innerText = "❌ Invalid Pincode";
+              statusEl.style.color = "#ef4444";
+            }
+            return;
+          }
         }
-      } catch (e) {
-        if(statusEl) { statusEl.innerText = "❌ Network error"; statusEl.style.color = "#ef4444"; }
+      } catch (e) {}
+
+      // 2) Fallback source: Zippopotam India PIN API
+      try {
+        const controller2 = new AbortController();
+        const timer2 = setTimeout(() => controller2.abort(), 4500);
+        const fbRes = await fetch(`https://api.zippopotam.us/IN/${cleanPin}`, {
+          signal: controller2.signal
+        });
+        clearTimeout(timer2);
+        if (fbRes.ok) {
+          const fbData = await fbRes.json();
+          const place = Array.isArray(fbData && fbData.places) ? fbData.places[0] : null;
+          if (place && applyLocation(place["place name"], place["state"])) return;
+        }
+      } catch (e2) {}
+
+      if (statusEl) {
+        statusEl.style.display = "block";
+        statusEl.innerText = "⚠️ Auto-fetch busy — please enter City & State manually.";
+        statusEl.style.color = "#f59e0b";
       }
     } else {
-      if(statusEl) statusEl.style.display = "none";
+      if (statusEl) statusEl.style.display = "none";
     }
   }
 
