@@ -162,9 +162,16 @@
   .badge-bestseller {background: linear-gradient(135deg, #f59e0b, #ef4444);color: #fff;font-size: 8px;font-weight: 800;padding: 2px 6px;border-radius: 20px;text-transform: uppercase;box-shadow: 0 2px 8px rgba(239, 68, 68, 0.35);letter-spacing: 0.3px;display: inline-flex;align-items: center;gap: 3px;}
   .badge-saletag {background: linear-gradient(135deg, #dc2626, #ea580c);color: #fff;font-size: 8px;font-weight: 800;padding: 2px 7px;border-radius: 20px;text-transform: uppercase;box-shadow: 0 3px 10px rgba(220, 38, 38, 0.35);letter-spacing: 0.4px;display: inline-flex;align-items: center;gap: 3px;}
   .badge-buyer {background: rgba(16, 185, 129, 0.92);color: #fff;font-size: 7.5px;font-weight: 800;padding: 2px 6px;border-radius: 20px;letter-spacing: 0.2px;display: inline-flex;align-items: center;gap: 3px;box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);}
+  .badge-trustified{background:#ffffff;border:1px solid #16a34a;color:#15803d;font-size:7.5px;font-weight:800;padding:2px 6px;border-radius:20px;display:inline-flex;align-items:center;gap:3px;box-shadow:0 2px 6px rgba(22,163,74,0.2);}
+  .badge-trustified img{width:12px;height:12px;object-fit:contain;}
   .deals-banner-shell {background: linear-gradient(135deg, rgba(239, 68, 68, 0.08), rgba(0, 114, 255, 0.08));border: 1px solid rgba(239, 68, 68, 0.25);border-radius: 10px;padding: 20px 16px;}
   .reset-filter-btn {display: inline-flex;align-items: center;gap: 6px;background: var(--iron-light);border: 1px solid var(--border-color);color: var(--chalk);padding: 4px 10px;font-size: 11px;font-weight: 700;border-radius: 20px;cursor: pointer;margin-left: 4px;transition: all 0.2s var(--ease-smooth);}
   .reset-filter-btn:hover, .reset-filter-btn.active {border-color: var(--ember);color: #fff;background: var(--ember);}
+  .trustified-filter-btn{display:inline-flex;align-items:center;gap:6px;background:var(--iron-light);border:1.5px solid #16a34a;color:#15803d;padding:4px 11px;font-size:11px;font-weight:800;border-radius:20px;cursor:pointer;transition:all 0.2s var(--ease-smooth);}
+  .trustified-filter-btn img{width:15px;height:15px;object-fit:contain;border-radius:3px;}
+  .trustified-filter-btn:hover,.trustified-filter-btn.active{background:#16a34a;color:#fff;}
+  .trustified-modal-box{display:flex;align-items:center;gap:10px;background:rgba(22,163,74,0.08);border:1px solid rgba(22,163,74,0.3);border-radius:6px;padding:9px 12px;margin-top:10px;color:#15803d;font-size:12px;font-weight:700;}
+  .trustified-modal-box img{width:24px;height:24px;object-fit:contain;border-radius:4px;background:#fff;padding:2px;}
   .cert-grid {display: grid;grid-template-columns: repeat(4, 1fr);gap: 16px;}
   .cert-card {background: var(--iron-light);border: 1px solid var(--border-color);border-radius: 8px;padding: 18px 14px;text-align: center;cursor: pointer;transition: all 0.25s var(--ease-smooth);display: flex;flex-direction: column;align-items: center;justify-content: space-between;}
   .cert-card:hover {border-color: #10b981;transform: translateY(-3px);box-shadow: 0 10px 24px rgba(16, 185, 129, 0.12);}
@@ -333,7 +340,6 @@
   .btn-ghost:hover{background:var(--border-color);border-color:var(--chalk);transform:translateY(-1px);}
   .btn-ghost:active{transform:scale(0.97);}
 
-  /* LIGHTBOX WITH SLIDE + ZOOM */
   .lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:20000;align-items:center;justify-content:center;padding:16px;flex-direction:column;user-select:none;}
   .lightbox.open{display:flex;}
   .lightbox-stage{position:relative;width:100%;max-width:860px;height:74vh;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:10px;background:rgba(255,255,255,0.03);}
@@ -593,6 +599,10 @@
     </div>
     <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
       <p id="activeFilterDesc" style="margin:0;">Live from our store sheet — updates automatically.</p>
+      <button type="button" class="trustified-filter-btn" id="btnTrustifiedFilter" onclick="toggleTrustifiedFilter()">
+        <img src="https://raw.githubusercontent.com/growupfitness/growup/main/Products/Brand%20Logo/Trustified%20Logo.webp" alt="Trustified">
+        <span>Trustified</span>
+      </button>
       <button type="button" class="reset-filter-btn" id="btnScrollMode" onclick="toggleHorizontalScroll()">↔ Horizontal Row</button>
       <button type="button" class="reset-filter-btn" id="btnResetFilter" style="display:none;" onclick="resetToAllProducts()">✕ View All Products</button>
     </div>
@@ -937,6 +947,7 @@
 
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbymQFEq_iSgeGPO3ku8utq8PN9hejwJFyBzv_YR9lavC3q1rzVtyh5_7uJqNBGeP9c/exec";
+  const TRUSTIFIED_LOGO_URL = "https://raw.githubusercontent.com/growupfitness/growup/main/Products/Brand%20Logo/Trustified%20Logo.webp";
   const STORE_INFO = {
     name: "GROW UP FITNESS",
     address: "Shop No. 2, Shreenath Colony, opp. Champion Saloon, Navratan Complex, Pulla Road, Bhuwana, Udaipur, Rajasthan 313001",
@@ -1031,12 +1042,42 @@
   let appliedRewardDiscount = 0;
   let activeCoupon = null;
   let isHorizontalRow = false;
+  let onlyTrustified = false;
   let activeGoalKey = "";
   let activeFlavourKey = "";
   let groupedOrdersMap = {};
 
   function getAuthToken() {
     return (currentUser && currentUser["Session Token"]) || localStorage.getItem("gufToken") || "";
+  }
+
+  function isProductTrustified(p) {
+    if (!p) return false;
+    const val = String(p["trustified"] || p["Trustified"] || "").trim().toLowerCase();
+    return val === "yes" || val === "true" || val === "1" || val === "y";
+  }
+
+  function toggleTrustifiedFilter() {
+    onlyTrustified = !onlyTrustified;
+    const btn = document.getElementById("btnTrustifiedFilter");
+    const desc = document.getElementById("activeFilterDesc");
+    const resetBtn = document.getElementById("btnResetFilter");
+    if (btn) btn.classList.toggle("active", onlyTrustified);
+
+    if (onlyTrustified) {
+      activeGoalKey = "";
+      activeFlavourKey = "";
+      renderShopByCategoryVisual();
+      renderShopByFlavoursVisual();
+      const matched = allProducts.filter(p => isProductTrustified(p));
+      displayProducts = deduplicateVariantsForGrid(matched);
+      if (desc) desc.innerText = "Showing: Trustified Certified Products";
+      if (resetBtn) resetBtn.style.display = "inline-flex";
+      if (displayProducts.length === 0) renderProductsGrid(true, "Trustified");
+      else renderProductsGrid(false, "");
+    } else {
+      resetToAllProducts();
+    }
   }
 
   function clearCartAfterOrder(shouldSyncSheet = true) {
@@ -1206,6 +1247,9 @@
 
     activeGoalKey = goalKey;
     activeFlavourKey = "";
+    onlyTrustified = false;
+    const tBtn = document.getElementById("btnTrustifiedFilter");
+    if (tBtn) tBtn.classList.remove("active");
     renderShopByCategoryVisual();
     renderShopByFlavoursVisual();
 
@@ -1427,6 +1471,7 @@
     const stockStatus = String(p["Stock Status"] || "").trim().toLowerCase();
     const isOut = stockStatus === "out of stock";
     const isBest = isProductBestSeller(p);
+    const isTrust = isProductTrustified(p);
     const saleTagText = getSaleTagValue(p);
     const descText = getProductDescription(p);
 
@@ -1442,6 +1487,7 @@
     card.innerHTML = `
       <div class="card-badges-container">
         ${buyerBadgeText ? `<div class="badge-buyer">${buyerBadgeText}</div>` : ""}
+        ${isTrust ? `<div class="badge-trustified"><img src="${TRUSTIFIED_LOGO_URL}" alt="Trustified"> Trustified</div>` : ""}
         ${saleTagText ? `<div class="badge-saletag">🔥 ${saleTagText}</div>` : ""}
         ${isOut ? `<div class="badge-outstock">Out of Stock</div>` : (hasDiscount ? `<div class="badge-discount">-${offPct}% OFF</div>` : "")}
         ${!buyerBadgeText && isBest ? `<div class="badge-bestseller">🔥 Best Seller</div>` : ""}
@@ -1521,6 +1567,9 @@
   function resetToAllProducts() {
     activeGoalKey = "";
     activeFlavourKey = "";
+    onlyTrustified = false;
+    const tBtn = document.getElementById("btnTrustifiedFilter");
+    if (tBtn) tBtn.classList.remove("active");
     renderShopByCategoryVisual();
     renderShopByFlavoursVisual();
     filterByCategory('all', 'All Supplements');
@@ -1955,6 +2004,9 @@
     const q = flavourName.trim().toLowerCase();
     activeFlavourKey = q;
     activeGoalKey = "";
+    onlyTrustified = false;
+    const tBtn = document.getElementById("btnTrustifiedFilter");
+    if (tBtn) tBtn.classList.remove("active");
     renderShopByCategoryVisual();
     renderShopByFlavoursVisual();
     const matched = allProducts.filter(p => (p["Flavour"] || "").trim().toLowerCase() === q);
@@ -2036,7 +2088,7 @@
     }
   });
 
- async function lookupPincode(pin, cityId, stateId, statusId) {
+  async function lookupPincode(pin, cityId, stateId, statusId) {
     const cleanPin = String(pin || "").replace(/\D/g, "").trim();
     const statusEl = document.getElementById(statusId);
     const cityInput = document.getElementById(cityId);
@@ -2067,7 +2119,6 @@
         statusEl.style.color = "var(--ember)";
       }
 
-      // 1) Primary source: India Post API
       try {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 4500);
@@ -2092,7 +2143,6 @@
         }
       } catch (e) {}
 
-      // 2) Fallback source: Zippopotam India PIN API
       try {
         const controller2 = new AbortController();
         const timer2 = setTimeout(() => controller2.abort(), 4500);
@@ -2516,7 +2566,7 @@
       `;
       return;
     }
-    if (heading) heading.innerText = "Top Picks";
+    if (heading) heading.innerText = onlyTrustified ? "Trustified Picks" : "Top Picks";
     grid.innerHTML = "";
     displayProducts.forEach((p) => grid.appendChild(buildProductCardElement(p)));
   }
@@ -2651,6 +2701,7 @@
         <div class="desc-accordion-body" id="modalDescBody">${descText}</div>
       </div>
       <div class="authenticity-badge-box"><span style="font-size:16px;">🛡️</span><span>100% Genuine &amp; Importer Verified with Scratch Authenticity Code</span></div>
+      ${isProductTrustified(selectedVar) ? `<div class="trustified-modal-box"><img src="${TRUSTIFIED_LOGO_URL}" alt="Trustified"><span>Trustified Certified — Independently Lab Tested Product</span></div>` : ""}
       ${isOut ? `<div style="background:rgba(100,116,139,0.15); color:var(--steel); padding:10px; text-align:center; font-weight:700; border-radius:var(--radius); margin:12px 0; font-size:12px;">🚫 Currently Out of Stock</div>` : ""}
       <div class="modal-actions">
         ${isOut ? `<button class="btn-primary disabled" disabled style="width:100%;">Sold Out (Out of Stock)</button>` : `<button class="btn-primary" onclick="buyNowFromModal('${escapeQuotes(pKey)}')">Buy Now</button><button class="btn-ghost" onclick="triggerAddToCartWithFly('${escapeQuotes(pKey)}', true)">Add to Cart</button><button class="btn-ghost" onclick="toggleWishlist('${escapeQuotes(pKey)}')">${isWishlisted ? '♥ Wishlisted' : '♡ Wishlist'}</button>`}
