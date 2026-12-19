@@ -990,7 +990,7 @@
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbyO6fYnQkR8-wZA-sR2hOB5C4GfY23DVRar8MR6uuhNHstyASYK2GtzGNTVPP_yyjey/exec";
   const TRUSTIFIED_LOGO_URL = "https://raw.githubusercontent.com/growupfitness/growup/main/Products/Brand%20Logo/Trustified%20Logo.webp";
-const INSTAGRAM_URL = "https://www.instagram.com/grow_upfitness/";
+  const INSTAGRAM_URL = "https://www.instagram.com/grow_upfitness/";
   const GOOGLE_REVIEW_URL = "https://www.google.com/search?q=grow+up+fotness&oq=grow+up+fotness&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIJCAEQABgNGIAEMggIAhAAGBYYHjIICAMQABgWGB4yCAgEEAAYFhgeMggIBRAAGBYYHjIICAYQABgWGB4yCggHEAAYCBgNGB4yDQgIEAAYhgMYgAQYigUyBwgJEAAY7wUyBwgKECEYjwIyBwgLECEYjwLSAQgzNjA5ajBqNKgCDrACAfEFiKHtoY8Dqy_xBYih7aGPA6sv&client=ms-android-oneplus-terr1-rso2&sourceid=chrome-mobile&source=chrome.ob&ie=UTF-8#smwie=1&sv=CAESzQEKuQEStgEKd0FERGJXZVp0Y3VoUzRYeHBJNzVPZG9ZdUkwNE5aVjA0ak4xMThIQTBQcWZUb0t2Q1pBeEIxVkZHR0s1NThNY1Y2VDgwbGtrcG83Znd6dWVTS19CaGdOT2otTlpFRmc3cDRFbGpscEhNNmFxbDRKZVExeTk0cGEwEhdYV2NtYTZ6UUxfT1NzZU1QcXRIZi1BcxoiQUhOMEU3RXJEQ3pNaThWaUp2d084YTJwT1VRUGRZQzRyURIEODA1MRoBMyoAMAA4AUAAGAAgiKKOygpKAhAB";
   const STORE_INFO = {
     name: "GROW UP FITNESS",
@@ -1059,13 +1059,10 @@ const INSTAGRAM_URL = "https://www.instagram.com/grow_upfitness/";
     }
   ];
 
-  // Store-backed free gift config (yahan aap fallback product names apni sheet ke hisaab se change kar sakte hain)
+  // Free Gift Thresholds (controlled via Products sheet columns: free_3500 & free_6500)
   const FREE_GIFT_TIERS = {
     tier1Min: 3500,
-    tier2Min: 6500,
-    primaryGiftName: "Bolt Fish Oil 1000mg",
-    fallbackGiftNames: ["Creatine", "Fish Oil", "Shaker"],
-    tier2ExtraLabels: ["Shaker", "1 Surprise Item"]
+    tier2Min: 6500
   };
 
   let allProducts = [];
@@ -1107,10 +1104,14 @@ const INSTAGRAM_URL = "https://www.instagram.com/grow_upfitness/";
     return (currentUser && currentUser["Session Token"]) || localStorage.getItem("gufToken") || "";
   }
 
+  function isFlagYes(val) {
+    const v = String(val || "").trim().toLowerCase();
+    return v === "yes" || v === "true" || v === "1" || v === "y";
+  }
+
   function isProductTrustified(p) {
     if (!p) return false;
-    const val = String(p["trustified"] || p["Trustified"] || "").trim().toLowerCase();
-    return val === "yes" || val === "true" || val === "1" || val === "y";
+    return isFlagYes(p["trustified"] || p["Trustified"]);
   }
 
   function toggleTrustifiedFilter() {
@@ -1144,101 +1145,70 @@ const INSTAGRAM_URL = "https://www.instagram.com/grow_upfitness/";
     return prices.length ? Math.min.apply(null, prices) : 0;
   }
 
-  function resolveStoreFreeGiftProduct() {
-    const candidates = [FREE_GIFT_TIERS.primaryGiftName].concat(FREE_GIFT_TIERS.fallbackGiftNames || []);
-    for (let i = 0; i < candidates.length; i++) {
-      const target = String(candidates[i] || "").trim().toLowerCase();
-      if (!target) continue;
-      const matches = allProducts.filter(p => (p["Product Name"] || "").trim().toLowerCase().includes(target));
-      const inStockMatch = matches.find(isVariantInStock);
-      if (inStockMatch) {
-        return {
-          name: inStockMatch["Product Name"],
-          weight: inStockMatch["Weight / Size"] || "",
-          image: inStockMatch["Image 1"] || "https://growupfitness.vercel.app/growup-logo-square.png",
-          isFallback: i > 0
-        };
-      }
-    }
+  function pickGiftProductByColumn(colKey) {
+    const flagged = allProducts.filter(p => isFlagYes(p[colKey]));
+    const inStockFlagged = flagged.find(isVariantInStock);
+    if (!inStockFlagged) return null;
     return {
-      name: FREE_GIFT_TIERS.primaryGiftName,
-      weight: "",
-      image: "https://growupfitness.vercel.app/growup-logo-square.png",
-      isFallback: false
+      name: inStockFlagged["Product Name"],
+      weight: inStockFlagged["Weight / Size"] || "",
+      image: inStockFlagged["Image 1"] || "https://growupfitness.vercel.app/growup-logo-square.png",
+      label: `FREE: ${inStockFlagged["Product Name"]}${inStockFlagged["Weight / Size"] ? " (" + inStockFlagged["Weight / Size"] + ")" : ""}`,
+      note: "Auto-added Free Gift"
     };
   }
 
   function getFreeGiftState(subtotal, hasCouponApplied) {
-    const minBase = getLowestStorePrice();
-    if (hasCouponApplied) {
+    const t1Product = pickGiftProductByColumn("free_3500");
+    const t2Product = pickGiftProductByColumn("free_6500");
+    const hasAnyConfiguredGift = Boolean(t1Product || t2Product);
+
+    if (!hasAnyConfiguredGift || hasCouponApplied) {
       return {
-        disabledByCoupon: true,
-        minBase: minBase,
+        showBar: false,
+        disabledByCoupon: Boolean(hasCouponApplied),
+        minBase: 0,
         tier: 0,
         pct: 0,
         entries: [],
-        text: "Coupon applied hai — Free Gift offer active nahi hai."
+        text: ""
       };
     }
 
     const amt = Number(subtotal) || 0;
-    const pct = Math.max(0, Math.min(100, Math.round((amt / FREE_GIFT_TIERS.tier2Min) * 100)));
-    const resolved = resolveStoreFreeGiftProduct();
+    const maxTarget = t2Product ? FREE_GIFT_TIERS.tier2Min : FREE_GIFT_TIERS.tier1Min;
+    const pct = Math.max(0, Math.min(100, Math.round((amt / maxTarget) * 100)));
     const entries = [];
 
-    if (amt >= FREE_GIFT_TIERS.tier1Min) {
-      entries.push({
-        label: `FREE: ${resolved.name}${resolved.weight ? " (" + resolved.weight + ")" : ""}`,
-        image: resolved.image,
-        note: resolved.isFallback ? "Fallback Gift" : "Store Gift"
-      });
-    }
-    if (amt >= FREE_GIFT_TIERS.tier2Min) {
-      entries.push({
-        label: "FREE: Shaker",
-        image: "https://growupfitness.vercel.app/growup-logo-square.png",
-        note: "Packing Gift"
-      });
-      entries.push({
-        label: "FREE: 1 Surprise Item",
-        image: "https://growupfitness.vercel.app/growup-logo-square.png",
-        note: "Packing Gift"
-      });
+    if (t1Product && amt >= FREE_GIFT_TIERS.tier1Min) entries.push(t1Product);
+    if (t2Product && amt >= FREE_GIFT_TIERS.tier2Min) entries.push(t2Product);
+
+    let text = "";
+    if (t2Product && amt >= FREE_GIFT_TIERS.tier2Min) {
+      text = `Unlocked: ${entries.map(e => e.name).join(" + ")}`;
+    } else if (t1Product && amt >= FREE_GIFT_TIERS.tier1Min) {
+      text = t2Product
+        ? `Unlocked: ${t1Product.name} · ₹${FREE_GIFT_TIERS.tier2Min - amt} aur add karein ${t2Product.name} ke liye`
+        : `Unlocked: ${t1Product.name}`;
+    } else if (t1Product) {
+      text = `₹${FREE_GIFT_TIERS.tier1Min - amt} aur add karein FREE ${t1Product.name} ke liye`;
+    } else {
+      text = `₹${FREE_GIFT_TIERS.tier2Min - amt} aur add karein FREE ${t2Product.name} ke liye`;
     }
 
-    if (amt >= FREE_GIFT_TIERS.tier2Min) {
-      return {
-        disabledByCoupon: false,
-        minBase: minBase,
-        tier: 2,
-        pct: 100,
-        entries: entries,
-        text: `Unlocked: ${resolved.name} + Shaker + 1 Surprise Item`
-      };
-    }
-    if (amt >= FREE_GIFT_TIERS.tier1Min) {
-      const leftForTier2 = FREE_GIFT_TIERS.tier2Min - amt;
-      return {
-        disabledByCoupon: false,
-        minBase: minBase,
-        tier: 1,
-        pct: pct,
-        entries: entries,
-        text: `Unlocked: ${resolved.name} · ₹${leftForTier2} aur add karein Shaker + Surprise Gift ke liye`
-      };
-    }
-    const leftForTier1 = Math.max(0, FREE_GIFT_TIERS.tier1Min - amt);
     return {
+      showBar: true,
       disabledByCoupon: false,
-      minBase: minBase,
-      tier: 0,
+      minBase: getLowestStorePrice(),
+      tier: amt >= FREE_GIFT_TIERS.tier2Min ? 2 : (amt >= FREE_GIFT_TIERS.tier1Min ? 1 : 0),
       pct: pct,
-      entries: [],
-      text: `₹${leftForTier1} aur add karein FREE ${resolved.name} ke liye`
+      entries: entries,
+      text: text
     };
   }
 
   function buildFreeGiftBarHtml(subtotal, giftInfo) {
+    if (!giftInfo || !giftInfo.showBar) return "";
     const minLabel = giftInfo.minBase > 0 ? `Min store item: ₹${giftInfo.minBase}` : "Tiered Free Gifts";
     const listHtml = giftInfo.entries.length
       ? `<div class="free-gift-list">${giftInfo.entries.map(e => `
@@ -1256,12 +1226,12 @@ const INSTAGRAM_URL = "https://www.instagram.com/grow_upfitness/";
           <span style="font-size:10px;color:var(--steel);">${escapeHtml(minLabel)}</span>
         </div>
         <div class="free-gift-track">
-          <div class="free-gift-fill" style="width:${giftInfo.disabledByCoupon ? 0 : giftInfo.pct}%;"></div>
+          <div class="free-gift-fill" style="width:${giftInfo.pct}%;"></div>
         </div>
         <div class="free-gift-tiers">
           <span>Start: ₹${giftInfo.minBase || 0}</span>
-          <span>₹2,500: Fish Oil</span>
-          <span>₹6,000: Fish Oil + Shaker + Surprise</span>
+          <span>₹3,500: Tier 1 Gift</span>
+          <span>₹6,500: Tier 2 Gift</span>
         </div>
         ${listHtml}
       </div>
