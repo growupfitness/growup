@@ -199,12 +199,25 @@
   .coupon-input-row input {margin-bottom: 0 !important;text-transform: uppercase;font-weight: 700;letter-spacing: 0.5px;padding: 9px 12px !important;}
   .coupon-input-row button {padding: 0 16px;white-space: nowrap;flex-shrink: 0;}
   .coupon-msg {font-size: 11.5px;font-weight: 600;margin-top: 6px;display: none;line-height: 1.35;}
+
   .free-gift-box{background:rgba(16,185,129,0.07);border:1px solid rgba(16,185,129,0.32);border-radius:8px;padding:10px 12px;margin:10px 0 12px;}
   .free-gift-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;font-weight:800;color:#059669;margin-bottom:6px;}
   .free-gift-track{width:100%;height:8px;background:var(--border-color);border-radius:999px;overflow:hidden;}
   .free-gift-fill{height:100%;width:0%;background:linear-gradient(90deg,#10b981,#0072ff);transition:width 0.3s var(--ease-smooth);}
   .free-gift-tiers{display:flex;justify-content:space-between;font-size:10px;color:var(--steel);margin-top:5px;gap:6px;flex-wrap:wrap;}
-  .free-gift-list{margin-top:7px;font-size:11px;color:var(--chalk);font-weight:600;line-height:1.4;}
+  .free-gift-list{margin-top:8px;display:flex;flex-direction:column;gap:6px;}
+  .free-gift-row{display:flex;align-items:center;gap:9px;background:var(--iron-light);border:1px dashed rgba(16,185,129,0.45);border-radius:6px;padding:6px 8px;font-size:11px;}
+  .free-gift-row img{width:34px;height:34px;object-fit:contain;background:var(--iron);border-radius:4px;padding:2px;flex-shrink:0;}
+  .free-gift-pill{background:#10b981;color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:10px;text-transform:uppercase;flex-shrink:0;}
+
+  .social-bonus-box{background:rgba(0,114,255,0.05);border:1px solid rgba(0,114,255,0.28);border-radius:8px;padding:10px 12px;margin-bottom:12px;}
+  .social-bonus-title{font-size:11.5px;font-weight:800;color:var(--ember);margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;}
+  .social-steps-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;}
+  .social-step-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 9px;border-radius:6px;font-size:11px;font-weight:700;border:1px solid var(--border-color);background:var(--iron-light);color:var(--chalk);cursor:pointer;text-align:center;}
+  .social-step-btn.done{border-color:#10b981;background:rgba(16,185,129,0.12);color:#059669;}
+  .social-claim-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;}
+  .social-claim-msg{font-size:11px;font-weight:700;margin-top:5px;display:none;}
+
   .request-form-card {background: var(--iron-light);border: 2px dashed var(--ember);border-radius: 12px;padding: 32px 24px;margin-top: 35px;box-shadow: 0 16px 40px rgba(0, 114, 255, 0.12);grid-column: 1 / -1;max-width: 650px;margin-left: auto;margin-right: auto;width: 100%;text-align: left;position: relative;overflow: hidden;}
   .request-form-card::before {content: '🎯 PRIORITY ORDER DESK';position: absolute;top: 0;right: 0;background: var(--ember);color: #fff;font-size: 9px;font-weight: 800;padding: 4px 12px;border-bottom-left-radius: 8px;letter-spacing: 1px;}
   .request-form-card h3 {font-family: 'Inter', sans-serif;font-size: 20px;font-weight: 800;margin-bottom: 6px;color: var(--chalk);}
@@ -463,6 +476,7 @@
     .form-grid { grid-template-columns: 1fr; }
     .bill-meta-grid{grid-template-columns:1fr;}
     .lb-arrow{width:36px;height:36px;font-size:18px;}
+    .social-steps-row{grid-template-columns:1fr;}
   }
 </style>
 </head>
@@ -842,6 +856,22 @@
       <div class="coupon-msg" id="couponStatusMsg"></div>
     </div>
 
+    <div class="social-bonus-box" id="socialBonusBox">
+      <div class="social-bonus-title">
+        <span>⭐ Follow + Google Review Bonus</span>
+        <span style="color:#059669;">-₹50 (1x / User)</span>
+      </div>
+      <div class="social-steps-row">
+        <button type="button" class="social-step-btn" id="btnIgFollow" onclick="startSocialStep('ig')">1. Follow Instagram</button>
+        <button type="button" class="social-step-btn" id="btnGoogleReview" onclick="startSocialStep('review')">2. Google Review</button>
+      </div>
+      <div class="social-claim-row">
+        <span id="socialStepStatus" style="color:var(--steel);">Dono step tap karke ₹50 off claim karein.</span>
+        <button type="button" class="btn-primary" id="btnClaimSocialDiscount" style="padding:6px 11px;font-size:11px;" onclick="claimSocialDiscount()">Claim ₹50</button>
+      </div>
+      <div class="social-claim-msg" id="socialClaimMsg"></div>
+    </div>
+
     <div id="checkoutFreeGiftBox"></div>
 
     <div class="rewards-checkout-box" id="rewardRedeemWrap" style="display:none;">
@@ -856,6 +886,10 @@
       <div id="priceBreakdownRow" style="display:none; justify-content:space-between; font-size:12px; color:var(--steel); margin-bottom:4px;">
         <span>MRP Total:</span>
         <span style="text-decoration:line-through;" id="checkoutMrpText">₹0</span>
+      </div>
+      <div id="socialDiscountRow" style="display:none; justify-content:space-between; font-size:12px; color:#059669; font-weight:700; margin-bottom:4px;">
+        <span>Follow + Review Bonus:</span>
+        <span>-₹50</span>
       </div>
       <div style="display:flex; justify-content:space-between; align-items:center; font-size:15px; font-weight:800;">
         <span>Final Payable Amount:</span>
@@ -956,6 +990,8 @@
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbymQFEq_iSgeGPO3ku8utq8PN9hejwJFyBzv_YR9lavC3q1rzVtyh5_7uJqNBGeP9c/exec";
   const TRUSTIFIED_LOGO_URL = "https://raw.githubusercontent.com/growupfitness/growup/main/Products/Brand%20Logo/Trustified%20Logo.webp";
+  const INSTAGRAM_URL = "https://www.instagram.com/grow_upfitness/";
+  const GOOGLE_REVIEW_URL = "https://maps.app.goo.gl/cKTKYe9D7BpNa67F6";
   const STORE_INFO = {
     name: "GROW UP FITNESS",
     address: "Shop No. 2, Shreenath Colony, opp. Champion Saloon, Navratan Complex, Pulla Road, Bhuwana, Udaipur, Rajasthan 313001",
@@ -1023,11 +1059,13 @@
     }
   ];
 
+  // Store-backed free gift config (yahan aap fallback product names apni sheet ke hisaab se change kar sakte hain)
   const FREE_GIFT_TIERS = {
     tier1Min: 2500,
     tier2Min: 6000,
-    tier1Items: ["Bolt Fish Oil 1000mg"],
-    tier2Items: ["Bolt Fish Oil 1000mg", "Shaker", "1 Surprise Item"]
+    primaryGiftName: "Bolt Fish Oil 1000mg",
+    fallbackGiftNames: ["Creatine", "Fish Oil", "Shaker"],
+    tier2ExtraLabels: ["Shaker", "1 Surprise Item"]
   };
 
   let allProducts = [];
@@ -1056,6 +1094,9 @@
   let currentCartMrpTotal = 0;
   let appliedRewardDiscount = 0;
   let activeCoupon = null;
+  let socialIgDone = false;
+  let socialReviewDone = false;
+  let socialDiscountApplied = false;
   let isHorizontalRow = false;
   let onlyTrustified = false;
   let activeGoalKey = "";
@@ -1103,6 +1144,30 @@
     return prices.length ? Math.min.apply(null, prices) : 0;
   }
 
+  function resolveStoreFreeGiftProduct() {
+    const candidates = [FREE_GIFT_TIERS.primaryGiftName].concat(FREE_GIFT_TIERS.fallbackGiftNames || []);
+    for (let i = 0; i < candidates.length; i++) {
+      const target = String(candidates[i] || "").trim().toLowerCase();
+      if (!target) continue;
+      const matches = allProducts.filter(p => (p["Product Name"] || "").trim().toLowerCase().includes(target));
+      const inStockMatch = matches.find(isVariantInStock);
+      if (inStockMatch) {
+        return {
+          name: inStockMatch["Product Name"],
+          weight: inStockMatch["Weight / Size"] || "",
+          image: inStockMatch["Image 1"] || "https://growupfitness.vercel.app/growup-logo-square.png",
+          isFallback: i > 0
+        };
+      }
+    }
+    return {
+      name: FREE_GIFT_TIERS.primaryGiftName,
+      weight: "",
+      image: "https://growupfitness.vercel.app/growup-logo-square.png",
+      isFallback: false
+    };
+  }
+
   function getFreeGiftState(subtotal, hasCouponApplied) {
     const minBase = getLowestStorePrice();
     if (hasCouponApplied) {
@@ -1111,12 +1176,35 @@
         minBase: minBase,
         tier: 0,
         pct: 0,
-        items: [],
+        entries: [],
         text: "Coupon applied hai — Free Gift offer active nahi hai."
       };
     }
+
     const amt = Number(subtotal) || 0;
     const pct = Math.max(0, Math.min(100, Math.round((amt / FREE_GIFT_TIERS.tier2Min) * 100)));
+    const resolved = resolveStoreFreeGiftProduct();
+    const entries = [];
+
+    if (amt >= FREE_GIFT_TIERS.tier1Min) {
+      entries.push({
+        label: `FREE: ${resolved.name}${resolved.weight ? " (" + resolved.weight + ")" : ""}`,
+        image: resolved.image,
+        note: resolved.isFallback ? "Fallback Gift" : "Store Gift"
+      });
+    }
+    if (amt >= FREE_GIFT_TIERS.tier2Min) {
+      entries.push({
+        label: "FREE: Shaker",
+        image: "https://growupfitness.vercel.app/growup-logo-square.png",
+        note: "Packing Gift"
+      });
+      entries.push({
+        label: "FREE: 1 Surprise Item",
+        image: "https://growupfitness.vercel.app/growup-logo-square.png",
+        note: "Packing Gift"
+      });
+    }
 
     if (amt >= FREE_GIFT_TIERS.tier2Min) {
       return {
@@ -1124,8 +1212,8 @@
         minBase: minBase,
         tier: 2,
         pct: 100,
-        items: FREE_GIFT_TIERS.tier2Items.slice(),
-        text: "Unlocked: Bolt Fish Oil 1000mg + Shaker + 1 Surprise Item"
+        entries: entries,
+        text: `Unlocked: ${resolved.name} + Shaker + 1 Surprise Item`
       };
     }
     if (amt >= FREE_GIFT_TIERS.tier1Min) {
@@ -1135,8 +1223,8 @@
         minBase: minBase,
         tier: 1,
         pct: pct,
-        items: FREE_GIFT_TIERS.tier1Items.slice(),
-        text: `Unlocked: Bolt Fish Oil 1000mg · ₹${leftForTier2} aur add karein Shaker + Surprise Gift ke liye`
+        entries: entries,
+        text: `Unlocked: ${resolved.name} · ₹${leftForTier2} aur add karein Shaker + Surprise Gift ke liye`
       };
     }
     const leftForTier1 = Math.max(0, FREE_GIFT_TIERS.tier1Min - amt);
@@ -1145,15 +1233,21 @@
       minBase: minBase,
       tier: 0,
       pct: pct,
-      items: [],
-      text: `₹${leftForTier1} aur add karein FREE Bolt Fish Oil 1000mg ke liye`
+      entries: [],
+      text: `₹${leftForTier1} aur add karein FREE ${resolved.name} ke liye`
     };
   }
 
   function buildFreeGiftBarHtml(subtotal, giftInfo) {
     const minLabel = giftInfo.minBase > 0 ? `Min store item: ₹${giftInfo.minBase}` : "Tiered Free Gifts";
-    const listHtml = giftInfo.items.length
-      ? `<div class="free-gift-list">🎁 Included Free: ${giftInfo.items.map(x => `FREE: ${escapeHtml(x)} (₹0)`).join(", ")}</div>`
+    const listHtml = giftInfo.entries.length
+      ? `<div class="free-gift-list">${giftInfo.entries.map(e => `
+          <div class="free-gift-row">
+            <img src="${e.image}" onerror="this.src='https://growupfitness.vercel.app/growup-logo-square.png'">
+            <div style="flex:1;min-width:0;"><strong>${escapeHtml(e.label)}</strong> <span style="color:var(--steel);">(${escapeHtml(e.note)})</span></div>
+            <span class="free-gift-pill">FREE ₹0</span>
+          </div>
+        `).join("")}</div>`
       : "";
     return `
       <div class="free-gift-box">
@@ -1174,10 +1268,92 @@
     `;
   }
 
+  function getSocialUsedKey(mobile) {
+    const m = String(mobile || (currentUser && currentUser["Mobile Number"]) || localStorage.getItem("gufMobile") || "").replace(/\D/g, "").slice(-10);
+    return m ? `gufSocialBonusUsed_${m}` : "";
+  }
+
+  function refreshSocialBonusUI() {
+    const igBtn = document.getElementById("btnIgFollow");
+    const revBtn = document.getElementById("btnGoogleReview");
+    const claimBtn = document.getElementById("btnClaimSocialDiscount");
+    const statusEl = document.getElementById("socialStepStatus");
+    const msgEl = document.getElementById("socialClaimMsg");
+    if (!igBtn || !revBtn || !claimBtn) return;
+
+    const usedKey = getSocialUsedKey(document.getElementById("chkPhone")?.value);
+    const alreadyUsedLocal = usedKey ? localStorage.getItem(usedKey) === "1" : false;
+
+    igBtn.classList.toggle("done", socialIgDone);
+    revBtn.classList.toggle("done", socialReviewDone);
+
+    if (socialDiscountApplied) {
+      claimBtn.disabled = true;
+      claimBtn.innerText = "Applied ✓";
+      if (statusEl) statusEl.innerText = "₹50 Follow + Review bonus apply ho gaya hai.";
+    } else if (alreadyUsedLocal) {
+      claimBtn.disabled = true;
+      claimBtn.innerText = "Used";
+      if (statusEl) statusEl.innerText = "Yeh ₹50 bonus is user ne pehle hi 1 baar use kar liya hai.";
+    } else {
+      claimBtn.disabled = false;
+      claimBtn.innerText = "Claim ₹50";
+      if (statusEl) statusEl.innerText = `${(socialIgDone ? 1 : 0) + (socialReviewDone ? 1 : 0)}/2 steps tapped.`;
+    }
+    if (msgEl && !msgEl.innerText) msgEl.style.display = "none";
+  }
+
+  function startSocialStep(type) {
+    if (type === "ig") {
+      socialIgDone = true;
+      window.open(INSTAGRAM_URL, "_blank", "noopener,noreferrer");
+    } else {
+      socialReviewDone = true;
+      window.open(GOOGLE_REVIEW_URL, "_blank", "noopener,noreferrer");
+    }
+    refreshSocialBonusUI();
+  }
+
+  async function claimSocialDiscount() {
+    const msgEl = document.getElementById("socialClaimMsg");
+    const mobile = String(document.getElementById("chkPhone")?.value || (currentUser && currentUser["Mobile Number"]) || "").replace(/\D/g, "").slice(-10);
+    if (!/^[0-9]{10}$/.test(mobile)) {
+      if (msgEl) { msgEl.style.display = "block"; msgEl.style.color = "#ef4444"; msgEl.innerText = "Pehle 10-digit mobile number daalein."; }
+      return;
+    }
+    if (!socialIgDone || !socialReviewDone) {
+      if (msgEl) { msgEl.style.display = "block"; msgEl.style.color = "#f59e0b"; msgEl.innerText = "Pehle Step 1 (Instagram) aur Step 2 (Google Review) dono open karein."; }
+      return;
+    }
+    const usedKey = getSocialUsedKey(mobile);
+    if (usedKey && localStorage.getItem(usedKey) === "1") {
+      if (msgEl) { msgEl.style.display = "block"; msgEl.style.color = "#ef4444"; msgEl.innerText = "Aap yeh ₹50 bonus pehle hi use kar chuke hain."; }
+      refreshSocialBonusUI();
+      return;
+    }
+
+    try {
+      const res = await fetch(`${API_URL}?action=validateSocialDiscount&mobile=${encodeURIComponent(mobile)}&_t=${new Date().getTime()}`);
+      const data = await res.json();
+      if (data && data.alreadyUsed) {
+        if (usedKey) localStorage.setItem(usedKey, "1");
+        if (msgEl) { msgEl.style.display = "block"; msgEl.style.color = "#ef4444"; msgEl.innerText = data.message || "Already used once."; }
+        refreshSocialBonusUI();
+        return;
+      }
+    } catch (e) {}
+
+    socialDiscountApplied = true;
+    if (msgEl) { msgEl.style.display = "block"; msgEl.style.color = "#10b981"; msgEl.innerText = "✅ ₹50 extra discount overall amount par apply ho gaya!"; }
+    refreshSocialBonusUI();
+    recalculateCheckoutTotal();
+  }
+
   function clearCartAfterOrder(shouldSyncSheet = true) {
     cart = [];
     activeCoupon = null;
     appliedRewardDiscount = 0;
+    socialDiscountApplied = false;
     currentCartTotal = 0;
     currentCartMrpTotal = 0;
     renderCartBadge();
@@ -3073,7 +3249,7 @@
     const waMsg = encodeURIComponent("Hi, I'd like to order:\n" + cart.map(i => {
       const p = findProductByKey(i.id);
       return p ? `- ${p["Product Name"]} (${p["Weight / Size"] || ""}) [${p["Flavour"] || ""}] x${i.qty}` : "";
-    }).filter(Boolean).join("\n") + (giftInfo.items.length ? ("\nFree Gifts: " + giftInfo.items.join(", ")) : "") + `\n\nTotal: ₹${total}`);
+    }).filter(Boolean).join("\n") + (giftInfo.entries.length ? ("\nFree Gifts: " + giftInfo.entries.map(e => e.label).join(", ")) : "") + `\n\nTotal: ₹${total}`);
     wrap.innerHTML = itemsHTML + `<div class="drawer-footer">${giftBoxHTML}<div class="drawer-total"><span>Total Payable</span><span style="color:var(--ember);">₹${total}</span></div><button class="btn-primary" onclick="openCheckoutModal()" style="width:100%; margin-bottom:8px;">Proceed to Checkout</button><a href="https://wa.me/919571214461?text=${waMsg}" target="_blank" class="btn-ghost" style="display:block;text-align:center;">Checkout on WhatsApp</a></div>`;
   }
 
@@ -3127,6 +3303,7 @@
     document.getElementById("chkState").value = saved.state || "";
 
     activeCoupon = null; appliedRewardDiscount = 0;
+    socialIgDone = false; socialReviewDone = false; socialDiscountApplied = false;
     const selEl = document.getElementById("couponSelect");
     if (selEl) selEl.value = "";
     document.getElementById("couponInput").value = "";
@@ -3134,6 +3311,8 @@
     document.getElementById("applyCouponBtn").innerText = "Apply";
     document.getElementById("applyCouponBtn").disabled = false;
     document.getElementById("couponStatusMsg").style.display = "none";
+    const sMsg = document.getElementById("socialClaimMsg");
+    if (sMsg) { sMsg.innerText = ""; sMsg.style.display = "none"; }
 
     const pointsWrap = document.getElementById("rewardRedeemWrap");
     document.getElementById("useRewardsCheck").checked = false;
@@ -3144,6 +3323,7 @@
       pointsWrap.style.display = "flex";
     } else pointsWrap.style.display = "none";
 
+    refreshSocialBonusUI();
     recalculateCheckoutTotal();
     document.getElementById("checkoutModal").classList.add("open");
     loadAvailableCoupons();
@@ -3212,7 +3392,12 @@
       appliedRewardDiscount = 0;
       if (document.getElementById("rewardSaveText")) document.getElementById("rewardSaveText").innerText = `-₹0`;
     }
-    const finalAmount = Math.max(0, baseAmount - appliedRewardDiscount);
+
+    const socialOff = socialDiscountApplied ? Math.min(50, Math.max(0, baseAmount - appliedRewardDiscount)) : 0;
+    const socialRow = document.getElementById("socialDiscountRow");
+    if (socialRow) socialRow.style.display = socialOff > 0 ? "flex" : "none";
+
+    const finalAmount = Math.max(0, baseAmount - appliedRewardDiscount - socialOff);
     document.getElementById("checkoutPayableText").innerText = `₹${finalAmount}`;
 
     const chkGiftInfo = getFreeGiftState(finalAmount, Boolean(activeCoupon));
@@ -3263,9 +3448,12 @@
     }).filter(Boolean).join(", ");
 
     const giftInfo = getFreeGiftState(finalPayable, Boolean(activeCoupon));
-    if (giftInfo.items.length > 0) {
-      const giftText = giftInfo.items.map(g => `FREE: ${g} (₹0)`).join(", ");
+    if (giftInfo.entries.length > 0) {
+      const giftText = giftInfo.entries.map(e => `${e.label} (₹0)`).join(", ");
       itemsCombined = itemsCombined ? `${itemsCombined}, ${giftText}` : giftText;
+    }
+    if (socialDiscountApplied) {
+      itemsCombined = itemsCombined ? `${itemsCombined} [SOCIAL50: -₹50]` : "[SOCIAL50: -₹50]";
     }
 
     let pgOrderId = "";
@@ -3305,6 +3493,7 @@
           items: itemsCombined,
           pointsUsed: appliedRewardDiscount,
           couponUsed: activeCoupon ? activeCoupon.code : "",
+          socialDiscountUsed: socialDiscountApplied,
           fileName: pgOrderId ? ("PhonePe PG: " + pgOrderId) : "PhonePe Gateway Pending"
         })
       });
@@ -3318,14 +3507,20 @@
       }
     } catch (err) { console.error(err); }
 
+    if (socialDiscountApplied) {
+      const usedKey = getSocialUsedKey(phone);
+      if (usedKey) localStorage.setItem(usedKey, "1");
+    }
+
     clearCartAfterOrder(true);
     if (pgOrderId) {
       try { localStorage.setItem("gufPendingPgOrder", pgOrderId); } catch (e) {}
     }
 
     const couponLine = usedCouponCode ? `\nCoupon Applied: ${usedCouponCode}` : "";
-    const giftLine = giftInfo.items.length ? `\nFree Gifts: ${giftInfo.items.join(", ")}` : "";
-    const waText = encodeURIComponent(`Hi Grow Up Fitness, order for ₹${finalPayable} (Points used: ${appliedRewardDiscount}).${couponLine}${giftLine}\nOrder ID: ${pgOrderId || "Pending"}\nName: ${fullName}\nPhone: ${phone}\nPincode: ${pincode}\nAddress: ${address}, ${city}, ${state}`);
+    const socialLine = socialDiscountApplied ? `\nFollow + Review Bonus: -₹50` : "";
+    const giftLine = giftInfo.entries.length ? `\nFree Gifts: ${giftInfo.entries.map(e => e.label).join(", ")}` : "";
+    const waText = encodeURIComponent(`Hi Grow Up Fitness, order for ₹${finalPayable} (Points used: ${appliedRewardDiscount}).${couponLine}${socialLine}${giftLine}\nOrder ID: ${pgOrderId || "Pending"}\nName: ${fullName}\nPhone: ${phone}\nPincode: ${pincode}\nAddress: ${address}, ${city}, ${state}`);
     document.getElementById("whatsappProofBtn").href = `https://wa.me/919571214461?text=${waText}`;
     document.getElementById("payModalAmount").innerText = `₹${finalPayable}`;
 
