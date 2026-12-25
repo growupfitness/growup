@@ -478,6 +478,16 @@
     .lb-arrow{width:36px;height:36px;font-size:18px;}
     .social-steps-row{grid-template-columns:1fr;}
   }
+
+  .chk-breakdown-box{background:var(--iron);border:1px solid var(--border-color);border-radius:8px;padding:10px 12px;margin:8px 0 10px;display:flex;flex-direction:column;gap:8px;}
+  .chk-breakdown-title{font-size:11px;font-weight:800;color:var(--chalk);text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid var(--border-color);padding-bottom:5px;display:flex;justify-content:space-between;align-items:center;}
+  .chk-item-row{background:var(--iron-light);border:1px solid var(--border-color);border-radius:6px;padding:8px 10px;font-size:11.5px;line-height:1.4;}
+  .chk-item-name{font-weight:700;color:var(--chalk);margin-bottom:2px;}
+  .chk-item-sub{font-size:10.5px;color:var(--steel);margin-bottom:4px;}
+  .chk-item-line{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--steel);}
+  .chk-item-line.disc{color:#059669;font-weight:600;}
+  .chk-item-line.final{color:var(--chalk);font-weight:800;border-top:1px dashed var(--border-color);margin-top:3px;padding-top:3px;}
+  .chk-item-note{font-size:10px;color:#f59e0b;font-weight:600;margin-top:2px;}
 </style>
 </head>
 <body>
@@ -881,6 +891,8 @@
       </label>
       <span style="font-size:12px; font-weight:800; color:#f59e0b;" id="rewardSaveText">-₹0</span>
     </div>
+
+    <div id="checkoutItemsBreakdown"></div>
 
     <div style="border-top:1px dashed var(--border-color); padding-top:10px; margin:8px 0 14px;">
       <div id="priceBreakdownRow" style="display:none; justify-content:space-between; font-size:12px; color:var(--steel); margin-bottom:4px;">
@@ -3311,6 +3323,7 @@
     const code = codeInput.value.trim().toUpperCase();
     const chkPhoneVal = (document.getElementById("chkPhone").value || (currentUser && currentUser["Mobile Number"]) || "").replace(/\D/g, "").slice(-10);
     const totalQty = Array.isArray(cart) ? cart.reduce((s, i) => s + (Number(i.qty) || 1), 0) : 1;
+    const cartSubTotal = Number(currentCartTotal) || 0;
 
     if (!code) {
       msgEl.style.display = "block";
@@ -3321,12 +3334,13 @@
     btn.innerText = "Checking...";
     btn.disabled = true;
     try {
-      const res = await fetch(`${API_URL}?action=validateCoupon&code=${encodeURIComponent(code)}&mobile=${encodeURIComponent(chkPhoneVal)}&qty=${totalQty}&_t=${new Date().getTime()}`);
+      const res = await fetch(`${API_URL}?action=validateCoupon&code=${encodeURIComponent(code)}&mobile=${encodeURIComponent(chkPhoneVal)}&qty=${totalQty}&cartTotal=${cartSubTotal}&_t=${new Date().getTime()}`);
       const data = await res.json();
       if (data && data.valid) {
         activeCoupon = {
           code: data.code,
           discountPct: Number(data.discountPct) || 0,
+          minCart: Number(data.minCart) || 0,
           freeShipping: Boolean(data.freeShipping),
           saleFreeShippingActive: Boolean(data.saleFreeShippingActive),
           shippingCharge: Number(data.shippingCharge) || 0,
@@ -3338,7 +3352,7 @@
         const shipNote = activeCoupon.shippingFree
           ? " · Shipping FREE!"
           : (activeCoupon.shippingCharge > 0 ? ` · +₹${activeCoupon.shippingCharge} Shipping` : "");
-        msgEl.innerText = `✅ Applied! ${activeCoupon.discountPct}% OFF on Total MRP (₹${currentCartMrpTotal})${shipNote}`;
+        msgEl.innerText = `✅ Applied! ${activeCoupon.discountPct}% OFF${shipNote}`;
         codeInput.disabled = true;
         btn.innerText = "Applied ✓";
         recalculateCheckoutTotal();
@@ -3361,12 +3375,80 @@
   }
 
   function recalculateCheckoutTotal() {
-    let baseAmount = currentCartTotal;
-    const totalQty = Array.isArray(cart) ? cart.reduce((s, i) => s + (Number(i.qty) || 1), 0) : 1;
+    let baseAmount = 0;
+    let totalQty = 0;
+    let breakdownRowsHtml = "";
+    const couponPct = activeCoupon ? (Number(activeCoupon.discountPct) || 0) : 0;
 
-    if (activeCoupon && activeCoupon.discountPct > 0) {
-      const discountedFromMrp = Math.round(currentCartMrpTotal * (1 - activeCoupon.discountPct / 100));
-      baseAmount = Math.min(currentCartTotal, discountedFromMrp);
+    (cart || []).forEach(item => {
+      const p = findProductByKey(item.id);
+      if (!p) return;
+      const qty = Math.max(1, Number(item.qty) || 1);
+      totalQty += qty;
+
+      const sp = Number(String(p["Selling Price"] || "").replace(/[^0-9.]/g, "")) || 0;
+      const mrp = Number(String(p["MRP"] || "").replace(/[^0-9.]/g, "")) || sp;
+      const lineMrp = mrp * qty;
+      const lineSp = sp * qty;
+      const storeDiscAmt = Math.max(0, lineMrp - lineSp);
+
+      const eligibleRaw = String(p["Coupon Eligible"] ?? "Yes").trim().toLowerCase();
+      const isEligible = !["no", "false", "0", "n"].includes(eligibleRaw);
+      const maxCapRaw = Number(String(p["Max Coupon %"] ?? "").replace(/[^0-9.]/g, ""));
+      const hasMaxCap = p["Max Coupon %"] !== undefined && String(p["Max Coupon %"]).trim() !== "" && !isNaN(maxCapRaw);
+
+      let lineAmount = lineSp;
+      let couponDiscAmt = 0;
+      let couponNote = "";
+
+      if (activeCoupon && couponPct > 0) {
+        if (!isEligible) {
+          couponNote = "Coupon not eligible on this item";
+        } else {
+          const effectivePct = hasMaxCap ? Math.min(couponPct, Math.max(0, maxCapRaw)) : couponPct;
+          if (effectivePct <= 0) {
+            couponNote = "Max coupon limit 0% on this item";
+          } else if (couponPct >= 40) {
+            const fromMrp = Math.round(mrp * (1 - effectivePct / 100)) * qty;
+            lineAmount = Math.min(lineSp, fromMrp);
+            couponDiscAmt = Math.max(0, lineSp - lineAmount);
+            if (hasMaxCap && maxCapRaw < couponPct) couponNote = `Max ${maxCapRaw}% cap applied`;
+          } else {
+            lineAmount = Math.round(sp * (1 - effectivePct / 100)) * qty;
+            couponDiscAmt = Math.max(0, lineSp - lineAmount);
+            if (hasMaxCap && maxCapRaw < couponPct) couponNote = `Max ${maxCapRaw}% cap applied (${activeCoupon.code})`;
+          }
+        }
+      }
+
+      baseAmount += lineAmount;
+      const variantTxt = [p["Weight / Size"], p["Flavour"]].filter(Boolean).join(" · ");
+      breakdownRowsHtml += `
+        <div class="chk-item-row">
+          <div class="chk-item-name">${escapeHtml(p["Product Name"] || "Product")} × ${qty}</div>
+          ${variantTxt ? `<div class="chk-item-sub">${escapeHtml(variantTxt)}</div>` : ""}
+          <div class="chk-item-line"><span>MRP</span><span><s>₹${lineMrp}</s></span></div>
+          ${storeDiscAmt > 0 ? `<div class="chk-item-line disc"><span>Store Discount</span><span>-₹${storeDiscAmt}</span></div>` : ""}
+          ${activeCoupon && couponDiscAmt > 0 ? `<div class="chk-item-line disc"><span>Coupon (${escapeHtml(activeCoupon.code)})</span><span>-₹${couponDiscAmt}</span></div>` : ""}
+          ${couponNote ? `<div class="chk-item-note">ℹ️ ${escapeHtml(couponNote)}</div>` : ""}
+          <div class="chk-item-line final"><span>Item Final</span><span>₹${lineAmount}</span></div>
+        </div>
+      `;
+    });
+
+    const bdEl = document.getElementById("checkoutItemsBreakdown");
+    if (bdEl) {
+      bdEl.innerHTML = breakdownRowsHtml
+        ? `<div class="chk-breakdown-box"><div class="chk-breakdown-title"><span>🧾 Price Breakdown</span><span>${totalQty} item${totalQty > 1 ? 's' : ''}</span></div>${breakdownRowsHtml}</div>`
+        : "";
+    }
+
+    if (!totalQty) {
+      baseAmount = currentCartTotal;
+      totalQty = 1;
+    }
+
+    if (activeCoupon && couponPct > 0) {
       document.getElementById("priceBreakdownRow").style.display = "flex";
       document.getElementById("checkoutMrpText").innerText = `₹${currentCartMrpTotal}`;
     } else {
@@ -3378,7 +3460,7 @@
 
     if (activeCoupon) {
       const isFree = Boolean(activeCoupon.freeShipping || activeCoupon.saleFreeShippingActive || activeCoupon.shippingFree);
-      const isHighDisc = (Number(activeCoupon.discountPct) || 0) >= 40;
+      const isHighDisc = couponPct >= 40;
       const slab = totalQty >= 2 ? 100 : 50;
 
       if (isFree) {
