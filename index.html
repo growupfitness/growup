@@ -3341,6 +3341,7 @@
           code: data.code,
           discountPct: Number(data.discountPct) || 0,
           minCart: Number(data.minCart) || 0,
+          allowAll: Boolean(data.allowAll),
           freeShipping: Boolean(data.freeShipping),
           saleFreeShippingActive: Boolean(data.saleFreeShippingActive),
           shippingCharge: Number(data.shippingCharge) || 0,
@@ -3401,22 +3402,30 @@
       let couponDiscAmt = 0;
       let couponNote = "";
 
+      const bypassCaps = Boolean(activeCoupon && activeCoupon.allowAll);
+      const canApplyCoupon = activeCoupon && couponPct > 0 && (bypassCaps || isEligible);
+
       if (activeCoupon && couponPct > 0) {
-        if (!isEligible) {
+        if (!canApplyCoupon) {
           couponNote = "Coupon not eligible on this item";
         } else {
-          const effectivePct = hasMaxCap ? Math.min(couponPct, Math.max(0, maxCapRaw)) : couponPct;
-          if (effectivePct <= 0) {
+          const effectivePct = bypassCaps
+            ? couponPct
+            : (hasMaxCap ? Math.min(couponPct, Math.max(0, maxCapRaw)) : couponPct);
+          if (!bypassCaps && effectivePct <= 0) {
             couponNote = "Max coupon limit 0% on this item";
           } else if (couponPct >= 40) {
             const fromMrp = Math.round(mrp * (1 - effectivePct / 100)) * qty;
             lineAmount = Math.min(lineSp, fromMrp);
             couponDiscAmt = Math.max(0, lineSp - lineAmount);
-            if (hasMaxCap && maxCapRaw < couponPct) couponNote = `Max ${maxCapRaw}% cap applied`;
+            if (!bypassCaps && hasMaxCap && maxCapRaw < couponPct) couponNote = `Max ${maxCapRaw}% cap applied`;
           } else {
             lineAmount = Math.round(sp * (1 - effectivePct / 100)) * qty;
             couponDiscAmt = Math.max(0, lineSp - lineAmount);
-            if (hasMaxCap && maxCapRaw < couponPct) couponNote = `Max ${maxCapRaw}% cap applied (${activeCoupon.code})`;
+            if (!bypassCaps && hasMaxCap && maxCapRaw < couponPct) couponNote = `Max ${maxCapRaw}% cap applied (${activeCoupon.code})`;
+          }
+          if (bypassCaps && !isEligible) {
+            couponNote = `Allow All override (${activeCoupon.code})`;
           }
         }
       }
