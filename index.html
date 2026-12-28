@@ -488,11 +488,23 @@
   .chk-item-line.disc{color:#059669;font-weight:600;}
   .chk-item-line.final{color:var(--chalk);font-weight:800;border-top:1px dashed var(--border-color);margin-top:3px;padding-top:3px;}
   .chk-item-note{font-size:10px;color:#f59e0b;font-weight:600;margin-top:2px;}
+
+  .offer-top-strip{background:linear-gradient(90deg,#0056b3,#0072ff,#059669);color:#fff;font-size:11.5px;font-weight:700;padding:6px 12px;display:none;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center;}
+  .offer-top-btn{background:#ffffff;color:#0f172a;border:none;border-radius:999px;padding:3px 11px;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap;}
+  .offer-float-btn{position:fixed;bottom:20px;left:20px;background:linear-gradient(135deg,#ef4444,#f59e0b);color:#fff;border:none;border-radius:999px;padding:11px 16px;font-size:12px;font-weight:800;box-shadow:0 8px 24px rgba(239,68,68,0.35);z-index:60;cursor:pointer;display:none;align-items:center;gap:6px;transition:transform 0.2s var(--ease-smooth);}
+  .offer-float-btn:hover{transform:scale(1.06);}
+  .offer-modal-box{background:var(--iron-light);border:1px solid var(--border-color);border-radius:12px;max-width:410px;width:94vw;padding:18px 16px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,0.45);text-align:center;}
+  .offer-video-frame{width:100%;aspect-ratio:9/16;max-height:66vh;border-radius:10px;overflow:hidden;background:#000;border:1px solid var(--border-color);margin:10px 0 12px;}
+  .offer-video-frame iframe{width:100%;height:100%;border:0;display:block;}
 </style>
 </head>
 <body>
 
 <header id="mainHeader">
+  <div class="offer-top-strip" id="offerTopStrip">
+    <span id="offerTopText"></span>
+    <button type="button" class="offer-top-btn" onclick="openOfferModal(true)">▶ Watch Offer</button>
+  </div>
   <div class="top-bar">
     <strong>100% Genuine &amp; Authentic Products</strong> &nbsp;·&nbsp; Call/WhatsApp: <a href="tel:9571214461">95712 14461</a>
   </div>
@@ -1003,9 +1015,100 @@
   </div>
 </footer>
 
+
+<div class="modal-overlay" id="offerVideoModal">
+  <div class="offer-modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeOfferModal()">✕</button>
+    <span style="font-size:10px;font-weight:800;color:#ef4444;letter-spacing:1.2px;text-transform:uppercase;">🎁 LIVE STORE OFFER</span>
+    <h3 id="offerModalTitle" style="font-size:24px;color:var(--chalk);margin-top:2px;">Special Offer</h3>
+    <div class="offer-video-frame">
+      <iframe id="offerYoutubeIframe" src="" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+      <a href="#products" class="btn-primary" style="flex:1;text-align:center;" onclick="closeOfferModal()">Shop Now</a>
+      <a href="#" id="offerYoutubeWatchLink" target="_blank" rel="noopener noreferrer" class="btn-ghost" style="flex:1;text-align:center;">Watch on YouTube</a>
+    </div>
+  </div>
+</div>
+
+<button type="button" class="offer-float-btn" id="offerFloatBtn" onclick="openOfferModal(true)">🎁 Free Gift Offer</button>
+
 <a href="https://wa.me/919571214461?text=Hi,%20I%20have%20an%20inquiry" target="_blank" class="wa-float">💬</a>
 
 <script>
+
+  let activeOfferConfig = null;
+
+  function extractYoutubeId(raw) {
+    const s = String(raw || "").trim();
+    if (!s) return "";
+    const shortMatch = s.match(/shorts\/([A-Za-z0-9_-]{6,})/);
+    if (shortMatch) return shortMatch[1];
+    const vMatch = s.match(/[?&]v=([A-Za-z0-9_-]{6,})/);
+    if (vMatch) return vMatch[1];
+    const beMatch = s.match(/youtu\.be\/([A-Za-z0-9_-]{6,})/);
+    if (beMatch) return beMatch[1];
+    return s;
+  }
+
+  async function loadActiveOfferFromSheet() {
+    try {
+      const res = await fetch(`${API_URL}?action=getActiveOffer&_t=${new Date().getTime()}`);
+      const data = await res.json();
+      if (!data || !data.active || !data.videoId) return;
+
+      const vid = extractYoutubeId(data.videoId);
+      if (!vid) return;
+
+      activeOfferConfig = {
+        videoId: vid,
+        bannerText: String(data.bannerText || "Special Store Offer Live!").trim(),
+        popupAutoOpen: Boolean(data.popupAutoOpen),
+        offerVersion: String(data.offerVersion || "default").trim()
+      };
+
+      const strip = document.getElementById("offerTopStrip");
+      const stripText = document.getElementById("offerTopText");
+      const floatBtn = document.getElementById("offerFloatBtn");
+      const watchLink = document.getElementById("offerYoutubeWatchLink");
+
+      if (strip && stripText) {
+        stripText.innerText = `🎁 ${activeOfferConfig.bannerText}`;
+        strip.style.display = "flex";
+      }
+      if (floatBtn) floatBtn.style.display = "inline-flex";
+      if (watchLink) watchLink.href = `https://www.youtube.com/shorts/${vid}`;
+
+      const seenKey = `gufOfferSeen_${activeOfferConfig.offerVersion}`;
+      if (activeOfferConfig.popupAutoOpen && sessionStorage.getItem(seenKey) !== "1") {
+        sessionStorage.setItem(seenKey, "1");
+        setTimeout(() => openOfferModal(false), 1200);
+      }
+    } catch (e) {
+      console.error("Offer load error:", e);
+    }
+  }
+
+  function openOfferModal(manualOpen) {
+    if (!activeOfferConfig || !activeOfferConfig.videoId) return;
+    const modal = document.getElementById("offerVideoModal");
+    const iframe = document.getElementById("offerYoutubeIframe");
+    const titleEl = document.getElementById("offerModalTitle");
+    if (titleEl) titleEl.innerText = activeOfferConfig.bannerText || "Special Offer";
+    const muteParam = manualOpen ? "0" : "1";
+    if (iframe) {
+      iframe.src = `https://www.youtube.com/embed/${activeOfferConfig.videoId}?autoplay=1&mute=${muteParam}&playsinline=1&rel=0`;
+    }
+    if (modal) modal.classList.add("open");
+  }
+
+  function closeOfferModal() {
+    const modal = document.getElementById("offerVideoModal");
+    const iframe = document.getElementById("offerYoutubeIframe");
+    if (iframe) iframe.src = "";
+    if (modal) modal.classList.remove("open");
+  }
+
   const API_URL = "https://script.google.com/macros/s/AKfycbyO6fYnQkR8-wZA-sR2hOB5C4GfY23DVRar8MR6uuhNHstyASYK2GtzGNTVPP_yyjey/exec";
   const TRUSTIFIED_LOGO_URL = "https://raw.githubusercontent.com/growupfitness/growup/main/Products/Brand%20Logo/Trustified%20Logo.webp";
   const INSTAGRAM_URL = "https://www.instagram.com/grow_upfitness/";
@@ -3715,7 +3818,7 @@
     alert("Order details saved! Thank you for shopping with Grow Up Fitness.");
   }
 
-  ["cartDrawer", "wishlistDrawer", "loginModal", "checkoutModal", "proofModal", "productModal", "brandModal", "flavourModal", "orderHistoryDrawer", "nonGstBillModal"].forEach(id => {
+  ["cartDrawer", "wishlistDrawer", "loginModal", "checkoutModal", "proofModal", "productModal", "brandModal", "flavourModal", "orderHistoryDrawer", "nonGstBillModal", "offerVideoModal"].forEach(id => {
     const el = document.getElementById(id);
     if(el) { el.addEventListener("click", (e) => { if (e.target.id === id) el.classList.remove("open"); }); }
   });
@@ -3725,6 +3828,7 @@
   loadBrandsAndCertificates();
   loadGallery();
   loadAvailableCoupons();
+  loadActiveOfferFromSheet();
 </script>
 </body>
 </html>
