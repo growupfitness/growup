@@ -1919,6 +1919,7 @@
         renderProductsGrid(false, "");
         renderCartBadge();
         renderWishlistBadge();
+        checkAndOpenProductFromUrl();
         
         const savedMobile = localStorage.getItem("gufMobile");
         const savedToken = localStorage.getItem("gufToken");
@@ -1932,6 +1933,24 @@
           grid.innerHTML = `<p class="prod-empty">Products load hone me dikkat aa rahi hai.<br><button onclick="loadProducts()" class="btn-primary" style="margin-top:10px; padding:6px 16px; font-size:12px;">Retry Now</button></p>`;
         }
       }
+    }
+  }
+
+
+  function checkAndOpenProductFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const prodParam = params.get("product");
+    if (!prodParam || !Array.isArray(allProducts) || allProducts.length === 0) return;
+
+    const cleanParam = prodParam.trim().toLowerCase();
+    const matchIdx = allProducts.findIndex(p =>
+      getProductKey(p).toLowerCase() === cleanParam ||
+      String(p["Product ID"] || "").trim().toLowerCase() === cleanParam ||
+      String(p["Product Name"] || "").trim().toLowerCase() === cleanParam
+    );
+
+    if (matchIdx >= 0) {
+      openModal(matchIdx);
     }
   }
 
@@ -2880,7 +2899,9 @@
   }
 
   function shareProductOnWhatsApp(productName, price, weight, flavour) {
-    const text = encodeURIComponent(`Check out ${productName} (${weight}) - ${flavour} at ₹${price} on Grow Up Fitness!\nVisit: ${window.location.origin}`);
+    const pKey = currentSelectedVariant ? getProductKey(currentSelectedVariant) : productName;
+    const shareUrl = `${window.location.origin}${window.location.pathname}?product=${encodeURIComponent(pKey)}`;
+    const text = encodeURIComponent(`Check out ${productName} (${weight}) - ${flavour} at ₹${price} on Grow Up Fitness!\n${shareUrl}`);
     window.open(`https://wa.me/?text=${text}`, '_blank');
   }
 
@@ -2914,6 +2935,12 @@
 
   function updateModalContent(allVariants, selectedVar) {
     currentSelectedVariant = selectedVar;
+    // URL update karo taaki link copy karne par seedha yahi product khule
+    const pKeyForUrl = getProductKey(selectedVar);
+    if (window.history && window.history.replaceState && pKeyForUrl) {
+      const newUrl = `${window.location.pathname}?product=${encodeURIComponent(pKeyForUrl)}`;
+      window.history.replaceState({ productKey: pKeyForUrl }, "", newUrl);
+    }
     modalImages = getImages(selectedVar);
     if (modalImages.length === 0) modalImages = [""];
     modalIndex = 0;
@@ -2998,7 +3025,12 @@
   };
 
   function escapeQuotes(str) { return String(str || '').replace(/'/g, "\\'").replace(/"/g, '&quot;'); }
-  function closeModal() { document.getElementById("productModal").classList.remove("open"); }
+  function closeModal() {
+    document.getElementById("productModal").classList.remove("open");
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState({}, "", window.location.pathname);
+    }
+  }
   function modalGoTo(i) { modalIndex = i; updateModalSlide(); }
   function modalNext() { modalIndex = (modalIndex + 1) % modalImages.length; updateModalSlide(); }
   function modalPrev() { modalIndex = (modalIndex - 1 + modalImages.length) % modalImages.length; updateModalSlide(); }
