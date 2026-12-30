@@ -3475,6 +3475,7 @@
         activeCoupon = {
           code: data.code,
           discountPct: Number(data.discountPct) || 0,
+          fixedTotal: Number(data.fixedTotal) || 0,
           minCart: Number(data.minCart) || 0,
           allowAll: Boolean(data.allowAll),
           freeShipping: Boolean(data.freeShipping),
@@ -3488,7 +3489,10 @@
         const shipNote = activeCoupon.shippingFree
           ? " · Shipping FREE!"
           : (activeCoupon.shippingCharge > 0 ? ` · +₹${activeCoupon.shippingCharge} Shipping` : "");
-        msgEl.innerText = `✅ Applied! ${activeCoupon.discountPct}% OFF${shipNote}`;
+        const discLabel = activeCoupon.fixedTotal > 0
+          ? `Fixed Cart Total: ₹${activeCoupon.fixedTotal}`
+          : `${activeCoupon.discountPct}% OFF`;
+        msgEl.innerText = `✅ Applied! ${discLabel}${shipNote}`;
         codeInput.disabled = true;
         btn.innerText = "Applied ✓";
         recalculateCheckoutTotal();
@@ -3588,7 +3592,16 @@
       totalQty = 1;
     }
 
-    if (activeCoupon && couponPct > 0) {
+    const fixedCartTotal = activeCoupon ? (Number(activeCoupon.fixedTotal) || 0) : 0;
+    if (fixedCartTotal > 0) {
+      baseAmount = fixedCartTotal;
+      if (bdEl) {
+        const totalOffFromMrp = Math.max(0, currentCartMrpTotal - fixedCartTotal);
+        bdEl.innerHTML += `<div class="chk-breakdown-box" style="border-style:dashed;border-color:#059669;margin-top:6px;"><div class="chk-item-line disc"><span>🎯 Fixed Deal (${escapeHtml(activeCoupon.code)})</span><span>Total MRP ₹${currentCartMrpTotal} → ₹${fixedCartTotal} (-₹${totalOffFromMrp})</span></div></div>`;
+      }
+    }
+
+    if (activeCoupon && (couponPct > 0 || fixedCartTotal > 0)) {
       document.getElementById("priceBreakdownRow").style.display = "flex";
       document.getElementById("checkoutMrpText").innerText = `₹${currentCartMrpTotal}`;
     } else {
@@ -3673,7 +3686,7 @@
     const lastName = nameParts.slice(1).join(" ") || "";
 
     const finalPayable = recalculateCheckoutTotal();
-    const usedCouponCode = activeCoupon ? `${activeCoupon.code} (${activeCoupon.discountPct}% MRP)` : "";
+    const usedCouponCode = activeCoupon ? (activeCoupon.fixedTotal > 0 ? `${activeCoupon.code} (Fixed Total ₹${activeCoupon.fixedTotal})` : `${activeCoupon.code} (${activeCoupon.discountPct}% MRP)`) : "";
 
     let itemsCombined = cart.map(item => {
       const p = findProductByKey(item.id);
