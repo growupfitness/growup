@@ -3549,13 +3549,9 @@
             : (hasMaxCap ? Math.min(couponPct, Math.max(0, maxCapRaw)) : couponPct);
           if (!bypassCaps && effectivePct <= 0) {
             couponNote = "Max coupon limit 0% on this item";
-          } else if (couponPct >= 40) {
-            const fromMrp = Math.round(mrp * (1 - effectivePct / 100)) * qty;
-            lineAmount = Math.min(lineSp, fromMrp);
-            couponDiscAmt = Math.max(0, lineSp - lineAmount);
-            if (!bypassCaps && hasMaxCap && maxCapRaw < couponPct) couponNote = `Max ${maxCapRaw}% cap applied`;
           } else {
-            lineAmount = Math.round(sp * (1 - effectivePct / 100)) * qty;
+            const targetFromMrp = Math.round(mrp * (1 - effectivePct / 100)) * qty;
+            lineAmount = Math.min(lineSp, targetFromMrp);
             couponDiscAmt = Math.max(0, lineSp - lineAmount);
             if (!bypassCaps && hasMaxCap && maxCapRaw < couponPct) couponNote = `Max ${maxCapRaw}% cap applied (${activeCoupon.code})`;
           }
