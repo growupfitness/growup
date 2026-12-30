@@ -53,6 +53,8 @@
   .supplier-auto-box{background:rgba(0,114,255,0.05);border:1px dashed var(--border-color);border-radius:8px;padding:10px 12px;margin-bottom:13px;font-size:12px;color:var(--steel);}
   .supplier-auto-box strong{color:var(--chalk);}
   .split-pay-box{background:rgba(245,158,11,0.07);border:1px dashed #f59e0b;border-radius:8px;padding:12px;margin-bottom:13px;}
+  .free-mode-banner{background:rgba(16,185,129,0.10);border:1px dashed #10b981;border-radius:8px;padding:10px 12px;margin-bottom:13px;font-size:12px;font-weight:700;color:#059669;}
+  .tag-free-bill{display:inline-block;background:#10b981;color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:middle;}
   .cust-history-box{margin-top:16px;background:var(--iron);border:1px solid var(--border-color);border-radius:8px;padding:12px;}
   .cust-history-title{font-size:11.5px;font-weight:800;color:var(--ember);text-transform:uppercase;margin-bottom:8px;display:flex;justify-content:space-between;}
   .cust-hist-item{background:var(--iron-light);border:1px solid var(--border-color);border-radius:6px;padding:8px 10px;margin-bottom:6px;font-size:11.5px;}
@@ -269,6 +271,7 @@
             <option value="Card">Card</option>
             <option value="Split">Split (Cash + Online / Due)</option>
             <option value="Due">Full Due / Udhaar</option>
+            <option value="Free">🎁 Free (Gift / Promo)</option>
           </select>
         </div>
       </div>
@@ -288,6 +291,10 @@
             <input type="number" id="saleDueAmount" min="0" value="0" readonly style="font-weight:800;color:#ef4444;">
           </div>
         </div>
+      </div>
+
+      <div class="free-mode-banner" id="freeModeBanner" style="display:none;">
+        🎁 FREE GIFT MODE — Selling Price ₹0 lock ho gayi hai. Stock FIFO se deduct hoga aur sheet mein <strong>FREE</strong> / <strong>FREE_GIFT</strong> tag save hoga.
       </div>
 
       <button type="submit" class="btn-submit" id="btnSubmitOfflineSale">Record Counter Sale &amp; Deduct FIFO Stock</button>
@@ -538,6 +545,7 @@
   }
 
   function getSelectedSaleUnitPrice() {
+    if (document.getElementById("salePaymentMode").value === "Free") return 0;
     const customSp = Number(document.getElementById("saleSellingPrice").value) || 0;
     if (customSp > 0) return customSp;
     const sugText = String(document.getElementById("saleSugSp").innerText || "").replace(/[^0-9.]/g, "");
@@ -580,7 +588,21 @@
 
   function onPaymentModeChange() {
     const mode = document.getElementById("salePaymentMode").value;
+    const isFree = mode === "Free";
+    const priceInput = document.getElementById("saleSellingPrice");
     document.getElementById("splitPayBox").style.display = mode === "Split" ? "block" : "none";
+    document.getElementById("freeModeBanner").style.display = isFree ? "block" : "none";
+    if (isFree) {
+      priceInput.value = "0";
+      priceInput.readOnly = true;
+      priceInput.style.fontWeight = "800";
+      priceInput.style.color = "#059669";
+    } else {
+      priceInput.readOnly = false;
+      priceInput.style.fontWeight = "";
+      priceInput.style.color = "";
+      if (priceInput.value === "0") priceInput.value = "";
+    }
     recalcSplitDue();
   }
 
@@ -716,7 +738,7 @@
             <div class="bill-store-sub">${escapeHtml(STORE_INFO.address)}<br>Phone: <strong>${escapeHtml(STORE_INFO.phone)}</strong> · FSSAI: <strong>${escapeHtml(STORE_INFO.fssai)}</strong></div>
           </div>
           <div style="text-align:right;">
-            <span class="bill-badge-retail">Retail Bill</span>
+            <span class="bill-badge-retail">${bill.isFree || String(bill.paymentMode || "").toUpperCase() === "FREE" ? "FREE GIFT" : "Retail Bill"}</span>
             <div style="font-size:11px;margin-top:6px;">Bill No.: <strong>${escapeHtml(bill.billId)}</strong></div>
             <div style="font-size:11px;color:#64748b;">Date: ${escapeHtml(bill.date)}</div>
           </div>
@@ -760,17 +782,19 @@
     btn.disabled = true; btn.innerText = "Recording Sale...";
 
     const mode = document.getElementById("salePaymentMode").value.trim();
+    const isFree = mode === "Free";
     const payload = {
       action: "recordOfflineSale",
       productName: document.getElementById("saleProductName").value.trim(),
       weightSize: document.getElementById("saleWeightSize").value.trim(),
       flavour: document.getElementById("saleFlavour").value.trim(),
       qty: Number(document.getElementById("saleQty").value) || 1,
-      sellingPrice: Number(document.getElementById("saleSellingPrice").value) || 0,
+      sellingPrice: isFree ? 0 : (Number(document.getElementById("saleSellingPrice").value) || 0),
       paymentMode: mode,
-      cashPaid: mode === "Split" ? (Number(document.getElementById("saleCashPaid").value) || 0) : 0,
-      onlinePaid: mode === "Split" ? (Number(document.getElementById("saleOnlinePaid").value) || 0) : 0,
-      dueAmount: mode === "Split" ? (Number(document.getElementById("saleDueAmount").value) || 0) : 0,
+      isFree: isFree,
+      cashPaid: (!isFree && mode === "Split") ? (Number(document.getElementById("saleCashPaid").value) || 0) : 0,
+      onlinePaid: (!isFree && mode === "Split") ? (Number(document.getElementById("saleOnlinePaid").value) || 0) : 0,
+      dueAmount: (!isFree && mode === "Split") ? (Number(document.getElementById("saleDueAmount").value) || 0) : 0,
       customerName: document.getElementById("saleCustomerName").value.trim() || "Walk-in Customer",
       customerMobile: document.getElementById("saleCustomerMobile").value.trim()
     };
@@ -789,6 +813,10 @@
         document.getElementById("saleCashPaid").value = "0";
         document.getElementById("saleOnlinePaid").value = "0";
         document.getElementById("saleDueAmount").value = "0";
+        if (isFree) {
+          document.getElementById("salePaymentMode").value = "UPI";
+          onPaymentModeChange();
+        }
         await loadDeskProducts();
         if (payload.customerMobile.length === 10) fetchCustomerHistory(payload.customerMobile);
       } else {
